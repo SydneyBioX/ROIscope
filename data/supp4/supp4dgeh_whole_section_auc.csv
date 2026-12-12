@@ -1,0 +1,5 @@
+"analysis","model","auc"
+"ROI size","24-feature LASSO",0.575
+"ROI size","Stromal CD8+ alone",0.6328125
+"Grid step","24-feature LASSO",0.628378378378378
+"Grid step","Stromal CD8+ alone",0.601351351351351

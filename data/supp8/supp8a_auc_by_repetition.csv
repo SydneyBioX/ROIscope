@@ -1,0 +1,801 @@
+"strategy","group","repetition","patients","auc"
+"Amol (proliferation)","ROIscope",1,61,0.693693693693694
+"Amol (proliferation)","ROIscope",2,61,0.716216216216216
+"Amol (proliferation)","ROIscope",3,61,0.708333333333333
+"Amol (proliferation)","ROIscope",4,61,0.692567567567567
+"Amol (proliferation)","ROIscope",5,61,0.706081081081081
+"Amol (proliferation)","ROIscope",6,61,0.683558558558559
+"Amol (proliferation)","ROIscope",7,61,0.686936936936937
+"Amol (proliferation)","ROIscope",8,61,0.693693693693694
+"Amol (proliferation)","ROIscope",9,61,0.70045045045045
+"Amol (proliferation)","ROIscope",10,61,0.69481981981982
+"Amol (proliferation)","ROIscope",11,61,0.711711711711712
+"Amol (proliferation)","ROIscope",12,61,0.685810810810811
+"Amol (proliferation)","ROIscope",13,61,0.689189189189189
+"Amol (proliferation)","ROIscope",14,61,0.71509009009009
+"Amol (proliferation)","ROIscope",15,61,0.699324324324325
+"Amol (proliferation)","ROIscope",16,61,0.704954954954955
+"Amol (proliferation)","ROIscope",17,61,0.68018018018018
+"Amol (proliferation)","ROIscope",18,61,0.692567567567568
+"Amol (proliferation)","ROIscope",19,61,0.708333333333333
+"Amol (proliferation)","ROIscope",20,61,0.693693693693694
+"Amol (proliferation)","ROIscope",21,61,0.685810810810811
+"Amol (proliferation)","ROIscope",22,61,0.699324324324325
+"Amol (proliferation)","ROIscope",23,61,0.693693693693693
+"Amol (proliferation)","ROIscope",24,61,0.701576576576577
+"Amol (proliferation)","ROIscope",25,61,0.695945945945946
+"Amol (proliferation)","ROIscope",26,61,0.702702702702703
+"Amol (proliferation)","ROIscope",27,61,0.688063063063063
+"Amol (proliferation)","ROIscope",28,61,0.719594594594595
+"Amol (proliferation)","ROIscope",29,61,0.681306306306306
+"Amol (proliferation)","ROIscope",30,61,0.689189189189189
+"Amol (proliferation)","ROIscope",31,61,0.71509009009009
+"Amol (proliferation)","ROIscope",32,61,0.689189189189189
+"Amol (proliferation)","ROIscope",33,61,0.693693693693694
+"Amol (proliferation)","ROIscope",34,61,0.699324324324324
+"Amol (proliferation)","ROIscope",35,61,0.70945945945946
+"Amol (proliferation)","ROIscope",36,61,0.702702702702703
+"Amol (proliferation)","ROIscope",37,61,0.710585585585586
+"Amol (proliferation)","ROIscope",38,61,0.698198198198198
+"Amol (proliferation)","ROIscope",39,61,0.708333333333333
+"Amol (proliferation)","ROIscope",40,61,0.691441441441441
+"Amol (proliferation)","ROIscope",41,61,0.719594594594595
+"Amol (proliferation)","ROIscope",42,61,0.692567567567568
+"Amol (proliferation)","ROIscope",43,61,0.701576576576577
+"Amol (proliferation)","ROIscope",44,61,0.71509009009009
+"Amol (proliferation)","ROIscope",45,61,0.731981981981982
+"Amol (proliferation)","ROIscope",46,61,0.717342342342343
+"Amol (proliferation)","ROIscope",47,61,0.698198198198198
+"Amol (proliferation)","ROIscope",48,61,0.697072072072072
+"Amol (proliferation)","ROIscope",49,61,0.716216216216216
+"Amol (proliferation)","ROIscope",50,61,0.702702702702703
+"Amol (immune)","ROIscope",1,61,0.717342342342342
+"Amol (immune)","ROIscope",2,61,0.653153153153153
+"Amol (immune)","ROIscope",3,61,0.643018018018018
+"Amol (immune)","ROIscope",4,61,0.649774774774775
+"Amol (immune)","ROIscope",5,61,0.65990990990991
+"Amol (immune)","ROIscope",6,61,0.686936936936937
+"Amol (immune)","ROIscope",7,61,0.665540540540541
+"Amol (immune)","ROIscope",8,61,0.629504504504504
+"Amol (immune)","ROIscope",9,61,0.66554054054054
+"Amol (immune)","ROIscope",10,61,0.649774774774775
+"Amol (immune)","ROIscope",11,61,0.690315315315315
+"Amol (immune)","ROIscope",12,61,0.643018018018018
+"Amol (immune)","ROIscope",13,61,0.658783783783784
+"Amol (immune)","ROIscope",14,61,0.656531531531532
+"Amol (immune)","ROIscope",15,61,0.671171171171171
+"Amol (immune)","ROIscope",16,61,0.667792792792793
+"Amol (immune)","ROIscope",17,61,0.621621621621622
+"Amol (immune)","ROIscope",18,61,0.649774774774775
+"Amol (immune)","ROIscope",19,61,0.68018018018018
+"Amol (immune)","ROIscope",20,61,0.665540540540541
+"Amol (immune)","ROIscope",21,61,0.68018018018018
+"Amol (immune)","ROIscope",22,61,0.661036036036036
+"Amol (immune)","ROIscope",23,61,0.643018018018018
+"Amol (immune)","ROIscope",24,61,0.647522522522523
+"Amol (immune)","ROIscope",25,61,0.665540540540541
+"Amol (immune)","ROIscope",26,61,0.68018018018018
+"Amol (immune)","ROIscope",27,61,0.662162162162163
+"Amol (immune)","ROIscope",28,61,0.658783783783784
+"Amol (immune)","ROIscope",29,61,0.699324324324324
+"Amol (immune)","ROIscope",30,61,0.691441441441442
+"Amol (immune)","ROIscope",31,61,0.686936936936937
+"Amol (immune)","ROIscope",32,61,0.692567567567568
+"Amol (immune)","ROIscope",33,61,0.668918918918919
+"Amol (immune)","ROIscope",34,61,0.673423423423423
+"Amol (immune)","ROIscope",35,61,0.676801801801802
+"Amol (immune)","ROIscope",36,61,0.670045045045045
+"Amol (immune)","ROIscope",37,61,0.676801801801802
+"Amol (immune)","ROIscope",38,61,0.675675675675676
+"Amol (immune)","ROIscope",39,61,0.655405405405405
+"Amol (immune)","ROIscope",40,61,0.666666666666667
+"Amol (immune)","ROIscope",41,61,0.676801801801802
+"Amol (immune)","ROIscope",42,61,0.654279279279279
+"Amol (immune)","ROIscope",43,61,0.641891891891892
+"Amol (immune)","ROIscope",44,61,0.631756756756757
+"Amol (immune)","ROIscope",45,61,0.667792792792793
+"Amol (immune)","ROIscope",46,61,0.679054054054054
+"Amol (immune)","ROIscope",47,61,0.685810810810811
+"Amol (immune)","ROIscope",48,61,0.667792792792793
+"Amol (immune)","ROIscope",49,61,0.648648648648649
+"Amol (immune)","ROIscope",50,61,0.674549549549549
+"Amol (migration)","ROIscope",1,61,0.655405405405405
+"Amol (migration)","ROIscope",2,61,0.69481981981982
+"Amol (migration)","ROIscope",3,61,0.59009009009009
+"Amol (migration)","ROIscope",4,61,0.661036036036036
+"Amol (migration)","ROIscope",5,61,0.617117117117117
+"Amol (migration)","ROIscope",6,61,0.620495495495496
+"Amol (migration)","ROIscope",7,61,0.629504504504504
+"Amol (migration)","ROIscope",8,61,0.638513513513513
+"Amol (migration)","ROIscope",9,61,0.592342342342342
+"Amol (migration)","ROIscope",10,61,0.619369369369369
+"Amol (migration)","ROIscope",11,61,0.647522522522523
+"Amol (migration)","ROIscope",12,61,0.65990990990991
+"Amol (migration)","ROIscope",13,61,0.655405405405405
+"Amol (migration)","ROIscope",14,61,0.637387387387387
+"Amol (migration)","ROIscope",15,61,0.602477477477477
+"Amol (migration)","ROIscope",16,61,0.626126126126126
+"Amol (migration)","ROIscope",17,61,0.674549549549549
+"Amol (migration)","ROIscope",18,61,0.648648648648649
+"Amol (migration)","ROIscope",19,61,0.653153153153153
+"Amol (migration)","ROIscope",20,61,0.618243243243243
+"Amol (migration)","ROIscope",21,61,0.57545045045045
+"Amol (migration)","ROIscope",22,61,0.608108108108108
+"Amol (migration)","ROIscope",23,61,0.655405405405405
+"Amol (migration)","ROIscope",24,61,0.64527027027027
+"Amol (migration)","ROIscope",25,61,0.641891891891892
+"Amol (migration)","ROIscope",26,61,0.668918918918919
+"Amol (migration)","ROIscope",27,61,0.636261261261261
+"Amol (migration)","ROIscope",28,61,0.670045045045045
+"Amol (migration)","ROIscope",29,61,0.649774774774775
+"Amol (migration)","ROIscope",30,61,0.628378378378378
+"Amol (migration)","ROIscope",31,61,0.631756756756757
+"Amol (migration)","ROIscope",32,61,0.675675675675676
+"Amol (migration)","ROIscope",33,61,0.632882882882883
+"Amol (migration)","ROIscope",34,61,0.600225225225225
+"Amol (migration)","ROIscope",35,61,0.601351351351351
+"Amol (migration)","ROIscope",36,61,0.622747747747748
+"Amol (migration)","ROIscope",37,61,0.65990990990991
+"Amol (migration)","ROIscope",38,61,0.629504504504505
+"Amol (migration)","ROIscope",39,61,0.594594594594595
+"Amol (migration)","ROIscope",40,61,0.63963963963964
+"Amol (migration)","ROIscope",41,61,0.593468468468469
+"Amol (migration)","ROIscope",42,61,0.609234234234234
+"Amol (migration)","ROIscope",43,61,0.626126126126126
+"Amol (migration)","ROIscope",44,61,0.644144144144144
+"Amol (migration)","ROIscope",45,61,0.588963963963964
+"Amol (migration)","ROIscope",46,61,0.609234234234234
+"Amol (migration)","ROIscope",47,61,0.655405405405405
+"Amol (migration)","ROIscope",48,61,0.628378378378378
+"Amol (migration)","ROIscope",49,61,0.641891891891892
+"Amol (migration)","ROIscope",50,61,0.657657657657658
+"Amol (cell adhesion)","ROIscope",1,61,0.605855855855856
+"Amol (cell adhesion)","ROIscope",2,61,0.638513513513513
+"Amol (cell adhesion)","ROIscope",3,61,0.623873873873874
+"Amol (cell adhesion)","ROIscope",4,61,0.638513513513514
+"Amol (cell adhesion)","ROIscope",5,61,0.582207207207207
+"Amol (cell adhesion)","ROIscope",6,61,0.637387387387387
+"Amol (cell adhesion)","ROIscope",7,61,0.626126126126126
+"Amol (cell adhesion)","ROIscope",8,61,0.634009009009009
+"Amol (cell adhesion)","ROIscope",9,61,0.579954954954955
+"Amol (cell adhesion)","ROIscope",10,61,0.597972972972973
+"Amol (cell adhesion)","ROIscope",11,61,0.630630630630631
+"Amol (cell adhesion)","ROIscope",12,61,0.582207207207207
+"Amol (cell adhesion)","ROIscope",13,61,0.617117117117117
+"Amol (cell adhesion)","ROIscope",14,61,0.631756756756757
+"Amol (cell adhesion)","ROIscope",15,61,0.652027027027027
+"Amol (cell adhesion)","ROIscope",16,61,0.60472972972973
+"Amol (cell adhesion)","ROIscope",17,61,0.620495495495495
+"Amol (cell adhesion)","ROIscope",18,61,0.597972972972973
+"Amol (cell adhesion)","ROIscope",19,61,0.625
+"Amol (cell adhesion)","ROIscope",20,61,0.627252252252252
+"Amol (cell adhesion)","ROIscope",21,61,0.653153153153153
+"Amol (cell adhesion)","ROIscope",22,61,0.577702702702703
+"Amol (cell adhesion)","ROIscope",23,61,0.653153153153153
+"Amol (cell adhesion)","ROIscope",24,61,0.610360360360361
+"Amol (cell adhesion)","ROIscope",25,61,0.625
+"Amol (cell adhesion)","ROIscope",26,61,0.670045045045045
+"Amol (cell adhesion)","ROIscope",27,61,0.615990990990991
+"Amol (cell adhesion)","ROIscope",28,61,0.655405405405405
+"Amol (cell adhesion)","ROIscope",29,61,0.586711711711712
+"Amol (cell adhesion)","ROIscope",30,61,0.644144144144144
+"Amol (cell adhesion)","ROIscope",31,61,0.578828828828829
+"Amol (cell adhesion)","ROIscope",32,61,0.638513513513513
+"Amol (cell adhesion)","ROIscope",33,61,0.60472972972973
+"Amol (cell adhesion)","ROIscope",34,61,0.657657657657657
+"Amol (cell adhesion)","ROIscope",35,61,0.588963963963964
+"Amol (cell adhesion)","ROIscope",36,61,0.601351351351351
+"Amol (cell adhesion)","ROIscope",37,61,0.634009009009009
+"Amol (cell adhesion)","ROIscope",38,61,0.628378378378378
+"Amol (cell adhesion)","ROIscope",39,61,0.649774774774775
+"Amol (cell adhesion)","ROIscope",40,61,0.600225225225225
+"Amol (cell adhesion)","ROIscope",41,61,0.652027027027027
+"Amol (cell adhesion)","ROIscope",42,61,0.609234234234234
+"Amol (cell adhesion)","ROIscope",43,61,0.646396396396396
+"Amol (cell adhesion)","ROIscope",44,61,0.634009009009009
+"Amol (cell adhesion)","ROIscope",45,61,0.594594594594595
+"Amol (cell adhesion)","ROIscope",46,61,0.643018018018018
+"Amol (cell adhesion)","ROIscope",47,61,0.621621621621621
+"Amol (cell adhesion)","ROIscope",48,61,0.60472972972973
+"Amol (cell adhesion)","ROIscope",49,61,0.622747747747748
+"Amol (cell adhesion)","ROIscope",50,61,0.608108108108108
+"Amol (inflammation)","ROIscope",1,61,0.71509009009009
+"Amol (inflammation)","ROIscope",2,61,0.720720720720721
+"Amol (inflammation)","ROIscope",3,61,0.676801801801802
+"Amol (inflammation)","ROIscope",4,61,0.707207207207207
+"Amol (inflammation)","ROIscope",5,61,0.736486486486487
+"Amol (inflammation)","ROIscope",6,61,0.722972972972973
+"Amol (inflammation)","ROIscope",7,61,0.675675675675676
+"Amol (inflammation)","ROIscope",8,61,0.671171171171171
+"Amol (inflammation)","ROIscope",9,61,0.728603603603604
+"Amol (inflammation)","ROIscope",10,61,0.730855855855856
+"Amol (inflammation)","ROIscope",11,61,0.675675675675676
+"Amol (inflammation)","ROIscope",12,61,0.726351351351352
+"Amol (inflammation)","ROIscope",13,61,0.724099099099099
+"Amol (inflammation)","ROIscope",14,61,0.707207207207207
+"Amol (inflammation)","ROIscope",15,61,0.697072072072072
+"Amol (inflammation)","ROIscope",16,61,0.716216216216216
+"Amol (inflammation)","ROIscope",17,61,0.70045045045045
+"Amol (inflammation)","ROIscope",18,61,0.685810810810811
+"Amol (inflammation)","ROIscope",19,61,0.708333333333333
+"Amol (inflammation)","ROIscope",20,61,0.704954954954955
+"Amol (inflammation)","ROIscope",21,61,0.693693693693693
+"Amol (inflammation)","ROIscope",22,61,0.683558558558559
+"Amol (inflammation)","ROIscope",23,61,0.711711711711712
+"Amol (inflammation)","ROIscope",24,61,0.710585585585586
+"Amol (inflammation)","ROIscope",25,61,0.707207207207207
+"Amol (inflammation)","ROIscope",26,61,0.716216216216216
+"Amol (inflammation)","ROIscope",27,61,0.727477477477478
+"Amol (inflammation)","ROIscope",28,61,0.706081081081081
+"Amol (inflammation)","ROIscope",29,61,0.716216216216216
+"Amol (inflammation)","ROIscope",30,61,0.718468468468468
+"Amol (inflammation)","ROIscope",31,61,0.728603603603604
+"Amol (inflammation)","ROIscope",32,61,0.686936936936937
+"Amol (inflammation)","ROIscope",33,61,0.718468468468468
+"Amol (inflammation)","ROIscope",34,61,0.693693693693694
+"Amol (inflammation)","ROIscope",35,61,0.691441441441441
+"Amol (inflammation)","ROIscope",36,61,0.693693693693694
+"Amol (inflammation)","ROIscope",37,61,0.699324324324324
+"Amol (inflammation)","ROIscope",38,61,0.698198198198198
+"Amol (inflammation)","ROIscope",39,61,0.690315315315315
+"Amol (inflammation)","ROIscope",40,61,0.716216216216216
+"Amol (inflammation)","ROIscope",41,61,0.703828828828829
+"Amol (inflammation)","ROIscope",42,61,0.69481981981982
+"Amol (inflammation)","ROIscope",43,61,0.718468468468468
+"Amol (inflammation)","ROIscope",44,61,0.707207207207207
+"Amol (inflammation)","ROIscope",45,61,0.675675675675676
+"Amol (inflammation)","ROIscope",46,61,0.698198198198198
+"Amol (inflammation)","ROIscope",47,61,0.724099099099099
+"Amol (inflammation)","ROIscope",48,61,0.66554054054054
+"Amol (inflammation)","ROIscope",49,61,0.690315315315315
+"Amol (inflammation)","ROIscope",50,61,0.682432432432432
+"Amol (metabolism)","ROIscope",1,61,0.759009009009009
+"Amol (metabolism)","ROIscope",2,61,0.769144144144144
+"Amol (metabolism)","ROIscope",3,61,0.779279279279279
+"Amol (metabolism)","ROIscope",4,61,0.761261261261261
+"Amol (metabolism)","ROIscope",5,61,0.781531531531531
+"Amol (metabolism)","ROIscope",6,61,0.79054054054054
+"Amol (metabolism)","ROIscope",7,61,0.779279279279279
+"Amol (metabolism)","ROIscope",8,61,0.751126126126126
+"Amol (metabolism)","ROIscope",9,61,0.752252252252252
+"Amol (metabolism)","ROIscope",10,61,0.745495495495495
+"Amol (metabolism)","ROIscope",11,61,0.762387387387387
+"Amol (metabolism)","ROIscope",12,61,0.774774774774775
+"Amol (metabolism)","ROIscope",13,61,0.746621621621622
+"Amol (metabolism)","ROIscope",14,61,0.77027027027027
+"Amol (metabolism)","ROIscope",15,61,0.748873873873874
+"Amol (metabolism)","ROIscope",16,61,0.747747747747748
+"Amol (metabolism)","ROIscope",17,61,0.736486486486487
+"Amol (metabolism)","ROIscope",18,61,0.763513513513513
+"Amol (metabolism)","ROIscope",19,61,0.788288288288288
+"Amol (metabolism)","ROIscope",20,61,0.765765765765766
+"Amol (metabolism)","ROIscope",21,61,0.783783783783784
+"Amol (metabolism)","ROIscope",22,61,0.769144144144144
+"Amol (metabolism)","ROIscope",23,61,0.748873873873874
+"Amol (metabolism)","ROIscope",24,61,0.766891891891892
+"Amol (metabolism)","ROIscope",25,61,0.795045045045045
+"Amol (metabolism)","ROIscope",26,61,0.769144144144144
+"Amol (metabolism)","ROIscope",27,61,0.740990990990991
+"Amol (metabolism)","ROIscope",28,61,0.759009009009009
+"Amol (metabolism)","ROIscope",29,61,0.745495495495496
+"Amol (metabolism)","ROIscope",30,61,0.769144144144144
+"Amol (metabolism)","ROIscope",31,61,0.751126126126126
+"Amol (metabolism)","ROIscope",32,61,0.771396396396396
+"Amol (metabolism)","ROIscope",33,61,0.78490990990991
+"Amol (metabolism)","ROIscope",34,61,0.75563063063063
+"Amol (metabolism)","ROIscope",35,61,0.754504504504504
+"Amol (metabolism)","ROIscope",36,61,0.744369369369369
+"Amol (metabolism)","ROIscope",37,61,0.754504504504505
+"Amol (metabolism)","ROIscope",38,61,0.762387387387387
+"Amol (metabolism)","ROIscope",39,61,0.772522522522523
+"Amol (metabolism)","ROIscope",40,61,0.766891891891892
+"Amol (metabolism)","ROIscope",41,61,0.752252252252252
+"Amol (metabolism)","ROIscope",42,61,0.751126126126126
+"Amol (metabolism)","ROIscope",43,61,0.752252252252252
+"Amol (metabolism)","ROIscope",44,61,0.768018018018018
+"Amol (metabolism)","ROIscope",45,61,0.761261261261261
+"Amol (metabolism)","ROIscope",46,61,0.759009009009009
+"Amol (metabolism)","ROIscope",47,61,0.742117117117117
+"Amol (metabolism)","ROIscope",48,61,0.75563063063063
+"Amol (metabolism)","ROIscope",49,61,0.754504504504504
+"Amol (metabolism)","ROIscope",50,61,0.75563063063063
+"D + Imol","ROIscope",1,61,0.686936936936937
+"D + Imol","ROIscope",2,61,0.689189189189189
+"D + Imol","ROIscope",3,61,0.68018018018018
+"D + Imol","ROIscope",4,61,0.720720720720721
+"D + Imol","ROIscope",5,61,0.668918918918919
+"D + Imol","ROIscope",6,61,0.649774774774775
+"D + Imol","ROIscope",7,61,0.652027027027027
+"D + Imol","ROIscope",8,61,0.641891891891892
+"D + Imol","ROIscope",9,61,0.648648648648649
+"D + Imol","ROIscope",10,61,0.663288288288288
+"D + Imol","ROIscope",11,61,0.662162162162162
+"D + Imol","ROIscope",12,61,0.663288288288288
+"D + Imol","ROIscope",13,61,0.710585585585586
+"D + Imol","ROIscope",14,61,0.71509009009009
+"D + Imol","ROIscope",15,61,0.671171171171171
+"D + Imol","ROIscope",16,61,0.654279279279279
+"D + Imol","ROIscope",17,61,0.65990990990991
+"D + Imol","ROIscope",18,61,0.634009009009009
+"D + Imol","ROIscope",19,61,0.681306306306306
+"D + Imol","ROIscope",20,61,0.646396396396397
+"D + Imol","ROIscope",21,61,0.664414414414414
+"D + Imol","ROIscope",22,61,0.655405405405405
+"D + Imol","ROIscope",23,61,0.671171171171171
+"D + Imol","ROIscope",24,61,0.69481981981982
+"D + Imol","ROIscope",25,61,0.671171171171171
+"D + Imol","ROIscope",26,61,0.631756756756757
+"D + Imol","ROIscope",27,61,0.665540540540541
+"D + Imol","ROIscope",28,61,0.692567567567568
+"D + Imol","ROIscope",29,61,0.667792792792793
+"D + Imol","ROIscope",30,61,0.662162162162162
+"D + Imol","ROIscope",31,61,0.690315315315315
+"D + Imol","ROIscope",32,61,0.670045045045045
+"D + Imol","ROIscope",33,61,0.695945945945946
+"D + Imol","ROIscope",34,61,0.620495495495496
+"D + Imol","ROIscope",35,61,0.65990990990991
+"D + Imol","ROIscope",36,61,0.634009009009009
+"D + Imol","ROIscope",37,61,0.649774774774775
+"D + Imol","ROIscope",38,61,0.695945945945946
+"D + Imol","ROIscope",39,61,0.666666666666667
+"D + Imol","ROIscope",40,61,0.717342342342343
+"D + Imol","ROIscope",41,61,0.708333333333334
+"D + Imol","ROIscope",42,61,0.636261261261261
+"D + Imol","ROIscope",43,61,0.66554054054054
+"D + Imol","ROIscope",44,61,0.627252252252252
+"D + Imol","ROIscope",45,61,0.703828828828829
+"D + Imol","ROIscope",46,61,0.679054054054054
+"D + Imol","ROIscope",47,61,0.68018018018018
+"D + Imol","ROIscope",48,61,0.644144144144144
+"D + Imol","ROIscope",49,61,0.653153153153153
+"D + Imol","ROIscope",50,61,0.658783783783784
+"D + Bmol","ROIscope",1,61,0.686936936936937
+"D + Bmol","ROIscope",2,61,0.649774774774775
+"D + Bmol","ROIscope",3,61,0.664414414414415
+"D + Bmol","ROIscope",4,61,0.664414414414415
+"D + Bmol","ROIscope",5,61,0.649774774774775
+"D + Bmol","ROIscope",6,61,0.668918918918919
+"D + Bmol","ROIscope",7,61,0.648648648648649
+"D + Bmol","ROIscope",8,61,0.667792792792793
+"D + Bmol","ROIscope",9,61,0.649774774774775
+"D + Bmol","ROIscope",10,61,0.690315315315315
+"D + Bmol","ROIscope",11,61,0.695945945945946
+"D + Bmol","ROIscope",12,61,0.728603603603603
+"D + Bmol","ROIscope",13,61,0.628378378378378
+"D + Bmol","ROIscope",14,61,0.666666666666667
+"D + Bmol","ROIscope",15,61,0.652027027027027
+"D + Bmol","ROIscope",16,61,0.632882882882883
+"D + Bmol","ROIscope",17,61,0.657657657657658
+"D + Bmol","ROIscope",18,61,0.662162162162162
+"D + Bmol","ROIscope",19,61,0.706081081081081
+"D + Bmol","ROIscope",20,61,0.655405405405405
+"D + Bmol","ROIscope",21,61,0.653153153153153
+"D + Bmol","ROIscope",22,61,0.670045045045045
+"D + Bmol","ROIscope",23,61,0.662162162162162
+"D + Bmol","ROIscope",24,61,0.66554054054054
+"D + Bmol","ROIscope",25,61,0.665540540540541
+"D + Bmol","ROIscope",26,61,0.681306306306306
+"D + Bmol","ROIscope",27,61,0.646396396396396
+"D + Bmol","ROIscope",28,61,0.692567567567568
+"D + Bmol","ROIscope",29,61,0.652027027027027
+"D + Bmol","ROIscope",30,61,0.675675675675676
+"D + Bmol","ROIscope",31,61,0.63963963963964
+"D + Bmol","ROIscope",32,61,0.701576576576577
+"D + Bmol","ROIscope",33,61,0.640765765765766
+"D + Bmol","ROIscope",34,61,0.671171171171171
+"D + Bmol","ROIscope",35,61,0.663288288288288
+"D + Bmol","ROIscope",36,61,0.64527027027027
+"D + Bmol","ROIscope",37,61,0.717342342342342
+"D + Bmol","ROIscope",38,61,0.656531531531531
+"D + Bmol","ROIscope",39,61,0.671171171171171
+"D + Bmol","ROIscope",40,61,0.689189189189189
+"D + Bmol","ROIscope",41,61,0.666666666666667
+"D + Bmol","ROIscope",42,61,0.697072072072072
+"D + Bmol","ROIscope",43,61,0.636261261261261
+"D + Bmol","ROIscope",44,61,0.665540540540541
+"D + Bmol","ROIscope",45,61,0.689189189189189
+"D + Bmol","ROIscope",46,61,0.627252252252252
+"D + Bmol","ROIscope",47,61,0.654279279279279
+"D + Bmol","ROIscope",48,61,0.695945945945946
+"D + Bmol","ROIscope",49,61,0.71509009009009
+"D + Bmol","ROIscope",50,61,0.654279279279279
+"S2omics","S2omics",1,58,0.443181818181818
+"S2omics","S2omics",2,58,0.512626262626263
+"S2omics","S2omics",3,58,0.517676767676768
+"S2omics","S2omics",4,58,0.522727272727273
+"S2omics","S2omics",5,58,0.393308080808081
+"S2omics","S2omics",6,58,0.481060606060606
+"S2omics","S2omics",7,58,0.470959595959596
+"S2omics","S2omics",8,58,0.487373737373737
+"S2omics","S2omics",9,58,0.488636363636364
+"S2omics","S2omics",10,58,0.421085858585859
+"S2omics","S2omics",11,58,0.477272727272727
+"S2omics","S2omics",12,58,0.450757575757576
+"S2omics","S2omics",13,58,0.450757575757576
+"S2omics","S2omics",14,58,0.421717171717172
+"S2omics","S2omics",15,58,0.448232323232323
+"S2omics","S2omics",16,58,0.497474747474748
+"S2omics","S2omics",17,58,0.433080808080808
+"S2omics","S2omics",18,58,0.41540404040404
+"S2omics","S2omics",19,58,0.431186868686869
+"S2omics","S2omics",20,58,0.446969696969697
+"S2omics","S2omics",21,58,0.496843434343434
+"S2omics","S2omics",22,58,0.464646464646465
+"S2omics","S2omics",23,58,0.443181818181818
+"S2omics","S2omics",24,58,0.452020202020202
+"S2omics","S2omics",25,58,0.433080808080808
+"S2omics","S2omics",26,58,0.525252525252525
+"S2omics","S2omics",27,58,0.436237373737374
+"S2omics","S2omics",28,58,0.410353535353535
+"S2omics","S2omics",29,58,0.453282828282828
+"S2omics","S2omics",30,58,0.431818181818182
+"S2omics","S2omics",31,58,0.400252525252525
+"S2omics","S2omics",32,58,0.473484848484848
+"S2omics","S2omics",33,58,0.401515151515151
+"S2omics","S2omics",34,58,0.494318181818182
+"S2omics","S2omics",35,58,0.44949494949495
+"S2omics","S2omics",36,58,0.406565656565657
+"S2omics","S2omics",37,58,0.460858585858586
+"S2omics","S2omics",38,58,0.463383838383838
+"S2omics","S2omics",39,58,0.428030303030303
+"S2omics","S2omics",40,58,0.521464646464646
+"S2omics","S2omics",41,58,0.501262626262626
+"S2omics","S2omics",42,58,0.422979797979798
+"S2omics","S2omics",43,58,0.44949494949495
+"S2omics","S2omics",44,58,0.422979797979798
+"S2omics","S2omics",45,58,0.503787878787879
+"S2omics","S2omics",46,58,0.484848484848485
+"S2omics","S2omics",47,58,0.41540404040404
+"S2omics","S2omics",48,58,0.452020202020202
+"S2omics","S2omics",49,58,0.440025252525252
+"S2omics","S2omics",50,58,0.472222222222222
+"Whole section","Whole section",1,61,0.662162162162162
+"Whole section","Whole section",2,61,0.612612612612613
+"Whole section","Whole section",3,61,0.647522522522523
+"Whole section","Whole section",4,61,0.654279279279279
+"Whole section","Whole section",5,61,0.615990990990991
+"Whole section","Whole section",6,61,0.641891891891892
+"Whole section","Whole section",7,61,0.632882882882883
+"Whole section","Whole section",8,61,0.64527027027027
+"Whole section","Whole section",9,61,0.618243243243244
+"Whole section","Whole section",10,61,0.626126126126126
+"Whole section","Whole section",11,61,0.640765765765766
+"Whole section","Whole section",12,61,0.636261261261261
+"Whole section","Whole section",13,61,0.606981981981982
+"Whole section","Whole section",14,61,0.644144144144144
+"Whole section","Whole section",15,61,0.600225225225225
+"Whole section","Whole section",16,61,0.621621621621622
+"Whole section","Whole section",17,61,0.644144144144144
+"Whole section","Whole section",18,61,0.595720720720721
+"Whole section","Whole section",19,61,0.625
+"Whole section","Whole section",20,61,0.649774774774775
+"Whole section","Whole section",21,61,0.618243243243243
+"Whole section","Whole section",22,61,0.588963963963964
+"Whole section","Whole section",23,61,0.630630630630631
+"Whole section","Whole section",24,61,0.617117117117117
+"Whole section","Whole section",25,61,0.628378378378378
+"Whole section","Whole section",26,61,0.643018018018018
+"Whole section","Whole section",27,61,0.617117117117117
+"Whole section","Whole section",28,61,0.603603603603604
+"Whole section","Whole section",29,61,0.623873873873874
+"Whole section","Whole section",30,61,0.615990990990991
+"Whole section","Whole section",31,61,0.634009009009009
+"Whole section","Whole section",32,61,0.625
+"Whole section","Whole section",33,61,0.60472972972973
+"Whole section","Whole section",34,61,0.626126126126126
+"Whole section","Whole section",35,61,0.608108108108108
+"Whole section","Whole section",36,61,0.615990990990991
+"Whole section","Whole section",37,61,0.617117117117117
+"Whole section","Whole section",38,61,0.628378378378378
+"Whole section","Whole section",39,61,0.594594594594595
+"Whole section","Whole section",40,61,0.648648648648649
+"Whole section","Whole section",41,61,0.656531531531532
+"Whole section","Whole section",42,61,0.648648648648649
+"Whole section","Whole section",43,61,0.655405405405405
+"Whole section","Whole section",44,61,0.638513513513513
+"Whole section","Whole section",45,61,0.644144144144144
+"Whole section","Whole section",46,61,0.635135135135135
+"Whole section","Whole section",47,61,0.630630630630631
+"Whole section","Whole section",48,61,0.594594594594594
+"Whole section","Whole section",49,61,0.641891891891892
+"Whole section","Whole section",50,61,0.64527027027027
+"Random","Random",1,61,0.505067567567568
+"Random","Random",2,61,0.571509009009009
+"Random","Random",3,61,0.555743243243243
+"Random","Random",4,61,0.557432432432432
+"Random","Random",5,61,0.557432432432432
+"Random","Random",6,61,0.537162162162162
+"Random","Random",7,61,0.532657657657658
+"Random","Random",8,61,0.547297297297297
+"Random","Random",9,61,0.542792792792793
+"Random","Random",10,61,0.560810810810811
+"Random","Random",11,61,0.545045045045045
+"Random","Random",12,61,0.554054054054054
+"Random","Random",13,61,0.533220720720721
+"Random","Random",14,61,0.581081081081081
+"Random","Random",15,61,0.546171171171171
+"Random","Random",16,61,0.558558558558559
+"Random","Random",17,61,0.560810810810811
+"Random","Random",18,61,0.564189189189189
+"Random","Random",19,61,0.551801801801802
+"Random","Random",20,61,0.554054054054054
+"Random","Random",21,61,0.54054054054054
+"Random","Random",22,61,0.536036036036036
+"Random","Random",23,61,0.533783783783784
+"Random","Random",24,61,0.541666666666667
+"Random","Random",25,61,0.552927927927928
+"Random","Random",26,61,0.540540540540541
+"Random","Random",27,61,0.539977477477477
+"Random","Random",28,61,0.567567567567568
+"Random","Random",29,61,0.523648648648649
+"Random","Random",30,61,0.537162162162162
+"Random","Random",31,61,0.516891891891892
+"Random","Random",32,61,0.566441441441441
+"Random","Random",33,61,0.545608108108108
+"Random","Random",34,61,0.522522522522522
+"Random","Random",35,61,0.541666666666667
+"Random","Random",36,61,0.509009009009009
+"Random","Random",37,61,0.560810810810811
+"Random","Random",38,61,0.55518018018018
+"Random","Random",39,61,0.539414414414414
+"Random","Random",40,61,0.55518018018018
+"Random","Random",41,61,0.522522522522523
+"Random","Random",42,61,0.587837837837838
+"Random","Random",43,61,0.486486486486486
+"Random","Random",44,61,0.550112612612613
+"Random","Random",45,61,0.545045045045045
+"Random","Random",46,61,0.521396396396396
+"Random","Random",47,61,0.548986486486487
+"Random","Random",48,61,0.584459459459459
+"Random","Random",49,61,0.558558558558559
+"Random","Random",50,61,0.531531531531532
+"Rmol","ROIscope",1,61,0.533220720720721
+"Rmol","ROIscope",2,61,0.556306306306306
+"Rmol","ROIscope",3,61,0.532094594594595
+"Rmol","ROIscope",4,61,0.506756756756757
+"Rmol","ROIscope",5,61,0.582207207207207
+"Rmol","ROIscope",6,61,0.515765765765766
+"Rmol","ROIscope",7,61,0.53490990990991
+"Rmol","ROIscope",8,61,0.585022522522522
+"Rmol","ROIscope",9,61,0.486486486486487
+"Rmol","ROIscope",10,61,0.498873873873874
+"Rmol","ROIscope",11,61,0.581081081081081
+"Rmol","ROIscope",12,61,0.531531531531532
+"Rmol","ROIscope",13,61,0.531531531531531
+"Rmol","ROIscope",14,61,0.549549549549549
+"Rmol","ROIscope",15,61,0.497184684684685
+"Rmol","ROIscope",16,61,0.529279279279279
+"Rmol","ROIscope",17,61,0.51463963963964
+"Rmol","ROIscope",18,61,0.515765765765766
+"Rmol","ROIscope",19,61,0.503378378378378
+"Rmol","ROIscope",20,61,0.570945945945946
+"Rmol","ROIscope",21,61,0.524774774774775
+"Rmol","ROIscope",22,61,0.558558558558559
+"Rmol","ROIscope",23,61,0.543918918918919
+"Rmol","ROIscope",24,61,0.574887387387387
+"Rmol","ROIscope",25,61,0.567567567567568
+"Rmol","ROIscope",26,61,0.5
+"Rmol","ROIscope",27,61,0.539414414414414
+"Rmol","ROIscope",28,61,0.550675675675676
+"Rmol","ROIscope",29,61,0.536599099099099
+"Rmol","ROIscope",30,61,0.52027027027027
+"Rmol","ROIscope",31,61,0.536036036036036
+"Rmol","ROIscope",32,61,0.547297297297297
+"Rmol","ROIscope",33,61,0.519144144144144
+"Rmol","ROIscope",34,61,0.509572072072072
+"Rmol","ROIscope",35,61,0.552927927927928
+"Rmol","ROIscope",36,61,0.560247747747748
+"Rmol","ROIscope",37,61,0.506193693693694
+"Rmol","ROIscope",38,61,0.548423423423423
+"Rmol","ROIscope",39,61,0.529279279279279
+"Rmol","ROIscope",40,61,0.483108108108108
+"Rmol","ROIscope",41,61,0.509009009009009
+"Rmol","ROIscope",42,61,0.530405405405405
+"Rmol","ROIscope",43,61,0.55518018018018
+"Rmol","ROIscope",44,61,0.548423423423423
+"Rmol","ROIscope",45,61,0.524211711711712
+"Rmol","ROIscope",46,61,0.572072072072072
+"Rmol","ROIscope",47,61,0.57545045045045
+"Rmol","ROIscope",48,61,0.518581081081081
+"Rmol","ROIscope",49,61,0.533783783783784
+"Rmol","ROIscope",50,61,0.535472972972973
+"Imol","ROIscope",1,61,0.61936936936937
+"Imol","ROIscope",2,61,0.634009009009009
+"Imol","ROIscope",3,61,0.654279279279279
+"Imol","ROIscope",4,61,0.663288288288288
+"Imol","ROIscope",5,61,0.606981981981982
+"Imol","ROIscope",6,61,0.612612612612613
+"Imol","ROIscope",7,61,0.648648648648649
+"Imol","ROIscope",8,61,0.638513513513514
+"Imol","ROIscope",9,61,0.67454954954955
+"Imol","ROIscope",10,61,0.679054054054054
+"Imol","ROIscope",11,61,0.650900900900901
+"Imol","ROIscope",12,61,0.600225225225225
+"Imol","ROIscope",13,61,0.648648648648648
+"Imol","ROIscope",14,61,0.652027027027027
+"Imol","ROIscope",15,61,0.623873873873874
+"Imol","ROIscope",16,61,0.637387387387387
+"Imol","ROIscope",17,61,0.618243243243243
+"Imol","ROIscope",18,61,0.644144144144144
+"Imol","ROIscope",19,61,0.64527027027027
+"Imol","ROIscope",20,61,0.609234234234234
+"Imol","ROIscope",21,61,0.655405405405406
+"Imol","ROIscope",22,61,0.634009009009009
+"Imol","ROIscope",23,61,0.655405405405405
+"Imol","ROIscope",24,61,0.630630630630631
+"Imol","ROIscope",25,61,0.634009009009009
+"Imol","ROIscope",26,61,0.637387387387388
+"Imol","ROIscope",27,61,0.630630630630631
+"Imol","ROIscope",28,61,0.620495495495496
+"Imol","ROIscope",29,61,0.621621621621622
+"Imol","ROIscope",30,61,0.620495495495495
+"Imol","ROIscope",31,61,0.631756756756757
+"Imol","ROIscope",32,61,0.608108108108108
+"Imol","ROIscope",33,61,0.655405405405405
+"Imol","ROIscope",34,61,0.641891891891892
+"Imol","ROIscope",35,61,0.657657657657658
+"Imol","ROIscope",36,61,0.644144144144144
+"Imol","ROIscope",37,61,0.615990990990991
+"Imol","ROIscope",38,61,0.600225225225225
+"Imol","ROIscope",39,61,0.595720720720721
+"Imol","ROIscope",40,61,0.648648648648649
+"Imol","ROIscope",41,61,0.662162162162162
+"Imol","ROIscope",42,61,0.602477477477477
+"Imol","ROIscope",43,61,0.602477477477478
+"Imol","ROIscope",44,61,0.573198198198198
+"Imol","ROIscope",45,61,0.637387387387388
+"Imol","ROIscope",46,61,0.644144144144144
+"Imol","ROIscope",47,61,0.620495495495496
+"Imol","ROIscope",48,61,0.588963963963964
+"Imol","ROIscope",49,61,0.667792792792793
+"Imol","ROIscope",50,61,0.605855855855856
+"Bmol","ROIscope",1,61,0.573198198198198
+"Bmol","ROIscope",2,61,0.59009009009009
+"Bmol","ROIscope",3,61,0.608108108108108
+"Bmol","ROIscope",4,61,0.591216216216216
+"Bmol","ROIscope",5,61,0.63963963963964
+"Bmol","ROIscope",6,61,0.605855855855856
+"Bmol","ROIscope",7,61,0.632882882882883
+"Bmol","ROIscope",8,61,0.586711711711712
+"Bmol","ROIscope",9,61,0.633445945945946
+"Bmol","ROIscope",10,61,0.588400900900901
+"Bmol","ROIscope",11,61,0.614864864864865
+"Bmol","ROIscope",12,61,0.612612612612613
+"Bmol","ROIscope",13,61,0.611486486486487
+"Bmol","ROIscope",14,61,0.601351351351351
+"Bmol","ROIscope",15,61,0.613738738738739
+"Bmol","ROIscope",16,61,0.570945945945946
+"Bmol","ROIscope",17,61,0.605855855855856
+"Bmol","ROIscope",18,61,0.576013513513513
+"Bmol","ROIscope",19,61,0.599099099099099
+"Bmol","ROIscope",20,61,0.552927927927928
+"Bmol","ROIscope",21,61,0.618243243243243
+"Bmol","ROIscope",22,61,0.627252252252252
+"Bmol","ROIscope",23,61,0.584459459459459
+"Bmol","ROIscope",24,61,0.567567567567568
+"Bmol","ROIscope",25,61,0.636261261261261
+"Bmol","ROIscope",26,61,0.605855855855856
+"Bmol","ROIscope",27,61,0.574887387387387
+"Bmol","ROIscope",28,61,0.54954954954955
+"Bmol","ROIscope",29,61,0.615990990990991
+"Bmol","ROIscope",30,61,0.641891891891892
+"Bmol","ROIscope",31,61,0.541666666666667
+"Bmol","ROIscope",32,61,0.601351351351351
+"Bmol","ROIscope",33,61,0.585585585585586
+"Bmol","ROIscope",34,61,0.638513513513514
+"Bmol","ROIscope",35,61,0.613175675675676
+"Bmol","ROIscope",36,61,0.618243243243243
+"Bmol","ROIscope",37,61,0.617117117117117
+"Bmol","ROIscope",38,61,0.582207207207207
+"Bmol","ROIscope",39,61,0.625
+"Bmol","ROIscope",40,61,0.567004504504504
+"Bmol","ROIscope",41,61,0.578265765765766
+"Bmol","ROIscope",42,61,0.581081081081081
+"Bmol","ROIscope",43,61,0.573198198198198
+"Bmol","ROIscope",44,61,0.614864864864865
+"Bmol","ROIscope",45,61,0.578828828828829
+"Bmol","ROIscope",46,61,0.636824324324325
+"Bmol","ROIscope",47,61,0.612612612612613
+"Bmol","ROIscope",48,61,0.59009009009009
+"Bmol","ROIscope",49,61,0.56981981981982
+"Bmol","ROIscope",50,61,0.581081081081081
+"D","ROIscope",1,61,0.667792792792793
+"D","ROIscope",2,61,0.691441441441441
+"D","ROIscope",3,61,0.684684684684685
+"D","ROIscope",4,61,0.65990990990991
+"D","ROIscope",5,61,0.664414414414414
+"D","ROIscope",6,61,0.630630630630631
+"D","ROIscope",7,61,0.649774774774775
+"D","ROIscope",8,61,0.689189189189189
+"D","ROIscope",9,61,0.655405405405405
+"D","ROIscope",10,61,0.655405405405406
+"D","ROIscope",11,61,0.657657657657658
+"D","ROIscope",12,61,0.681306306306306
+"D","ROIscope",13,61,0.650900900900901
+"D","ROIscope",14,61,0.665540540540541
+"D","ROIscope",15,61,0.661036036036036
+"D","ROIscope",16,61,0.667792792792793
+"D","ROIscope",17,61,0.664414414414415
+"D","ROIscope",18,61,0.676801801801802
+"D","ROIscope",19,61,0.643018018018018
+"D","ROIscope",20,61,0.671171171171171
+"D","ROIscope",21,61,0.672297297297297
+"D","ROIscope",22,61,0.668918918918919
+"D","ROIscope",23,61,0.658783783783784
+"D","ROIscope",24,61,0.65990990990991
+"D","ROIscope",25,61,0.640765765765766
+"D","ROIscope",26,61,0.654279279279279
+"D","ROIscope",27,61,0.634009009009009
+"D","ROIscope",28,61,0.658783783783784
+"D","ROIscope",29,61,0.641891891891892
+"D","ROIscope",30,61,0.668918918918919
+"D","ROIscope",31,61,0.661036036036036
+"D","ROIscope",32,61,0.673423423423424
+"D","ROIscope",33,61,0.64527027027027
+"D","ROIscope",34,61,0.657657657657658
+"D","ROIscope",35,61,0.673423423423423
+"D","ROIscope",36,61,0.650900900900901
+"D","ROIscope",37,61,0.682432432432433
+"D","ROIscope",38,61,0.664414414414415
+"D","ROIscope",39,61,0.681306306306306
+"D","ROIscope",40,61,0.672297297297297
+"D","ROIscope",41,61,0.682432432432433
+"D","ROIscope",42,61,0.682432432432433
+"D","ROIscope",43,61,0.658783783783784
+"D","ROIscope",44,61,0.699324324324324
+"D","ROIscope",45,61,0.644144144144144
+"D","ROIscope",46,61,0.656531531531531
+"D","ROIscope",47,61,0.664414414414415
+"D","ROIscope",48,61,0.68018018018018
+"D","ROIscope",49,61,0.661036036036036
+"D","ROIscope",50,61,0.679054054054054
+"Tumour-rich","Tumour-rich",1,61,0.599099099099099
+"Tumour-rich","Tumour-rich",2,61,0.570945945945946
+"Tumour-rich","Tumour-rich",3,61,0.547297297297297
+"Tumour-rich","Tumour-rich",4,61,0.513513513513513
+"Tumour-rich","Tumour-rich",5,61,0.495495495495495
+"Tumour-rich","Tumour-rich",6,61,0.56981981981982
+"Tumour-rich","Tumour-rich",7,61,0.547297297297297
+"Tumour-rich","Tumour-rich",8,61,0.454391891891892
+"Tumour-rich","Tumour-rich",9,61,0.542792792792793
+"Tumour-rich","Tumour-rich",10,61,0.588963963963964
+"Tumour-rich","Tumour-rich",11,61,0.490990990990991
+"Tumour-rich","Tumour-rich",12,61,0.552927927927928
+"Tumour-rich","Tumour-rich",13,61,0.53490990990991
+"Tumour-rich","Tumour-rich",14,61,0.506756756756757
+"Tumour-rich","Tumour-rich",15,61,0.503378378378379
+"Tumour-rich","Tumour-rich",16,61,0.543918918918919
+"Tumour-rich","Tumour-rich",17,61,0.471846846846847
+"Tumour-rich","Tumour-rich",18,61,0.574324324324324
+"Tumour-rich","Tumour-rich",19,61,0.493243243243243
+"Tumour-rich","Tumour-rich",20,61,0.512387387387388
+"Tumour-rich","Tumour-rich",21,61,0.548423423423423
+"Tumour-rich","Tumour-rich",22,61,0.506756756756757
+"Tumour-rich","Tumour-rich",23,61,0.527027027027027
+"Tumour-rich","Tumour-rich",24,61,0.512387387387387
+"Tumour-rich","Tumour-rich",25,61,0.495495495495495
+"Tumour-rich","Tumour-rich",26,61,0.576576576576577
+"Tumour-rich","Tumour-rich",27,61,0.491554054054054
+"Tumour-rich","Tumour-rich",28,61,0.483108108108108
+"Tumour-rich","Tumour-rich",29,61,0.532657657657658
+"Tumour-rich","Tumour-rich",30,61,0.536036036036036
+"Tumour-rich","Tumour-rich",31,61,0.541666666666667
+"Tumour-rich","Tumour-rich",32,61,0.567567567567568
+"Tumour-rich","Tumour-rich",33,61,0.615990990990991
+"Tumour-rich","Tumour-rich",34,61,0.561936936936937
+"Tumour-rich","Tumour-rich",35,61,0.449324324324324
+"Tumour-rich","Tumour-rich",36,61,0.606981981981982
+"Tumour-rich","Tumour-rich",37,61,0.54054054054054
+"Tumour-rich","Tumour-rich",38,61,0.54954954954955
+"Tumour-rich","Tumour-rich",39,61,0.538288288288288
+"Tumour-rich","Tumour-rich",40,61,0.483108108108108
+"Tumour-rich","Tumour-rich",41,61,0.530405405405405
+"Tumour-rich","Tumour-rich",42,61,0.548423423423423
+"Tumour-rich","Tumour-rich",43,61,0.614864864864865
+"Tumour-rich","Tumour-rich",44,61,0.550675675675676
+"Tumour-rich","Tumour-rich",45,61,0.536036036036036
+"Tumour-rich","Tumour-rich",46,61,0.547297297297297
+"Tumour-rich","Tumour-rich",47,61,0.529279279279279
+"Tumour-rich","Tumour-rich",48,61,0.529279279279279
+"Tumour-rich","Tumour-rich",49,61,0.466216216216216
+"Tumour-rich","Tumour-rich",50,61,0.554617117117117

@@ -1,0 +1,421 @@
+"section","method","modality","agreement"
+"ST1","Rmol","Cell type",0.986369488585998
+"ST1","Rmol","Morphology",0.962102028213243
+"ST1","Rmorph","Cell type",0.950642604145059
+"ST1","Rmorph","Morphology",0.992193486680135
+"ST1","Rmol + Rmorph","Cell type",0.973074152301942
+"ST1","Rmol + Rmorph","Morphology",0.975230982274694
+"ST1","S2omics","Cell type",0.945509773800774
+"ST1","S2omics","Morphology",0.872389118356598
+"ST1","Random","Cell type",0.839846219680697
+"ST1","Random","Morphology",0.954235066247309
+"ST3","Rmol","Cell type",0.991990668002545
+"ST3","Rmol","Morphology",0.939554427766194
+"ST3","Rmorph","Cell type",0.881653306136347
+"ST3","Rmorph","Morphology",0.984837305903568
+"ST3","Rmol + Rmorph","Cell type",0.970315862585494
+"ST3","Rmol + Rmorph","Morphology",0.971815811160661
+"ST3","S2omics","Cell type",0.884055529299844
+"ST3","S2omics","Morphology",0.931494818554851
+"ST3","Random","Cell type",0.883215838136261
+"ST3","Random","Morphology",0.894339851242518
+"ST33","Rmol","Cell type",0.987214823185146
+"ST33","Rmol","Morphology",0.927264522039912
+"ST33","Rmorph","Cell type",0.913921426337441
+"ST33","Rmorph","Morphology",0.980481518634164
+"ST33","Rmol + Rmorph","Cell type",0.980125408363192
+"ST33","Rmol + Rmorph","Morphology",0.944820098805354
+"ST33","S2omics","Cell type",0.89584823180409
+"ST33","S2omics","Morphology",0.93086496336452
+"ST33","Random","Cell type",0.914165050185627
+"ST33","Random","Morphology",0.790730313123752
+"ST34","Rmol","Cell type",0.994238524919431
+"ST34","Rmol","Morphology",0.97625535427423
+"ST34","Rmorph","Cell type",0.984157926196692
+"ST34","Rmorph","Morphology",0.998293253355817
+"ST34","Rmol + Rmorph","Cell type",0.989621443514659
+"ST34","Rmol + Rmorph","Morphology",0.994381562875872
+"ST34","S2omics","Cell type",0.983234085267521
+"ST34","S2omics","Morphology",0.974622407368001
+"ST34","Random","Cell type",0.853752992483975
+"ST34","Random","Morphology",0.927833441633452
+"ST35","Rmol","Cell type",0.991407898115974
+"ST35","Rmol","Morphology",0.919487193899173
+"ST35","Rmorph","Cell type",0.981260263057754
+"ST35","Rmorph","Morphology",0.994247133874133
+"ST35","Rmol + Rmorph","Cell type",0.989332300112418
+"ST35","Rmol + Rmorph","Morphology",0.990872373823447
+"ST35","S2omics","Cell type",0.986822861840908
+"ST35","S2omics","Morphology",0.888079062963508
+"ST35","Random","Cell type",0.979520266976963
+"ST35","Random","Morphology",0.939611866776113
+"ST36","Rmol","Cell type",0.993215240516756
+"ST36","Rmol","Morphology",0.979069292692638
+"ST36","Rmorph","Cell type",0.959578026485739
+"ST36","Rmorph","Morphology",0.986856371178071
+"ST36","Rmol + Rmorph","Cell type",0.990300260863563
+"ST36","Rmol + Rmorph","Morphology",0.981170589932071
+"ST36","S2omics","Cell type",0.982068174773877
+"ST36","S2omics","Morphology",0.972764901807089
+"ST36","Random","Cell type",0.901735023306368
+"ST36","Random","Morphology",0.960482773371591
+"ST37","Rmol","Cell type",0.995184825319041
+"ST37","Rmol","Morphology",0.973794944355605
+"ST37","Rmorph","Cell type",0.983026571490585
+"ST37","Rmorph","Morphology",0.987826272909336
+"ST37","Rmol + Rmorph","Cell type",0.989929152159699
+"ST37","Rmol + Rmorph","Morphology",0.985632576716241
+"ST37","S2omics","Cell type",0.991832647765277
+"ST37","S2omics","Morphology",0.945708332755905
+"ST37","Random","Cell type",0.961092134648111
+"ST37","Random","Morphology",0.971753341096527
+"ST38","Rmol","Cell type",0.997891855681188
+"ST38","Rmol","Morphology",0.96789795887849
+"ST38","Rmorph","Cell type",0.971979148418088
+"ST38","Rmorph","Morphology",0.99167771709776
+"ST38","Rmol + Rmorph","Cell type",0.994062126863846
+"ST38","Rmol + Rmorph","Morphology",0.986619944733305
+"ST38","S2omics","Cell type",0.937286389522922
+"ST38","S2omics","Morphology",0.953549097532086
+"ST38","Random","Cell type",0.946658357572021
+"ST38","Random","Morphology",0.948931582269513
+"ST39","Rmol","Cell type",0.993013074798055
+"ST39","Rmol","Morphology",0.944138370603468
+"ST39","Rmorph","Cell type",0.969535679950741
+"ST39","Rmorph","Morphology",0.990439349649426
+"ST39","Rmol + Rmorph","Cell type",0.985131529633406
+"ST39","Rmol + Rmorph","Morphology",0.975541651124806
+"ST39","S2omics","Cell type",0.938011974696682
+"ST39","S2omics","Morphology",0.934296609568959
+"ST39","Random","Cell type",0.959532072488587
+"ST39","Random","Morphology",0.960000392803514
+"ST40","Rmol","Cell type",0.966051066232197
+"ST40","Rmol","Morphology",0.880129737360999
+"ST40","Rmorph","Cell type",0.923578483915646
+"ST40","Rmorph","Morphology",0.990660385912179
+"ST40","Rmol + Rmorph","Cell type",0.963345799641994
+"ST40","Rmol + Rmorph","Morphology",0.975400297660341
+"ST40","S2omics","Cell type",0.872588506880264
+"ST40","S2omics","Morphology",0.886256175885529
+"ST40","Random","Cell type",0.824531706938283
+"ST40","Random","Morphology",0.880270821336081
+"ST41","Rmol","Cell type",0.991693969861367
+"ST41","Rmol","Morphology",0.92238318134806
+"ST41","Rmorph","Cell type",0.961567362678458
+"ST41","Rmorph","Morphology",0.99326290947269
+"ST41","Rmol + Rmorph","Cell type",0.985048400538561
+"ST41","Rmol + Rmorph","Morphology",0.979260285784757
+"ST41","S2omics","Cell type",0.954946397469943
+"ST41","S2omics","Morphology",0.948326799527585
+"ST41","Random","Cell type",0.97302202844938
+"ST41","Random","Morphology",0.960236625791575
+"ST42","Rmol","Cell type",0.972493549019283
+"ST42","Rmol","Morphology",0.892617097005152
+"ST42","Rmorph","Cell type",0.970138959350481
+"ST42","Rmorph","Morphology",0.989753613663528
+"ST42","Rmol + Rmorph","Cell type",0.970138959350481
+"ST42","Rmol + Rmorph","Morphology",0.989753613663528
+"ST42","S2omics","Cell type",0.889467400945628
+"ST42","S2omics","Morphology",0.918612666863141
+"ST42","Random","Cell type",0.93069072353365
+"ST42","Random","Morphology",0.9870887391477
+"ST43","Rmol","Cell type",0.993000215378535
+"ST43","Rmol","Morphology",0.980407317571319
+"ST43","Rmorph","Cell type",0.990489130230338
+"ST43","Rmorph","Morphology",0.988819819890743
+"ST43","Rmol + Rmorph","Cell type",0.992549714259718
+"ST43","Rmol + Rmorph","Morphology",0.987158169532493
+"ST43","S2omics","Cell type",0.974945372468774
+"ST43","S2omics","Morphology",0.932576537617041
+"ST43","Random","Cell type",0.919224008142454
+"ST43","Random","Morphology",0.976167997131812
+"ST44","Rmol","Cell type",0.981172226736912
+"ST44","Rmol","Morphology",0.965687128652487
+"ST44","Rmorph","Cell type",0.965955997220383
+"ST44","Rmorph","Morphology",0.990575744048917
+"ST44","Rmol + Rmorph","Cell type",0.97276072514098
+"ST44","Rmol + Rmorph","Morphology",0.988058747858793
+"ST44","S2omics","Cell type",0.920204572996498
+"ST44","S2omics","Morphology",0.832276879179948
+"ST44","Random","Cell type",0.932985439979441
+"ST44","Random","Morphology",0.978190012831329
+"ST45","Rmol","Cell type",0.994029477059996
+"ST45","Rmol","Morphology",0.950716520503668
+"ST45","Rmorph","Cell type",0.933689828426961
+"ST45","Rmorph","Morphology",0.99898584502192
+"ST45","Rmol + Rmorph","Cell type",0.986569919947417
+"ST45","Rmol + Rmorph","Morphology",0.995594756718562
+"ST45","S2omics","Cell type",0.949522219616685
+"ST45","S2omics","Morphology",0.980555244161625
+"ST45","Random","Cell type",0.919059964912818
+"ST45","Random","Morphology",0.949197771915753
+"ST46","Rmol","Cell type",0.986525666271811
+"ST46","Rmol","Morphology",0.893087250950873
+"ST46","Rmorph","Cell type",0.941332948679887
+"ST46","Rmorph","Morphology",0.975784478616253
+"ST46","Rmol + Rmorph","Cell type",0.948238427267007
+"ST46","Rmol + Rmorph","Morphology",0.9567138670553
+"ST46","S2omics","Cell type",0.831589248798641
+"ST46","S2omics","Morphology",0.948166646081662
+"ST46","Random","Cell type",0.945938147663822
+"ST46","Random","Morphology",0.920059272856741
+"ST47","Rmol","Cell type",0.991403078085896
+"ST47","Rmol","Morphology",0.948630485380347
+"ST47","Rmorph","Cell type",0.959164449794791
+"ST47","Rmorph","Morphology",0.994716098310318
+"ST47","Rmol + Rmorph","Cell type",0.98156992342252
+"ST47","Rmol + Rmorph","Morphology",0.974198861775352
+"ST47","S2omics","Cell type",0.937145984557298
+"ST47","S2omics","Morphology",0.836172638395124
+"ST47","Random","Cell type",0.977465195302021
+"ST47","Random","Morphology",0.959583153815909
+"ST48","Rmol","Cell type",0.929264862247533
+"ST48","Rmol","Morphology",0.940871381669854
+"ST48","Rmorph","Cell type",0.929264862247533
+"ST48","Rmorph","Morphology",0.940871381669854
+"ST48","Rmol + Rmorph","Cell type",0.929264862247533
+"ST48","Rmol + Rmorph","Morphology",0.940871381669854
+"ST48","S2omics","Cell type",0.821262593130232
+"ST48","S2omics","Morphology",0.878053370917411
+"ST48","Random","Cell type",0.9224623375754
+"ST48","Random","Morphology",0.924100611988624
+"ST5","Rmol","Cell type",0.981938327861017
+"ST5","Rmol","Morphology",0.985090567928774
+"ST5","Rmorph","Cell type",0.974022399747765
+"ST5","Rmorph","Morphology",0.993928262656394
+"ST5","Rmol + Rmorph","Cell type",0.980847821319274
+"ST5","Rmol + Rmorph","Morphology",0.991158732652364
+"ST5","S2omics","Cell type",0.939012013294142
+"ST5","S2omics","Morphology",0.931728538120562
+"ST5","Random","Cell type",0.947815327182415
+"ST5","Random","Morphology",0.901187275970428
+"ST50","Rmol","Cell type",0.976218136032584
+"ST50","Rmol","Morphology",0.937605781998673
+"ST50","Rmorph","Cell type",0.976218136032584
+"ST50","Rmorph","Morphology",0.937605781998673
+"ST50","Rmol + Rmorph","Cell type",0.976218136032584
+"ST50","Rmol + Rmorph","Morphology",0.937605781998673
+"ST50","S2omics","Cell type",0.940681694576116
+"ST50","S2omics","Morphology",0.941181016033004
+"ST50","Random","Cell type",0.976218136032584
+"ST50","Random","Morphology",0.937605781998673
+"ST51","Rmol","Cell type",0.987399079193936
+"ST51","Rmol","Morphology",0.924248482015954
+"ST51","Rmorph","Cell type",0.963140790211683
+"ST51","Rmorph","Morphology",0.997361124452704
+"ST51","Rmol + Rmorph","Cell type",0.980965843879523
+"ST51","Rmol + Rmorph","Morphology",0.986918292781802
+"ST51","S2omics","Cell type",0.968907844277832
+"ST51","S2omics","Morphology",0.987048640636536
+"ST51","Random","Cell type",0.962893228498375
+"ST51","Random","Morphology",0.98695621116681
+"ST52","Rmol","Cell type",0.988107700492225
+"ST52","Rmol","Morphology",0.949410130180491
+"ST52","Rmorph","Cell type",0.971389002733903
+"ST52","Rmorph","Morphology",0.973357667001995
+"ST52","Rmol + Rmorph","Cell type",0.98565948710428
+"ST52","Rmol + Rmorph","Morphology",0.951813693182132
+"ST52","S2omics","Cell type",0.966791285294412
+"ST52","S2omics","Morphology",0.923804161168902
+"ST52","Random","Cell type",0.947517479733351
+"ST52","Random","Morphology",0.891478255484506
+"ST53","Rmol","Cell type",0.996042162644879
+"ST53","Rmol","Morphology",0.981102280066973
+"ST53","Rmorph","Cell type",0.967549421222853
+"ST53","Rmorph","Morphology",0.99456445836829
+"ST53","Rmol + Rmorph","Cell type",0.992299965394442
+"ST53","Rmol + Rmorph","Morphology",0.991916708235318
+"ST53","S2omics","Cell type",0.985129640882387
+"ST53","S2omics","Morphology",0.907655729373252
+"ST53","Random","Cell type",0.912382056815825
+"ST53","Random","Morphology",0.877231226671163
+"ST55","Rmol","Cell type",0.991895090936405
+"ST55","Rmol","Morphology",0.895688994938142
+"ST55","Rmorph","Cell type",0.964377743167948
+"ST55","Rmorph","Morphology",0.952537929472737
+"ST55","Rmol + Rmorph","Cell type",0.99117898759471
+"ST55","Rmol + Rmorph","Morphology",0.947151279594941
+"ST55","S2omics","Cell type",0.952524302649988
+"ST55","S2omics","Morphology",0.823803365566022
+"ST55","Random","Cell type",0.834228718741625
+"ST55","Random","Morphology",0.845351841966002
+"ST56","Rmol","Cell type",0.992822667156902
+"ST56","Rmol","Morphology",0.985558746469396
+"ST56","Rmorph","Cell type",0.9730300325566
+"ST56","Rmorph","Morphology",0.993016588939903
+"ST56","Rmol + Rmorph","Cell type",0.992822667156902
+"ST56","Rmol + Rmorph","Morphology",0.985558746469396
+"ST56","S2omics","Cell type",0.87069504383912
+"ST56","S2omics","Morphology",0.848703765085585
+"ST56","Random","Cell type",0.984943906389017
+"ST56","Random","Morphology",0.98003402276633
+"ST57","Rmol","Cell type",0.994443888403336
+"ST57","Rmol","Morphology",0.942461805420477
+"ST57","Rmorph","Cell type",0.924409693040414
+"ST57","Rmorph","Morphology",0.993951267513887
+"ST57","Rmol + Rmorph","Cell type",0.973142471722289
+"ST57","Rmol + Rmorph","Morphology",0.982247728048991
+"ST57","S2omics","Cell type",0.924465516217289
+"ST57","S2omics","Morphology",0.92566164628231
+"ST57","Random","Cell type",0.828456673227094
+"ST57","Random","Morphology",0.908631532478211
+"ST58","Rmol","Cell type",0.990969475827608
+"ST58","Rmol","Morphology",0.966790955184991
+"ST58","Rmorph","Cell type",0.953888047790873
+"ST58","Rmorph","Morphology",0.995548068366222
+"ST58","Rmol + Rmorph","Cell type",0.986834925795175
+"ST58","Rmol + Rmorph","Morphology",0.985264924155142
+"ST58","S2omics","Cell type",0.974314176036424
+"ST58","S2omics","Morphology",0.93707801065157
+"ST58","Random","Cell type",0.968531955945059
+"ST58","Random","Morphology",0.967847751842798
+"ST59","Rmol","Cell type",0.986676949785652
+"ST59","Rmol","Morphology",0.864328709954292
+"ST59","Rmorph","Cell type",0.940359518297338
+"ST59","Rmorph","Morphology",0.984887946429889
+"ST59","Rmol + Rmorph","Cell type",0.978117447590781
+"ST59","Rmol + Rmorph","Morphology",0.97324418736683
+"ST59","S2omics","Cell type",0.801827826711058
+"ST59","S2omics","Morphology",0.790042305313471
+"ST59","Random","Cell type",0.959279230247808
+"ST59","Random","Morphology",0.885575320901902
+"ST60","Rmol","Cell type",0.995145021012928
+"ST60","Rmol","Morphology",0.892627320761482
+"ST60","Rmorph","Cell type",0.974001485372042
+"ST60","Rmorph","Morphology",0.995996089111729
+"ST60","Rmol + Rmorph","Cell type",0.985493181887347
+"ST60","Rmol + Rmorph","Morphology",0.984940178869252
+"ST60","S2omics","Cell type",0.962837843099225
+"ST60","S2omics","Morphology",0.709442952676343
+"ST60","Random","Cell type",0.948641423992521
+"ST60","Random","Morphology",0.74386611261098
+"ST61","Rmol","Cell type",0.989670593278759
+"ST61","Rmol","Morphology",0.960664493967583
+"ST61","Rmorph","Cell type",0.934694179553556
+"ST61","Rmorph","Morphology",0.989724551810928
+"ST61","Rmol + Rmorph","Cell type",0.981443343914689
+"ST61","Rmol + Rmorph","Morphology",0.974877616565036
+"ST61","S2omics","Cell type",0.967904161739002
+"ST61","S2omics","Morphology",0.923781698091086
+"ST61","Random","Cell type",0.961883333047008
+"ST61","Random","Morphology",0.986463112150535
+"ST62","Rmol","Cell type",0.992316205493763
+"ST62","Rmol","Morphology",0.960274396865576
+"ST62","Rmorph","Cell type",0.976465252295271
+"ST62","Rmorph","Morphology",0.989234803852391
+"ST62","Rmol + Rmorph","Cell type",0.9883488697522
+"ST62","Rmol + Rmorph","Morphology",0.986489575006149
+"ST62","S2omics","Cell type",0.979231779723647
+"ST62","S2omics","Morphology",0.916946385316718
+"ST62","Random","Cell type",0.948769810607969
+"ST62","Random","Morphology",0.973455985390338
+"ST63","Rmol","Cell type",0.991515414452479
+"ST63","Rmol","Morphology",0.971053554462946
+"ST63","Rmorph","Cell type",0.944779062445229
+"ST63","Rmorph","Morphology",0.995547571829265
+"ST63","Rmol + Rmorph","Cell type",0.987655071215195
+"ST63","Rmol + Rmorph","Morphology",0.986836681308054
+"ST63","S2omics","Cell type",0.920420519882323
+"ST63","S2omics","Morphology",0.957574920512352
+"ST63","Random","Cell type",0.974921627989943
+"ST63","Random","Morphology",0.982538854145599
+"ST64","Rmol","Cell type",0.995926272899917
+"ST64","Rmol","Morphology",0.92576034922191
+"ST64","Rmorph","Cell type",0.923562320391112
+"ST64","Rmorph","Morphology",0.997850195870837
+"ST64","Rmol + Rmorph","Cell type",0.992826681973566
+"ST64","Rmol + Rmorph","Morphology",0.991782748830523
+"ST64","S2omics","Cell type",0.956109839435384
+"ST64","S2omics","Morphology",0.798619883449371
+"ST64","Random","Cell type",0.878997488152416
+"ST64","Random","Morphology",0.879124842144005
+"ST65","Rmol","Cell type",0.993517255703891
+"ST65","Rmol","Morphology",0.815750940544334
+"ST65","Rmorph","Cell type",0.76710080589973
+"ST65","Rmorph","Morphology",0.972029793115279
+"ST65","Rmol + Rmorph","Cell type",0.926373882408347
+"ST65","Rmol + Rmorph","Morphology",0.874441458752779
+"ST65","S2omics","Cell type",0.95190291375839
+"ST65","S2omics","Morphology",0.810785219257966
+"ST65","Random","Cell type",0.93829984581471
+"ST65","Random","Morphology",0.766442920177481
+"ST66","Rmol","Cell type",0.991993657521808
+"ST66","Rmol","Morphology",0.974120262468231
+"ST66","Rmorph","Cell type",0.972074011367852
+"ST66","Rmorph","Morphology",0.995534651804098
+"ST66","Rmol + Rmorph","Cell type",0.983558221844588
+"ST66","Rmol + Rmorph","Morphology",0.994733886644211
+"ST66","S2omics","Cell type",0.910964484366698
+"ST66","S2omics","Morphology",0.94496449579074
+"ST66","Random","Cell type",0.940613470695026
+"ST66","Random","Morphology",0.958589317776638
+"ST67","Rmol","Cell type",0.991255836713662
+"ST67","Rmol","Morphology",0.980281301678402
+"ST67","Rmorph","Cell type",0.898147796791884
+"ST67","Rmorph","Morphology",0.996076530031316
+"ST67","Rmol + Rmorph","Cell type",0.990084325920997
+"ST67","Rmol + Rmorph","Morphology",0.981468293116989
+"ST67","S2omics","Cell type",0.876891228673589
+"ST67","S2omics","Morphology",0.855629789845932
+"ST67","Random","Cell type",0.931275106108987
+"ST67","Random","Morphology",0.787609335860231
+"ST68","Rmol","Cell type",0.995315986495602
+"ST68","Rmol","Morphology",0.926120662881294
+"ST68","Rmorph","Cell type",0.967133031386237
+"ST68","Rmorph","Morphology",0.988892392158626
+"ST68","Rmol + Rmorph","Cell type",0.988361512229355
+"ST68","Rmol + Rmorph","Morphology",0.976090207181745
+"ST68","S2omics","Cell type",0.846970355777183
+"ST68","S2omics","Morphology",0.860907770971535
+"ST68","Random","Cell type",0.909265059063436
+"ST68","Random","Morphology",0.88710292263847
+"ST69","Rmol","Cell type",0.995311813445598
+"ST69","Rmol","Morphology",0.948953686798527
+"ST69","Rmorph","Cell type",0.968898744953068
+"ST69","Rmorph","Morphology",0.990913738799659
+"ST69","Rmol + Rmorph","Cell type",0.990314154746851
+"ST69","Rmol + Rmorph","Morphology",0.980573809864537
+"ST69","S2omics","Cell type",0.964722722466345
+"ST69","S2omics","Morphology",0.969764873344745
+"ST69","Random","Cell type",0.955232552959987
+"ST69","Random","Morphology",0.94990548970957
+"ST7","Rmol","Cell type",0.995084052254126
+"ST7","Rmol","Morphology",0.982464455611836
+"ST7","Rmorph","Cell type",0.947738350140599
+"ST7","Rmorph","Morphology",0.990151712282538
+"ST7","Rmol + Rmorph","Cell type",0.995084052254126
+"ST7","Rmol + Rmorph","Morphology",0.982464455611836
+"ST7","S2omics","Cell type",0.976663996438963
+"ST7","S2omics","Morphology",0.972950503484694
+"ST7","Random","Cell type",0.95514186793355
+"ST7","Random","Morphology",0.978310504206562
+"ST70","Rmol","Cell type",0.995809173817024
+"ST70","Rmol","Morphology",0.985154093560333
+"ST70","Rmorph","Cell type",0.924221394020983
+"ST70","Rmorph","Morphology",0.996265189982094
+"ST70","Rmol + Rmorph","Cell type",0.995167002609609
+"ST70","Rmol + Rmorph","Morphology",0.986774969706487
+"ST70","S2omics","Cell type",0.909039606051939
+"ST70","S2omics","Morphology",0.753571781369027
+"ST70","Random","Cell type",0.949956284567183
+"ST70","Random","Morphology",0.950725369107957
+"ST71","Rmol","Cell type",0.993713733557181
+"ST71","Rmol","Morphology",0.960815620317588
+"ST71","Rmorph","Cell type",0.974071922902422
+"ST71","Rmorph","Morphology",0.988352639242351
+"ST71","Rmol + Rmorph","Cell type",0.980054477267102
+"ST71","Rmol + Rmorph","Morphology",0.985367186787676
+"ST71","S2omics","Cell type",0.983513358271524
+"ST71","S2omics","Morphology",0.962329970687023
+"ST71","Random","Cell type",0.984235819922254
+"ST71","Random","Morphology",0.94292511792985
+"ST72","Rmol","Cell type",0.996217544814625
+"ST72","Rmol","Morphology",0.975769677961076
+"ST72","Rmorph","Cell type",0.988305709251104
+"ST72","Rmorph","Morphology",0.99830410442651
+"ST72","Rmol + Rmorph","Cell type",0.99456943310952
+"ST72","Rmol + Rmorph","Morphology",0.992507913066827
+"ST72","S2omics","Cell type",0.97486630772754
+"ST72","S2omics","Morphology",0.985285772679802
+"ST72","Random","Cell type",0.957768627838289
+"ST72","Random","Morphology",0.933715839244585

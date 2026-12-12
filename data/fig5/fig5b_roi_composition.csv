@@ -1,0 +1,71 @@
+"strategy","cell_type","share"
+"Cell adhesion","ECM1+ Malignant",0.236592220676675
+"Immune","ECM1+ Malignant",0.0207156129277744
+"Inflammation","ECM1+ Malignant",0.0153697087192457
+"Metabolism","ECM1+ Malignant",0.0117043459019267
+"Migration","ECM1+ Malignant",0.0131193547136273
+"Proliferation","ECM1+ Malignant",0.411361764489699
+"Whole section","ECM1+ Malignant",0.19768959385464
+"Cell adhesion","ACTA2+ Myoepi",0.024910059504664
+"Immune","ACTA2+ Myoepi",0.0147170960777806
+"Inflammation","ACTA2+ Myoepi",0.0136682351077995
+"Metabolism","ACTA2+ Myoepi",0.0129427589926287
+"Migration","ACTA2+ Myoepi",0.0355685896302672
+"Proliferation","ACTA2+ Myoepi",0.0216238711399297
+"Whole section","ACTA2+ Myoepi",0.0794965246213269
+"Cell adhesion","Fibroblast",0.109799991912245
+"Immune","Fibroblast",0.0679629858905566
+"Inflammation","Fibroblast",0.0629043952138721
+"Metabolism","Fibroblast",0.0582263387710721
+"Migration","Fibroblast",0.12759710479725
+"Proliferation","Fibroblast",0.0996421910202693
+"Whole section","Fibroblast",0.163384859731185
+"Cell adhesion","VWF+ Endothelial",0.0438708798980547
+"Immune","VWF+ Endothelial",0.0660409052666475
+"Inflammation","VWF+ Endothelial",0.0522421069069762
+"Metabolism","VWF+ Endothelial",0.0889065329076101
+"Migration","VWF+ Endothelial",0.170136543635165
+"Proliferation","VWF+ Endothelial",0.0370620666313767
+"Whole section","VWF+ Endothelial",0.0803887890569958
+"Cell adhesion","Macrophage",0.270262748470349
+"Immune","Macrophage",0.426728302039424
+"Inflammation","Macrophage",0.509508434288838
+"Metabolism","Macrophage",0.525570239610701
+"Migration","Macrophage",0.550743119327391
+"Proliferation","Macrophage",0.178643141591872
+"Whole section","Macrophage",0.357772179764305
+"Cell adhesion","IRF7+ DC",0.00217959111088058
+"Immune","IRF7+ DC",0.00254184701222661
+"Inflammation","IRF7+ DC",0.00181629287936036
+"Metabolism","IRF7+ DC",0.00219624096331661
+"Migration","IRF7+ DC",0.000700762722882726
+"Proliferation","IRF7+ DC",0.00280586318708828
+"Whole section","IRF7+ DC",0.00165227387369321
+"Cell adhesion","Plasma",0.00738664687868016
+"Immune","Plasma",0.0142407744877706
+"Inflammation","Plasma",0.0160047971254966
+"Metabolism","Plasma",0.0142667553432336
+"Migration","Plasma",0.0102318901889719
+"Proliferation","Plasma",0.00402150912238577
+"Whole section","Plasma",0.0125948459751476
+"Cell adhesion","B Cells",0
+"Immune","B Cells",0
+"Inflammation","B Cells",0
+"Metabolism","B Cells",0
+"Migration","B Cells",0
+"Proliferation","B Cells",0
+"Whole section","B Cells",1.4048456004002e-06
+"Cell adhesion","CD4 T",0.286371575840896
+"Immune","CD4 T",0.369966807366962
+"Inflammation","CD4 T",0.314043407187528
+"Metabolism","CD4 T",0.269682752356918
+"Migration","CD4 T",0.076483987280477
+"Proliferation","CD4 T",0.220370218010967
+"Whole section","CD4 T",0.0825623221943159
+"Cell adhesion","Unassigned",0.0186262857075542
+"Immune","Unassigned",0.0170856689308578
+"Inflammation","Unassigned",0.0144426225708834
+"Metabolism","Unassigned",0.0165040351525936
+"Migration","Unassigned",0.0154186477039678
+"Proliferation","Unassigned",0.0244693748064122
+"Whole section","Unassigned",0.0244572060827904

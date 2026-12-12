@@ -1,0 +1,37 @@
+"region","cell_type","proportion"
+"Whole section","CAF/Stromal",0.100481878478918
+"Whole section","Endothelial",0.0794675915544194
+"Whole section","Lymphocyte",0.078545693740563
+"Whole section","Myeloid",0.102275841792369
+"Whole section","Myoepithelial",0.0607754904745531
+"Whole section","Normal Epithelial",0.0308163031399341
+"Whole section","Perivascular",0.0847149342462613
+"Whole section","Plasma",0.0232118919834756
+"Whole section","Tumor",0.439710374589506
+"Rmol","CAF/Stromal",0.0958358848744642
+"Rmol","Endothelial",0.076852418860992
+"Rmol","Lymphocyte",0.093692590324556
+"Rmol","Myeloid",0.130128597672994
+"Rmol","Myoepithelial",0.0514390691977955
+"Rmol","Normal Epithelial",0.0238824249846908
+"Rmol","Perivascular",0.0517452541334966
+"Rmol","Plasma",0.0232700551132884
+"Rmol","Tumor",0.453153704837722
+"Random","CAF/Stromal",0.128136882129278
+"Random","Endothelial",0.16958174904943
+"Random","Lymphocyte",0.0745247148288973
+"Random","Myeloid",0.128136882129278
+"Random","Myoepithelial",0.212927756653992
+"Random","Normal Epithelial",0.168441064638783
+"Random","Perivascular",0.0684410646387833
+"Random","Plasma",0.0406844106463878
+"Random","Tumor",0.0091254752851711
+"S2omics","CAF/Stromal",0.117542297417631
+"S2omics","Endothelial",0.0715939447907391
+"S2omics","Lymphocyte",0.164381121994657
+"S2omics","Myeloid",0.159928762243989
+"S2omics","Myoepithelial",0.0357969723953695
+"S2omics","Normal Epithelial",0.0292074799643811
+"S2omics","Perivascular",0.0427426536064114
+"S2omics","Plasma",0.0185218165627783
+"S2omics","Tumor",0.360284951024043
