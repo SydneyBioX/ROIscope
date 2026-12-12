@@ -1,0 +1,29 @@
+---
+title: "Supplementary Fig. 6 | Morphology and cell-type composition agree weakly across the ILC cohort"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r figure, fig.width = 62 / 25.4, fig.height = 56 / 25.4}
+source("common.R")
+r <- read_data("supp6", "supp6_section_correlations.csv")
+r$st1 <- factor(ifelse(r$section == "ST1", "ST1 (Fig. 3h)", "Other sections"),
+                c("ST1 (Fig. 3h)", "Other sections"))
+
+supp6 <- ggplot(r, aes("Data_ILC sections", pearson_r)) +
+  geom_boxplot(width = 0.45, outlier.shape = NA, fill = "grey92", linewidth = 0.25) +
+  geom_point(aes(colour = st1, size = st1),
+             position = position_jitter(width = 0.12, height = 0, seed = 1)) +
+  scale_colour_manual(values = c("ST1 (Fig. 3h)" = "#D97924", "Other sections" = "grey35"),
+                      name = NULL) +
+  scale_size_manual(values = c("ST1 (Fig. 3h)" = 1.4, "Other sections" = 0.8), guide = "none") +
+  scale_y_continuous(limits = c(min(0, min(r$pearson_r)), 1), breaks = seq(0, 1, 0.25)) +
+  labs(x = NULL, y = "Correlation between morphology and\ncell-type concordance (Pearson r)") +
+  theme_paper() +
+  theme(aspect.ratio = 1.6, legend.position = "right")
+supp6
+```

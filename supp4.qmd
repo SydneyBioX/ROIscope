@@ -1,0 +1,128 @@
+---
+title: "Supplementary Fig. 4 | Sensitivity of ROI selection to objective weights, ROI size and window step"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+modality_colours <- c("Cell type" = "#7B3294", Morphology = "#2B6F9E")
+roi_colours <- c(ROIscope = method_colours[["Rmol"]], Random = method_colours[["Random"]])
+whole_colour <- method_colours[["Whole section"]]
+dodge <- position_dodge(0.45)
+conc <- read_data("supp4", "supp4cf_concordance.csv")
+resp <- read_data("supp4", "supp4dgeh_response_auc.csv")
+whole <- read_data("supp4", "supp4dgeh_whole_section_auc.csv")
+```
+
+```{r panel-a, fig.width = 82 / 25.4, fig.height = 40 / 25.4}
+wc <- read_data("supp4", "supp4a_weight_concordance.csv")
+ref <- read_data("supp4", "supp4a_fig3i_references.csv")
+panel_a <- ggplot(wc, aes(weight, median, colour = modality, fill = modality)) +
+  geom_hline(data = ref, aes(yintercept = agreement, colour = modality, linetype = method),
+             linewidth = 0.3) +
+  geom_ribbon(aes(ymin = q1, ymax = q3), alpha = 0.15, colour = NA) +
+  geom_line(linewidth = 0.4) +
+  geom_point(size = 0.8) +
+  scale_colour_manual(values = modality_colours, name = NULL) +
+  scale_fill_manual(values = modality_colours, guide = "none") +
+  scale_linetype_manual(values = c(Random = "dashed", S2omics = "dotdash"), name = NULL,
+                        labels = c(Random = "Random (Fig. 3i)", S2omics = "S2omics (Fig. 3i)")) +
+  guides(colour = guide_legend(order = 1, override.aes = list(linetype = "solid")),
+         linetype = guide_legend(order = 2, override.aes = list(colour = "grey30"))) +
+  scale_x_continuous(breaks = seq(0, 1, 0.2), labels = c("0\nRmorph", "0.2", "0.4", "0.6", "0.8", "1\nRmol")) +
+  labs(x = "Weight on Rmol", y = "Concordance with\nwhole section") +
+  theme_paper() +
+  theme(aspect.ratio = 0.6, legend.key.width = unit(4, "mm"))
+panel_a
+```
+
+```{r panel-b, fig.width = 44 / 25.4, fig.height = 40 / 25.4}
+same <- read_data("supp4", "supp4b_same_window.csv")
+panel_b <- ggplot(same, aes(weight, share_same_window)) +
+  geom_col(fill = "grey45", width = 0.07) +
+  scale_x_continuous(breaks = seq(0, 1, 0.2), labels = c("0", "0.2", "0.4", "0.6", "0.8", "1")) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1), expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Weight on Rmol", y = "Sections with the same\nROI as equal weights") +
+  theme_paper() +
+  theme(aspect.ratio = 0.8)
+panel_b
+```
+
+```{r panels-c-h, fig.width = 90 / 25.4, fig.height = 44 / 25.4}
+axes <- list(`ROI size` = list(breaks = c(500, 1000, 1500, 2000), labels = c("0.5", "1", "1.5", "2"),
+                               title = "ROI side length (mm)"),
+             `Grid step` = list(breaks = c(50, 100, 200, 250), labels = c("50", "100", "200", "250"),
+                                title = "Window step (µm)"))
+roi_scale <- function(roi_label) {
+  scale_colour_manual(values = roi_colours, name = NULL,
+                      labels = c(ROIscope = roi_label, Random = "Random"))
+}
+
+concordance_plot <- function(a) {
+  d <- conc[conc$analysis == a, ]
+  d$x <- factor(d$x, axes[[a]]$breaks, axes[[a]]$labels)
+  d$method <- factor(d$method, names(roi_colours))
+  d$dataset <- factor(d$dataset, c("BCxenium", "Data_ILC", "IMPRESS"))
+  n <- unique(d[d$method == "ROIscope", c("dataset", "x", "units_with_roi")])
+  ggplot(d, aes(x, median, colour = method, group = method)) +
+    geom_errorbar(aes(ymin = q1, ymax = q3), width = 0.3, linewidth = 0.3, position = dodge) +
+    geom_line(linewidth = 0.35, position = dodge) +
+    geom_point(size = 0.8, position = dodge) +
+    geom_text(data = n, aes(x, 0.815, label = units_with_roi), inherit.aes = FALSE,
+              size = pt(6), colour = "grey35") +
+    facet_wrap(~dataset) +
+    roi_scale("ROIscope (Rmol)") +
+    scale_y_continuous(limits = c(0.81, 1), breaks = seq(0.85, 1, 0.05)) +
+    labs(x = axes[[a]]$title, y = "Cell-type concordance\nwith whole section") +
+    theme_paper() +
+    theme(strip.text = element_text(face = "plain"), legend.position = "top",
+          aspect.ratio = 1, panel.spacing.x = unit(2, "mm"))
+}
+
+auc_plot <- function(a, model, ylab) {
+  d <- resp[resp$analysis == a & resp$model == model, ]
+  d$x <- factor(d$x, axes[[a]]$breaks, axes[[a]]$labels)
+  d$method <- factor(d$method, names(roi_colours))
+  w <- whole[whole$analysis == a & whole$model == model, ]
+  w$label <- "Whole section"
+  ggplot(d, aes(x, median, colour = method, group = method)) +
+    geom_hline(yintercept = 0.5, colour = "grey85", linewidth = 0.25) +
+    geom_hline(data = w, aes(yintercept = auc, linetype = label), colour = whole_colour,
+               linewidth = 0.35) +
+    geom_errorbar(aes(ymin = q1, ymax = q3), width = 0.3, linewidth = 0.3, position = dodge) +
+    geom_line(linewidth = 0.35, position = dodge) +
+    geom_point(size = 0.8, position = dodge) +
+    roi_scale("ROIscope (Amol, metabolism)") +
+    scale_linetype_manual(values = c(`Whole section` = "dashed"), name = NULL) +
+    guides(colour = guide_legend(order = 1),
+           linetype = guide_legend(order = 2, override.aes = list(colour = whole_colour))) +
+    scale_y_continuous(limits = c(0.3, 1), breaks = seq(0.3, 1, 0.1)) +
+    labs(x = axes[[a]]$title, y = ylab) +
+    theme_paper() +
+    theme(legend.position = "top", aspect.ratio = 1)
+}
+
+panel_c <- concordance_plot("ROI size")
+panel_d <- auc_plot("ROI size", "24-feature LASSO", "pCR AUC, 24-feature LASSO")
+key_dh <- cowplot::get_plot_component(panel_d, "guide-box-top")
+panel_d <- panel_d + theme(legend.position = "none")
+panel_e <- auc_plot("ROI size", "Stromal CD8+ alone", "pCR AUC, stromal CD8+ alone") +
+  theme(legend.position = "none")
+panel_f <- concordance_plot("Grid step") + theme(legend.position = "none")
+panel_g <- auc_plot("Grid step", "24-feature LASSO", "pCR AUC, 24-feature LASSO") +
+  theme(legend.position = "none")
+panel_h <- auc_plot("Grid step", "Stromal CD8+ alone", "pCR AUC, stromal CD8+ alone") +
+  theme(legend.position = "none")
+panel_c
+panel_d
+panel_e
+panel_f
+panel_g
+panel_h
+cowplot::ggdraw(key_dh)
+```

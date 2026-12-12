@@ -1,0 +1,77 @@
+---
+title: "Supplementary Fig. 5 | Cell-type classification from the three highest-ranked Rmol windows in BCxenium"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+win <- read_data("supp5", "supp5_windows.csv")
+cells <- read.csv(gzfile(file.path("data", "supp5", "supp5a_cells.csv.gz")))
+types <- sort(unique(cells$cell_type))
+type_colours <- setNames(c("#6B8ECA", "#D08A3D", "#4C9A8A", "#D3B84B", "#D47FA6", "#789A49",
+                           "#8A6FA8", "#A94F5C", "#8A7662", "#777777")[seq_along(types)], types)
+type_colours[c("Tumor", "Perivascular", "Plasma", "Other")] <-
+  c("#A94F5C", "#8A7662", "#8A6FA8", "#777777")
+rank_colours <- c(`1` = "black", `2` = "#E7298A", `3` = "#00A6D6")
+sections <- as.vector(t(outer(paste0("S", 1:4), c("_Top", "_Mid", "_Bot"), paste0)))
+```
+
+```{r panel-a, fig.width = 36 / 25.4, fig.height = 36 / 25.4}
+section_map <- function(s) {
+  w <- win[win$section == s, ]
+  box <- aes(xmin = x_um - size_um / 2, xmax = x_um + size_um / 2,
+             ymin = y_um - size_um / 2, ymax = y_um + size_um / 2)
+  ggplot() +
+    scattermore::geom_scattermore(data = cells[cells$section == s, ],
+                                  aes(x_um, y_um, colour = cell_type),
+                                  pointsize = 2.4, pixels = c(600, 600)) +
+    geom_rect(data = w, box, fill = NA, colour = "white", linewidth = 0.7) +
+    geom_rect(data = w, modifyList(box, aes(colour = factor(rank))), fill = NA, linewidth = 0.35) +
+    scale_colour_manual(values = c(type_colours, rank_colours), guide = "none") +
+    scale_y_reverse() +
+    coord_fixed() +
+    theme_void(base_size = 6, base_family = font) +
+    theme(plot.margin = margin(1, 1, 1, 1))
+}
+panel_a <- setNames(lapply(sections, section_map), sections)
+
+key_df <- data.frame(x = 0, y = 0)
+type_key <- ggplot(data.frame(t = factor(types, types), x = 0, y = 0), aes(x, y, colour = t)) +
+  geom_point(size = 1.6, alpha = 0) +
+  scale_colour_manual(values = type_colours, name = "Cell type",
+                      guide = guide_legend(override.aes = list(alpha = 1))) +
+  theme_void(base_size = 6, base_family = font) +
+  theme(legend.key.size = unit(2.6, "mm"), legend.text = element_text(size = 6),
+        legend.title = element_text(size = 6), legend.position = "inside",
+        legend.position.inside = c(0, 1), legend.justification = c(0, 1))
+rank_key <- ggplot(data.frame(r = factor(1:3), x = 0, y = 0), aes(x, y, colour = r)) +
+  geom_point(shape = 0, size = 2, stroke = 0.5, alpha = 0) +
+  scale_colour_manual(values = rank_colours, name = "Rmol window rank",
+                      guide = guide_legend(override.aes = list(alpha = 1))) +
+  theme_void(base_size = 6, base_family = font) +
+  theme(legend.key.size = unit(2.6, "mm"), legend.text = element_text(size = 6),
+        legend.title = element_text(size = 6), legend.position = "inside",
+        legend.position.inside = c(0, 1), legend.justification = c(0, 1))
+for (p in panel_a) print(p)
+type_key
+rank_key
+```
+
+```{r panel-b, fig.width = 45 / 25.4, fig.height = 45 / 25.4}
+win$rank <- factor(win$rank)
+panel_b <- ggplot(win, aes(rank, balanced_accuracy)) +
+  geom_line(aes(group = section), colour = "grey75", linewidth = 0.25) +
+  geom_boxplot(aes(fill = rank), width = 0.5, outlier.shape = NA, alpha = 0.35, linewidth = 0.25) +
+  geom_point(aes(colour = rank), size = 0.8) +
+  scale_fill_manual(values = rank_colours, guide = "none") +
+  scale_colour_manual(values = rank_colours, guide = "none") +
+  labs(x = "Rmol window rank", y = "Balanced accuracy") +
+  theme_paper() +
+  theme(aspect.ratio = 1)
+panel_b
+```

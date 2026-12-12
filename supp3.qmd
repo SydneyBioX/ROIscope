@@ -1,0 +1,38 @@
+---
+title: "Supplementary Fig. 3 | Fraction of the section inside each ROI"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+share <- read_data("supp3", "supp3_roi_share.csv")
+amol <- paste0("Amol (", c("proliferation", "immune", "migration", "cell adhesion",
+                           "inflammation", "metabolism"), ")")
+share$strategy <- factor(share$strategy, c("Rmol", "Imol", "Rmorph", "Rmol + Rmorph", amol,
+                                           "S2omics", "Random"))
+share$group <- ifelse(share$strategy %in% c("S2omics", "Random"),
+                      as.character(share$strategy), "ROIscope")
+group_colours <- c(ROIscope = method_colours[["Rmol"]], S2omics = method_colours[["S2omics"]],
+                   Random = method_colours[["Random"]])
+datasets <- c("BCxenium", "Data_ILC", "IMPRESS")
+```
+
+```{r panels, fig.width = 70 / 25.4, fig.height = 56 / 25.4}
+box <- function(ds) {
+  d <- droplevels(share[share$dataset == ds, ])
+  ggplot(d, aes(strategy, share, fill = group)) +
+    geom_boxplot(width = 0.6, linewidth = 0.25, outlier.size = 0.3, outlier.stroke = 0) +
+    scale_fill_manual(values = group_colours, guide = "none") +
+    scale_y_continuous(labels = scales::label_percent(accuracy = 0.1), limits = c(0, NA)) +
+    labs(title = ds, x = NULL, y = if (ds == datasets[1]) "Share of the section in the ROI" else NULL) +
+    theme_paper() + angled_x() +
+    theme(plot.title = element_text(face = "plain"))
+}
+plots <- setNames(lapply(datasets, box), datasets)
+for (p in plots) print(p)
+```

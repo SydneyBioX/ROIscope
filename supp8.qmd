@@ -1,0 +1,72 @@
+---
+title: "Supplementary Fig. 8 | Treatment-response prediction from ROIs selected by each objective"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+response_colours <- c("non-pCR" = "#39769B", pCR = "#7B2D8E")
+group_colours <- c(ROIscope = method_colours[["Rmol"]],
+                   "Tumour-rich" = "#B2443A",
+                   S2omics = method_colours[["S2omics"]],
+                   "Whole section" = method_colours[["Whole section"]],
+                   Random = method_colours[["Random"]])
+```
+
+```{r panel-a, fig.width = 72 / 25.4, fig.height = 70 / 25.4}
+auc <- read_data("supp8", "supp8a_auc_by_repetition.csv")
+shuffled <- read_data("supp8", "supp8a_shuffled_label_auc.csv")
+auc$strategy <- factor(auc$strategy, names(sort(tapply(auc$auc, auc$strategy, median))))
+auc$group <- factor(auc$group, names(group_colours))
+
+panel_a <- ggplot(auc, aes(auc, strategy)) +
+  geom_vline(xintercept = median(shuffled$auc), linetype = "dashed", colour = "grey45",
+             linewidth = 0.3) +
+  geom_boxplot(aes(fill = group), width = 0.65, outlier.shape = NA, linewidth = 0.25) +
+  geom_point(position = position_jitter(width = 0, height = 0.12, seed = 5),
+             size = 0.25, alpha = 0.3, colour = "grey20") +
+  annotate("text", x = median(shuffled$auc) + 0.006, y = nlevels(auc$strategy), label = "Shuffled labels",
+           hjust = 0, size = pt(6), colour = "grey35") +
+  scale_fill_manual(values = group_colours, name = NULL) +
+  scale_x_continuous(breaks = seq(0.3, 0.8, 0.1)) +
+  coord_cartesian(xlim = c(0.33, 0.82)) +
+  labs(x = "Held-out AUC", y = NULL) +
+  theme_paper() +
+  theme(aspect.ratio = 1.1, legend.position = "inside",
+        legend.position.inside = c(0.99, 0.01), legend.justification = c(1, 0),
+        legend.key.size = unit(2.2, "mm"), legend.background = element_blank())
+panel_a
+```
+
+```{r panel-b, fig.width = 72 / 25.4, fig.height = 62 / 25.4}
+cd8 <- read_data("supp8", "supp8b_stromal_cd8.csv")
+cd8$level <- factor(cd8$level, c("Tumour-rich ROI", "Whole section", "Metabolism ROI"))
+cd8$response <- factor(cd8$response, names(response_colours))
+bars <- do.call(data.frame, aggregate(cd8_stromal_fraction ~ level + response, cd8,
+                                      function(x) quantile(x, c(0.25, 0.5, 0.75))))
+names(bars)[3:5] <- c("q1", "median", "q3")
+dodge <- position_dodge(0.8)
+
+panel_b <- ggplot(bars, aes(level, median, fill = response)) +
+  geom_col(position = dodge, width = 0.72) +
+  geom_point(data = cd8, aes(level, cd8_stromal_fraction, colour = response),
+             inherit.aes = FALSE, shape = 21, fill = "white", size = 0.6, stroke = 0.25,
+             position = position_jitterdodge(jitter.width = 0.22, dodge.width = 0.8, seed = 1),
+             show.legend = FALSE) +
+  geom_errorbar(aes(ymin = q1, ymax = q3), position = dodge, width = 0.22,
+                linewidth = 0.25, colour = "grey15") +
+  scale_fill_manual(values = response_colours, name = NULL) +
+  scale_colour_manual(values = response_colours, guide = "none") +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.05))) +
+  labs(x = NULL, y = "CD8+ share of stromal cells") +
+  theme_paper() +
+  theme(aspect.ratio = 1, legend.position = "inside",
+        legend.position.inside = c(0.02, 0.98), legend.justification = c(0, 1),
+        legend.key.size = unit(2, "mm"), legend.background = element_blank())
+panel_b
+```

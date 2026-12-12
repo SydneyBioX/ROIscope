@@ -1,0 +1,48 @@
+---
+title: "Supplementary Fig. 11 | Stromal CD8+ fraction per patient in IMPRESS"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+level_colours <- c("Whole section" = method_colours[["Whole section"]],
+                   "Metabolism ROI" = method_colours[["Rmol"]])
+d <- read_data("supp11", "supp11_stromal_cd8.csv")
+d$level <- factor(d$level, names(level_colours))
+```
+
+```{r figure, fig.width = 180 / 25.4, fig.height = 68 / 25.4}
+roi <- d[d$level == "Metabolism ROI", ]
+roi$whole <- d$cd8_stromal_fraction[d$level == "Whole section"][match(roi$patient,
+                                     d$patient[d$level == "Whole section"])]
+above <- tapply(roi$cd8_stromal_fraction > roi$whole, roi$response, sum)
+n <- table(roi$response)
+above
+d$patient <- factor(d$patient, roi$patient[order(roi$response, -roi$cd8_stromal_fraction)])
+groups <- c("non-pCR", "pCR")
+group_label <- setNames(sprintf("%s (n = %d; ROI above whole section in %d)", groups, n[groups],
+                                above[groups]), groups)
+d$group <- factor(group_label[d$response], group_label)
+med <- aggregate(cd8_stromal_fraction ~ group + level, d, median)
+
+supp11 <- ggplot(d, aes(patient, cd8_stromal_fraction, fill = level)) +
+  geom_col(position = position_dodge(0.8), width = 0.78) +
+  geom_hline(data = med, aes(yintercept = cd8_stromal_fraction, colour = level),
+             linetype = "dashed", linewidth = 0.3, show.legend = FALSE) +
+  facet_grid(~group, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = level_colours, name = NULL) +
+  scale_colour_manual(values = level_colours) +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.03))) +
+  labs(x = "Patient (ordered by the metabolism ROI value)", y = "CD8+ share of stromal cells") +
+  theme_paper() +
+  theme(strip.text = element_text(face = "plain"), legend.position = "top",
+        legend.key.size = unit(2.4, "mm"), legend.margin = margin(0, 0, 0, 0),
+        axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+        axis.ticks.x = element_blank(), panel.spacing.x = unit(3, "mm"))
+supp11
+```

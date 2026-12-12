@@ -1,0 +1,34 @@
+---
+title: "Supplementary Fig. 2 | Correlation between objectives"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+scores <- read_data("supp2", "supp2_window_scores.csv")
+objectives <- c("D", "Rmol", "Bmol", "Imol")
+pairs <- combn(objectives, 2, simplify = FALSE)
+```
+
+```{r panels, fig.width = 40 / 25.4, fig.height = 40 / 25.4}
+scatter <- function(x, y) {
+  rho <- cor(scores[[x]], scores[[y]], method = "spearman")
+  ggplot(scores, aes(.data[[x]], .data[[y]])) +
+    geom_point(size = 0.3, alpha = 0.25, colour = "grey20", stroke = 0) +
+    annotate("text", x = 0.02, y = 1.08, hjust = 0, vjust = 1, size = pt(6),
+             label = sprintf("ρ = %.2f", rho)) +
+    scale_x_continuous(breaks = c(0, 0.5, 1), limits = c(0, 1)) +
+    scale_y_continuous(breaks = c(0, 0.5, 1), limits = c(0, 1.08)) +
+    coord_fixed() +
+    labs(x = x, y = y) +
+    theme_paper()
+}
+plots <- lapply(pairs, function(p) scatter(p[1], p[2]))
+names(plots) <- vapply(pairs, paste, "", collapse = "_")
+for (p in plots) print(p)
+```

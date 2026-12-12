@@ -1,0 +1,139 @@
+---
+title: "Supplementary Fig. 9 | Response prediction from S2omics ROIs in IMPRESS"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+response_colours <- c("non-pCR" = "#39769B", pCR = "#7B2D8E")
+roi <- read_data("supp9", "supp9abc_roi_features.csv")
+roi$response <- factor(roi$response, names(response_colours))
+strategy_colour <- function(s) {
+  ifelse(s == "S2omics", method_colours[["S2omics"]],
+         ifelse(s == "Random", method_colours[["Random"]],
+                ifelse(s == "Whole section", method_colours[["Whole section"]], method_colours[["Rmol"]])))
+}
+auc_of <- function(truth, x) {
+  as.numeric(pROC::auc(pROC::roc(truth, x, levels = c("non-pCR", "pCR"), direction = "<", quiet = TRUE)))
+}
+```
+
+```{r panel-a, fig.width = 46 / 25.4, fig.height = 52 / 25.4}
+a_levels <- c("S2omics", "Random", "Amol (migration)", "Amol (metabolism)")
+a <- roi[roi$strategy %in% a_levels, ]
+a$strategy <- factor(a$strategy, a_levels)
+a_med <- aggregate(cells ~ strategy, a, median)
+
+panel_a <- ggplot(a, aes(strategy, cells)) +
+  geom_line(aes(group = patient), colour = "grey82", linewidth = 0.2) +
+  geom_boxplot(aes(fill = strategy), width = 0.55, outlier.shape = NA, linewidth = 0.25) +
+  geom_point(size = 0.35, colour = "grey25", alpha = 0.5) +
+  geom_text(data = a_med, aes(label = round(cells), y = 3150), size = pt(6)) +
+  scale_fill_manual(values = setNames(strategy_colour(a_levels), a_levels), guide = "none") +
+  scale_y_continuous(limits = c(0, 3250), breaks = seq(0, 3000, 1000)) +
+  labs(x = NULL, y = "Cells per ROI") +
+  theme_paper() +
+  angled_x() +
+  theme(aspect.ratio = 1.2)
+panel_a
+```
+
+```{r panel-b, fig.width = 76 / 25.4, fig.height = 52 / 25.4}
+b_levels <- c("Whole section", "Random", "S2omics", "Amol (metabolism)")
+b <- roi[roi$strategy %in% b_levels, c("patient", "strategy", "response", "CD8_areaRatio_Stromal")]
+b$strategy <- factor(b$strategy, b_levels)
+names(b)[4] <- "cd8"
+b_auc <- data.frame(strategy = factor(b_levels, b_levels),
+                    label = sprintf("AUC %.2f", sapply(b_levels, function(s)
+                      auc_of(b$response[b$strategy == s], b$cd8[b$strategy == s]))))
+bars <- do.call(data.frame, aggregate(cd8 ~ strategy + response, b,
+                                      function(x) quantile(x, c(0.25, 0.5, 0.75))))
+names(bars)[3:5] <- c("q1", "median", "q3")
+dodge <- position_dodge(0.8)
+
+panel_b <- ggplot(bars, aes(strategy, median, fill = response)) +
+  geom_col(position = dodge, width = 0.72) +
+  geom_point(data = b, aes(strategy, cd8, colour = response), inherit.aes = FALSE,
+             shape = 21, fill = "white", size = 0.6, stroke = 0.25,
+             position = position_jitterdodge(jitter.width = 0.22, dodge.width = 0.8, seed = 1),
+             show.legend = FALSE) +
+  geom_errorbar(aes(ymin = q1, ymax = q3), position = dodge, width = 0.22,
+                linewidth = 0.25, colour = "grey15") +
+  geom_text(data = b_auc, aes(strategy, Inf, label = label), inherit.aes = FALSE,
+            vjust = 1.3, size = pt(6)) +
+  scale_fill_manual(values = response_colours, name = NULL) +
+  scale_colour_manual(values = response_colours, guide = "none") +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.12))) +
+  labs(x = NULL, y = "CD8+ share of stromal cells") +
+  theme_paper() +
+  theme(aspect.ratio = 0.6, legend.position = "inside",
+        legend.position.inside = c(0.02, 0.86), legend.justification = c(0, 1),
+        legend.key.size = unit(2, "mm"), legend.background = element_blank())
+panel_b
+```
+
+```{r panel-c, fig.width = 72 / 25.4, fig.height = 70 / 25.4}
+c_levels <- c("Whole section", "Random", "S2omics", "Amol (proliferation)", "Amol (immune)",
+              "Amol (migration)", "Amol (cell adhesion)", "Amol (inflammation)", "Amol (metabolism)")
+features <- grep("_(areaRatio|prop)_", names(roi), value = TRUE)
+features <- features[sapply(features, function(v) sd(roi[[v]]) > 0)]
+features <- features[order(sub("^[^_]+_[^_]+_", "", features), sub("_.*", "", features),
+                           !grepl("areaRatio", features))]
+feature_label <- function(v) {
+  p <- strsplit(v, "_")[[1]]
+  paste0(sub("PDL1", "PD-L1", p[1]), "+ ", ifelse(p[2] == "areaRatio", "fraction", "proportion"),
+         ", ", tolower(p[3]))
+}
+cc <- expand.grid(strategy = c_levels, feature = features, stringsAsFactors = FALSE)
+cc$auc <- mapply(function(s, v) auc_of(roi$response[roi$strategy == s], roi[[v]][roi$strategy == s]),
+                 cc$strategy, cc$feature)
+cc$strategy <- factor(cc$strategy, c_levels)
+cc$feature <- factor(sapply(cc$feature, feature_label), rev(sapply(features, feature_label)))
+
+panel_c <- ggplot(cc, aes(strategy, feature, fill = auc)) +
+  geom_tile(colour = "white", linewidth = 0.3) +
+  annotate("segment", x = 3.5, xend = 3.5, y = 0.5, yend = length(features) + 0.5,
+           colour = "black", linewidth = 0.3) +
+  scale_fill_gradient2(low = response_colours[["non-pCR"]], mid = "white",
+                       high = response_colours[["pCR"]], midpoint = 0.5, limits = c(0.2, 0.8),
+                       breaks = seq(0.2, 0.8, 0.2), oob = scales::squish, name = "AUC") +
+  coord_fixed() +
+  labs(x = NULL, y = NULL) +
+  theme_paper() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)) +
+  theme(axis.line = element_blank(), axis.ticks = element_blank(),
+        legend.key.width = unit(2, "mm"), legend.key.height = unit(8, "mm"))
+panel_c
+```
+
+```{r panel-d, fig.width = 88 / 25.4, fig.height = 58 / 25.4}
+shuffled <- read_data("supp9", "supp9d_shuffled_label_auc.csv")
+obs <- read_data("supp9", "supp9d_observed_auc.csv")
+null_median <- median(shuffled$auc)
+obs$colour <- strategy_colour(obs$strategy)
+lines <- rbind(data.frame(label = sprintf("%s, %.2f", obs$strategy, obs$median_auc),
+                          x = obs$median_auc, colour = obs$colour, type = "solid"),
+               data.frame(label = sprintf("Shuffled median, %.2f", null_median),
+                          x = null_median, colour = "grey40", type = "dashed"))
+lines$label <- factor(lines$label, lines$label[order(-lines$x)])
+
+panel_d <- ggplot(shuffled, aes(auc)) +
+  geom_histogram(binwidth = 0.025, boundary = 0, fill = "grey80", colour = "white", linewidth = 0.2) +
+  geom_vline(data = lines, aes(xintercept = x, colour = label, linetype = label), linewidth = 0.4,
+             key_glyph = "path") +
+  scale_colour_manual(values = setNames(lines$colour, lines$label), name = NULL) +
+  scale_linetype_manual(values = setNames(lines$type, lines$label), name = NULL) +
+  scale_x_continuous(limits = c(0.15, 0.85), breaks = seq(0.2, 0.8, 0.2)) +
+  scale_y_continuous(limits = c(0, 15.5), breaks = seq(0, 15, 5),
+                     expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Held-out AUC, shuffled labels", y = "Runs") +
+  theme_paper() +
+  theme(aspect.ratio = 0.9, legend.key.width = unit(4, "mm"), legend.key.height = unit(2.5, "mm"),
+        legend.box.margin = margin(l = -4))
+panel_d
+```

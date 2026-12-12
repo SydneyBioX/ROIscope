@@ -1,0 +1,20 @@
+Package: ROIscope
+Title: Objective-Driven Selection of Regions of Interest for Spatial Profiling
+Version: 0.1.0
+Author: Eugenie Lee [aut, cre], Daniel Kim [aut], Andrew Zhang [aut], Pengyi Yang [aut],
+    Jean Yang [aut]
+Maintainer: Eugenie Lee <elee0349@uni.sydney.edu.au>
+Description: Scans fixed-size windows across a tissue section and selects the
+    region of interest that best meets user-defined objectives: cell density,
+    representativeness of the whole section in cell types or morphology,
+    cell-type balance, pathway information and the activity of a chosen
+    pathway. Works with measured or histology-predicted spatial expression.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: stats, utils
+Suggests: AUCell, png, jsonlite
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+URL: https://github.com/SydneyBioX/ROIscope
+BugReports: https://github.com/SydneyBioX/ROIscope/issues

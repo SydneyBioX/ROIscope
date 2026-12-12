@@ -1,0 +1,84 @@
+---
+title: "Supplementary Fig. 1 | Objective scores across one section"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+objective_titles <- c(D = "D: cell density", Rmol = "Rmol: whole-section representativeness",
+                      Bmol = "Bmol: cell-type balance", Imol = "Imol: pathway information")
+objective_colours <- c(D = "#4D4D4D", Rmol = method_colours[["Rmol"]], Bmol = "#A6611A",
+                       Imol = "#7B5EA7")
+sel <- read_data("supp1", "supp1_selected_windows.csv")
+sel$objective <- factor(sel$objective, names(objective_titles))
+ext <- read_data("supp1", "supp1a_he_extent.csv")
+frame <- coord_fixed(xlim = c(ext$min_um[1], ext$max_um[1]),
+                     ylim = c(-ext$max_um[2], -ext$min_um[2]), expand = FALSE)
+window <- function(colour = NULL) {
+  aes_box <- aes(xmin = x_um - size_um / 2, xmax = x_um + size_um / 2,
+                 ymin = -y_um - size_um / 2, ymax = -y_um + size_um / 2)
+  if (is.null(colour)) {
+    geom_rect(data = sel, modifyList(aes_box, aes(colour = objective)), fill = NA,
+              linewidth = 0.5, inherit.aes = FALSE)
+  } else {
+    geom_rect(data = sel, aes_box, colour = colour, fill = NA, linewidth = 0.5,
+              inherit.aes = FALSE)
+  }
+}
+map_theme <- theme_void(base_size = 6, base_family = font) +
+  theme(strip.text = element_text(size = 6, margin = margin(b = 1)),
+        legend.text = element_text(size = 6), legend.title = element_text(size = 6),
+        plot.margin = margin(1, 1, 1, 1))
+```
+
+```{r panel-a, fig.width = 58 / 25.4, fig.height = 52 / 25.4}
+he <- png::readPNG(file.path("data", "supp1", "supp1a_he.png"))
+he <- he[seq(1, dim(he)[1], 2), seq(1, dim(he)[2], 2), ]
+
+panel_a <- ggplot() +
+  annotation_raster(he, ext$min_um[1], ext$max_um[1], -ext$max_um[2], -ext$min_um[2]) +
+  window() +
+  scale_colour_manual(values = objective_colours, name = NULL,
+                      guide = guide_legend(nrow = 2, override.aes = list(linewidth = 0.5))) +
+  frame + map_theme +
+  theme(legend.position = "bottom", legend.key.size = unit(2.4, "mm"))
+panel_a
+```
+
+```{r panel-b, fig.width = 58 / 25.4, fig.height = 48 / 25.4}
+maps <- read.csv(gzfile(file.path("data", "supp1", "supp1b_score_maps.csv.gz")))
+score_map <- function(k) {
+  box <- sel[sel$objective == k, ]
+  box_aes <- aes(xmin = x_um - size_um / 2, xmax = x_um + size_um / 2,
+                 ymin = -y_um - size_um / 2, ymax = -y_um + size_um / 2)
+  ggplot(maps[maps$objective == k, ], aes(x_um, -y_um)) +
+    geom_raster(aes(fill = score)) +
+    geom_rect(data = box, box_aes, inherit.aes = FALSE, colour = "black", fill = NA,
+              linewidth = 0.9) +
+    geom_rect(data = box, box_aes, inherit.aes = FALSE, colour = "white", fill = NA,
+              linewidth = 0.45) +
+    scale_fill_viridis_c(limits = c(0, 1), breaks = c(0, 0.5, 1), name = "Scaled score",
+                         guide = guide_colourbar(title.position = "top", title.hjust = 0.5)) +
+    labs(title = objective_titles[[k]]) +
+    frame + map_theme +
+    theme(plot.title = element_text(size = 6, hjust = 0.5, margin = margin(b = 1)),
+          legend.position = "bottom", legend.key.width = unit(14, "mm"),
+          legend.key.height = unit(1.6, "mm"))
+}
+panel_b <- lapply(setNames(names(objective_titles), names(objective_titles)), score_map)
+panel_b <- lapply(panel_b, `+`, theme(legend.position = "none"))
+x <- seq(0, 1, length.out = 100)
+score_key <- ggplot() +
+  annotate("tile", x = x * 30, y = 2, width = 30 / 99, height = 1.6, fill = viridisLite::viridis(100)) +
+  annotate("text", x = c(0, 15, 30), y = -0.3, label = c("0", "0.5", "1"), size = pt(6)) +
+  annotate("text", x = 15, y = 4.2, label = "Scaled score", size = pt(6)) +
+  coord_fixed(xlim = c(-2, 32), ylim = c(-1.4, 5), expand = FALSE, clip = "off") +
+  theme_void()
+for (p in panel_b) print(p)
+score_key
+```

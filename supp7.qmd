@@ -1,0 +1,71 @@
+---
+title: "Supplementary Fig. 7 | ROIs selected in every IMPRESS section"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+cells <- read.csv(gzfile(file.path("data", "supp7", "supp7_cells.csv.gz")))
+squares <- read_data("supp7", "supp7_rois.csv")
+s2 <- read_data("supp7", "supp7_s2omics_rois.csv")
+resp <- read_data("supp7", "supp7_response.csv")
+response_colours <- c("non-pCR" = "#39769B", pCR = "#7B2D8E")
+cell_colours <- c("ECM1+ Malignant" = "#B2443A", "ACTA2+ Myoepi" = "#E59C5B",
+                  Fibroblast = "#D9C27A", "VWF+ Endothelial" = "#8C6D5C",
+                  Macrophage = "#7FB685", "IRF7+ DC" = "#3E8E7E", Plasma = "#A98BC6",
+                  "B Cells" = "#6B9AC4", "CD4 T" = "#08306B", Unassigned = "#CFCFCF")
+roi_colours <- c("ROIscope (Amol)" = method_colours[["Rmol"]], S2omics = method_colours[["S2omics"]],
+                 Random = method_colours[["Random"]])
+squares$roi <- ifelse(squares$roi == "Random", "Random", "ROIscope (Amol)")
+resp <- resp[order(resp$response != "pCR", resp$section), ]
+sections <- resp$section
+```
+
+```{r maps, fig.width = 22 / 25.4, fig.height = 17.5 / 25.4}
+section_map <- function(s) {
+  r <- squares[squares$section == s, ]
+  r <- r[order(r$roi != "Random"), ]
+  ggplot() +
+    scattermore::geom_scattermore(data = cells[cells$section == s, ],
+                                  aes(x_um, y_um, colour = cell_type),
+                                  pointsize = 1.5, pixels = c(400, 400)) +
+    geom_rect(data = r, aes(xmin = x_um - size_um / 2, xmax = x_um + size_um / 2,
+                            ymin = y_um - size_um / 2, ymax = y_um + size_um / 2, colour = roi),
+              fill = NA, linewidth = 0.3) +
+    geom_polygon(data = transform(s2[s2$section == s, ], roi = "S2omics"),
+                 aes(x_um, y_um, colour = roi), fill = NA, linewidth = 0.3) +
+    scale_colour_manual(values = c(cell_colours, roi_colours), guide = "none") +
+    scale_y_reverse() +
+    coord_fixed() +
+    theme_void(base_size = 6, base_family = font) +
+    theme(plot.margin = margin(0.5, 1, 0.5, 1))
+}
+maps <- setNames(lapply(sections, section_map), sections)
+for (p in maps) print(p)
+```
+
+```{r keys}
+key_theme <- theme_void(base_size = 6, base_family = font) +
+  theme(legend.key.size = unit(2.6, "mm"), legend.text = element_text(size = 6),
+        legend.title = element_text(size = 6), legend.position = "inside",
+        legend.position.inside = c(0, 1), legend.justification = c(0, 1))
+cell_key <- ggplot(data.frame(t = factor(names(cell_colours), names(cell_colours)), x = 0, y = 0),
+                   aes(x, y, colour = t)) +
+  geom_point(size = 1.6, alpha = 0) +
+  scale_colour_manual(values = cell_colours, name = "Cell type",
+                      guide = guide_legend(ncol = 2, override.aes = list(alpha = 1))) +
+  key_theme
+roi_key <- ggplot(data.frame(r = factor(names(roi_colours), names(roi_colours)), x = 0, y = 0),
+                  aes(x, y, colour = r)) +
+  geom_point(shape = 0, size = 2, stroke = 0.5, alpha = 0) +
+  scale_colour_manual(values = roi_colours, name = "1-mm ROI",
+                      guide = guide_legend(override.aes = list(alpha = 1))) +
+  key_theme
+cell_key
+roi_key
+```

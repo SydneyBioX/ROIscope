@@ -1,0 +1,147 @@
+---
+title: "Fig. 5 | In IMPRESS, the metabolism ROI predicts response"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+pathways <- c("Proliferation", "Immune", "Migration", "Cell adhesion", "Inflammation",
+              "Metabolism")
+response_colours <- c("non-pCR" = "#39769B", pCR = "#7B2D8E")
+group_colours <- c(ROIscope = method_colours[["Rmol"]], S2omics = method_colours[["S2omics"]],
+                   "Whole section" = method_colours[["Whole section"]],
+                   Random = method_colours[["Random"]])
+plain_strips <- theme(strip.text = element_text(face = "plain"))
+```
+
+```{r panel-a, fig.width = 104 / 25.4, fig.height = 66 / 25.4}
+land <- read_data("fig5", "fig5a_landscapes.csv")
+land$pathway <- factor(land$pathway, pathways)
+land$top <- ifelse(land$percentile >= 0.8, land$percentile, NA)
+rois <- read_data("fig5", "fig5a_rois.csv")
+rois$pathway <- factor(rois$pathway, pathways)
+
+panel_a <- ggplot(land, aes(x_um, y_um)) +
+  geom_raster(aes(fill = top)) +
+  geom_rect(data = rois, aes(xmin = x_um - size_um / 2, xmax = x_um + size_um / 2,
+                             ymin = y_um - size_um / 2, ymax = y_um + size_um / 2),
+            inherit.aes = FALSE, fill = NA, colour = "#E31A1C", linewidth = 0.35) +
+  facet_wrap(~pathway, ncol = 3) +
+  scale_fill_viridis_c(direction = -1, limits = c(0.8, 1), breaks = c(0.8, 0.9, 1),
+                       labels = c("80th", "90th", "100th"), na.value = "#E3E3E3",
+                       name = "Pathway activity\n(percentile)") +
+  scale_y_reverse() +
+  coord_fixed() +
+  theme_void(base_size = 6, base_family = font) +
+  theme(strip.text = element_text(size = 6, margin = margin(b = 1)),
+        legend.text = element_text(size = 6), legend.title = element_text(size = 6),
+        legend.key.width = unit(1.6, "mm"), legend.key.height = unit(5, "mm"),
+        panel.spacing = unit(1.5, "mm"))
+panel_a
+```
+
+```{r panel-b, fig.width = 70 / 25.4, fig.height = 62 / 25.4}
+comp <- read_data("fig5", "fig5b_roi_composition.csv")
+cell_colours <- c("ECM1+ Malignant" = "#B2443A", "ACTA2+ Myoepi" = "#E59C5B",
+                  Fibroblast = "#D9C27A", "VWF+ Endothelial" = "#8C6D5C",
+                  Macrophage = "#7FB685", "IRF7+ DC" = "#3E8E7E", Plasma = "#A98BC6",
+                  "B Cells" = "#6B9AC4", "CD4 T" = "#08306B", Unassigned = "#CFCFCF")
+cd4 <- comp[comp$cell_type == "CD4 T" & comp$strategy != "Whole section", ]
+comp$strategy <- factor(comp$strategy, c("Whole section", cd4$strategy[order(cd4$share)]))
+comp$cell_type <- factor(comp$cell_type, names(cell_colours))
+
+panel_b <- ggplot(comp, aes(strategy, share, fill = cell_type)) +
+  geom_col(width = 0.7, colour = "white", linewidth = 0.1) +
+  annotate("segment", x = 1.5, xend = 1.5, y = 0, yend = 1, colour = "grey40",
+           linewidth = 0.25) +
+  scale_fill_manual(values = cell_colours, name = NULL) +
+  scale_y_continuous(labels = scales::percent, expand = c(0, 0)) +
+  labs(x = NULL, y = "Share of cells") +
+  theme_paper() + angled_x() +
+  theme(axis.line.x = element_blank(), axis.ticks.x = element_blank(),
+        aspect.ratio = 1.1)
+panel_b
+```
+
+```{r panel-c, fig.width = 58 / 25.4, fig.height = 52 / 25.4}
+auc <- read_data("fig5", "fig5c_auc_by_repetition.csv")
+order_c <- names(sort(tapply(auc$auc, auc$strategy, median)))
+auc$strategy <- factor(auc$strategy, order_c)
+auc$group <- factor(ifelse(auc$strategy %in% pathways, "ROIscope", as.character(auc$strategy)),
+                    names(group_colours))
+
+panel_c <- ggplot(auc, aes(auc, strategy)) +
+  geom_boxplot(aes(fill = group), width = 0.6, outlier.shape = NA, linewidth = 0.25) +
+  geom_point(position = position_jitter(width = 0, height = 0.12, seed = 5),
+             size = 0.25, alpha = 0.3, colour = "grey20") +
+  scale_fill_manual(values = group_colours, name = NULL) +
+  scale_x_continuous(breaks = seq(0.3, 0.8, 0.1)) +
+  coord_cartesian(xlim = c(0.28, 0.83)) +
+  labs(x = "Held-out AUC", y = NULL) +
+  theme_paper() +
+  theme(aspect.ratio = 1, legend.position = "inside",
+        legend.position.inside = c(0.02, 0.98), legend.justification = c(0, 1),
+        legend.key.size = unit(2, "mm"), legend.background = element_blank())
+panel_c
+```
+
+```{r panel-d, fig.width = 62 / 25.4, fig.height = 52 / 25.4}
+feat <- read_data("fig5", "fig5d_metabolism_model_features.csv")
+feat$feature <- factor(feat$feature, feat$feature[order(feat$nonzero_frequency)])
+feat$direction <- factor(feat$direction, c("Higher in pCR", "Higher in non-pCR", "No difference"))
+
+panel_d <- ggplot(feat, aes(nonzero_frequency, feature, fill = direction)) +
+  geom_col(width = 0.65) +
+  scale_fill_manual(values = c("Higher in pCR" = response_colours[["pCR"]],
+                               "Higher in non-pCR" = response_colours[["non-pCR"]],
+                               "No difference" = "grey75"), name = NULL, drop = FALSE) +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 1),
+                     expand = expansion(mult = c(0, 0.03))) +
+  labs(x = "LASSO fits with non-zero coefficient", y = NULL) +
+  theme_paper() +
+  theme(aspect.ratio = 1, axis.ticks.y = element_blank(), legend.position = "inside",
+        legend.position.inside = c(0.98, 0.02), legend.justification = c(1, 0),
+        legend.key.size = unit(2, "mm"), legend.background = element_blank())
+panel_d
+```
+
+```{r panel-e, fig.width = 50 / 25.4, fig.height = 52 / 25.4}
+cd8 <- read_data("fig5", "fig5e_stromal_cd8.csv")
+cd8$level <- factor(cd8$level, c("Whole section", "Metabolism ROI"))
+cd8$response <- factor(cd8$response, names(response_colours))
+p <- p.adjust(sapply(levels(cd8$level), function(l)
+  wilcox.test(cd8_stromal_fraction ~ response, cd8[cd8$level == l, ], exact = FALSE)$p.value),
+  "holm")
+p_lab <- data.frame(level = factor(names(p), levels(cd8$level)),
+                    label = ifelse(p < 0.001, "P < 0.001", sprintf("P = %.2f", p)))
+bars <- aggregate(cd8_stromal_fraction ~ level + response, cd8,
+                  function(x) quantile(x, c(0.25, 0.5, 0.75)))
+bars <- do.call(data.frame, bars)
+names(bars)[3:5] <- c("q1", "median", "q3")
+dodge <- position_dodge(0.8)
+
+panel_e <- ggplot(bars, aes(level, median, fill = response)) +
+  geom_col(position = dodge, width = 0.72) +
+  geom_point(data = cd8, aes(level, cd8_stromal_fraction, colour = response),
+             inherit.aes = FALSE, shape = 21, fill = "white", size = 0.6, stroke = 0.25,
+             position = position_jitterdodge(jitter.width = 0.22, dodge.width = 0.8, seed = 1),
+             show.legend = FALSE) +
+  geom_errorbar(aes(ymin = q1, ymax = q3), position = dodge, width = 0.22,
+                linewidth = 0.25, colour = "grey15") +
+  geom_text(data = p_lab, aes(level, Inf, label = label), inherit.aes = FALSE,
+            vjust = 1.3, size = pt(6)) +
+  scale_fill_manual(values = response_colours, name = NULL) +
+  scale_colour_manual(values = response_colours, guide = "none") +
+  scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.14))) +
+  labs(x = NULL, y = "CD8+ share of stromal cells") +
+  theme_paper() +
+  theme(aspect.ratio = 1, legend.position = "inside",
+        legend.position.inside = c(0.02, 0.86), legend.justification = c(0, 1),
+        legend.key.size = unit(2, "mm"), legend.background = element_blank())
+panel_e
+```

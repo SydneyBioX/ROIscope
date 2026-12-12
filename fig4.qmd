@@ -1,0 +1,188 @@
+---
+title: "Fig. 4 | ILC subtypes from ROIs and the whole section"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+suppressPackageStartupMessages(library(survival))
+roiscope <- c("Imol", "Rmol", "Rmorph", "Rmol + Rmorph")
+strategy_colours <- c(setNames(rep(method_colours[["Rmol"]], 4), roiscope),
+                      S2omics = method_colours[["S2omics"]],
+                      "Whole section" = method_colours[["Whole section"]],
+                      Random = method_colours[["Random"]])
+subtype_colours <- c(P = "#B2182B", NSE = "#2166AC")
+
+ens <- read_data("fig4", "fig4c_ensemble_auc.csv")
+order_auc <- ens$strategy[order(-ens$auc)]
+```
+
+```{r panel-a, fig.width = 58 / 25.4, fig.height = 45 / 25.4}
+a <- read_data("fig4", "fig4a_section_composition.csv")
+pie <- aggregate(proportion ~ subtype + group, a, mean)
+pie$proportion <- pie$proportion / ave(pie$proportion, pie$subtype, FUN = sum)
+pie$group <- factor(pie$group, c("Stroma (CAFs)", "Tumour", "Other cells"))
+pie$subtype <- factor(pie$subtype, c("NSE", "P"),
+                      c("NSE\nnormal/stroma-enriched", "P\nproliferative"))
+
+panel_a <- ggplot(pie, aes(1, proportion, fill = group)) +
+  geom_col(width = 1, colour = "white", linewidth = 0.3) +
+  geom_text(aes(label = scales::percent(proportion, accuracy = 1)),
+            position = position_stack(vjust = 0.5), colour = "white", size = pt(6)) +
+  coord_polar(theta = "y") +
+  facet_wrap(~subtype, nrow = 1) +
+  scale_fill_manual(values = c("Stroma (CAFs)" = "#D08A3D", Tumour = "#B2182B",
+                               "Other cells" = "#BDBDBD"), name = NULL) +
+  theme_void(base_size = 6, base_family = font) +
+  theme(strip.text = element_text(size = 6, margin = margin(b = 1)),
+        legend.position = "bottom", legend.text = element_text(size = 6),
+        legend.key.size = unit(2.2, "mm"), legend.margin = margin(0, 0, 0, 0),
+        panel.spacing.x = unit(2, "mm"))
+panel_a
+```
+
+```{r panel-b, fig.width = 72 / 25.4, fig.height = 92 / 25.4}
+ce <- read_data("fig4", "fig4b_celltype_differences.csv")
+cell_labels <- c(Cancer.Epithelial = "Cancer epithelial", Normal.Epithelial = "Normal epithelial",
+                 CAFs.MSC.iCAF.like = "iCAFs (MSC-like)", CAFs.myCAF.like = "myCAFs",
+                 PVL = "PVL", Endothelial = "Endothelial", T.cells.CD8. = "CD8 T cells",
+                 T.cells.CD4. = "CD4 T cells", NK.cells = "NK cells",
+                 Cycling.T.cells = "Cycling T cells", NKT.cells = "NKT cells",
+                 Macrophage = "Macrophages", Monocyte = "Monocytes",
+                 Cycling_Myeloid = "Cycling myeloid", DCs = "Dendritic cells",
+                 Plasmablasts = "Plasmablasts", B.cells.Memory = "Memory B cells",
+                 B.cells.Naive = "Naive B cells")
+r <- tapply(ce$r_with_whole_section, ce$strategy, `[`, 1)
+cols <- c("Whole section", names(sort(r[names(r) != "Whole section"], decreasing = TRUE)))
+ws <- ce[ce$strategy == "Whole section", ]
+ce$cell_type <- factor(ce$cell_type, ws$cell_type[order(ws$cohens_d)])
+ce$strategy <- factor(ce$strategy, cols)
+ce$direction <- factor(ifelse(ce$q >= 0.05, "Not significant",
+                              ifelse(ce$cohens_d > 0, "Higher in P", "Higher in NSE")),
+                       c("Higher in P", "Higher in NSE", "Not significant"))
+
+panel_b <- ggplot(ce, aes(strategy, cell_type)) +
+  annotate("segment", x = 1.5, xend = 1.5, y = 0.5, yend = 18.5, colour = "grey40", linewidth = 0.25) +
+  geom_point(aes(size = abs(cohens_d), colour = direction)) +
+  scale_colour_manual(values = c("Higher in P" = subtype_colours[["P"]],
+                                 "Higher in NSE" = subtype_colours[["NSE"]],
+                                 "Not significant" = "grey75"), name = NULL, drop = FALSE,
+                      guide = guide_legend(override.aes = list(size = 1.8), order = 2)) +
+  scale_size_area(max_size = 3, breaks = c(0.5, 1, 1.5), name = "|Cohen's d|",
+                  guide = guide_legend(order = 1)) +
+  scale_x_discrete(position = "top") +
+  scale_y_discrete(labels = cell_labels) +
+  coord_fixed() +
+  labs(x = NULL, y = NULL) +
+  theme_paper() +
+  theme(axis.line = element_blank(), axis.ticks = element_blank(),
+        axis.text.x.top = element_text(angle = 45, hjust = 0, vjust = 0),
+        legend.position = "right", legend.box = "vertical",
+        legend.spacing.y = unit(2, "mm"))
+panel_b
+```
+
+```{r panel-c, fig.width = 62 / 25.4, fig.height = 45 / 25.4}
+auc <- read_data("fig4", "fig4c_auc_by_repetition.csv")
+auc$strategy <- factor(auc$strategy, order_auc)
+ws_auc <- median(auc$auc[auc$strategy == "Whole section"])
+
+panel_c <- ggplot(auc, aes(strategy, auc, colour = strategy)) +
+  geom_hline(yintercept = ws_auc, linetype = "dotted", colour = method_colours[["Whole section"]],
+             linewidth = 0.35) +
+  geom_boxplot(width = 0.55, outlier.shape = NA, fill = NA, colour = "grey30", linewidth = 0.25) +
+  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 27),
+             size = 0.4, alpha = 0.6) +
+  scale_colour_manual(values = strategy_colours, guide = "none") +
+  scale_y_continuous(breaks = seq(0.4, 1, 0.1)) +
+  labs(x = NULL, y = "AUC") +
+  theme_paper() + angled_x()
+panel_c
+```
+
+```{r panel-d, fig.width = 62 / 25.4, fig.height = 70 / 25.4}
+ci <- read_data("fig4", "fig4d_scanb_cindex.csv")
+s <- aggregate(cindex ~ strategy + endpoint, ci, function(x) c(mean = mean(x), sd = sd(x)))
+s <- do.call(data.frame, s); names(s) <- c("strategy", "endpoint", "mean", "sd")
+s$strategy <- factor(s$strategy, order_auc)
+s$endpoint <- factor(s$endpoint, c("OS", "RFI"), c("Overall survival", "Relapse-free interval"))
+
+panel_d <- ggplot(s, aes(strategy, mean)) +
+  geom_hline(data = s[s$strategy == "Whole section", ], aes(yintercept = mean),
+             linetype = "dotted", colour = method_colours[["Whole section"]], linewidth = 0.35) +
+  geom_rect(aes(xmin = as.numeric(strategy) - 0.33, xmax = as.numeric(strategy) + 0.33,
+                ymin = 0.5, ymax = mean, colour = strategy), fill = NA, linewidth = 0.4) +
+  geom_errorbar(aes(ymin = mean - sd, ymax = mean + sd), width = 0.3, linewidth = 0.25) +
+  facet_wrap(~endpoint, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = strategy_colours, guide = "none") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
+  labs(x = NULL, y = "C-index") +
+  theme_paper() + angled_x() +
+  theme(strip.text = element_text(face = "plain"), panel.spacing.y = unit(2, "mm"),
+        aspect.ratio = 0.45)
+panel_d
+```
+
+```{r panel-e, fig.width = 80 / 25.4, fig.height = 58 / 25.4}
+combo <- read_data("fig4", "fig4e_combinations.csv")
+reference <- c("S2omics", "Whole section", "Random")
+combo$reference <- combo$strategy %in% reference
+combo <- combo[order(combo$reference, -combo$AUC), ]
+combo$row <- rev(seq_len(nrow(combo)))
+
+metrics <- c(AUC = "AUC", P_recall = "P recall", NSE_recall = "NSE recall",
+             C_OS = "C-index OS", C_RFI = "C-index RFI")
+cell_w <- 2.6
+metric_x <- 2.5 + cell_w * (seq_along(metrics) - 0.5)
+ramp <- function(col) scales::seq_gradient_pal("white", col)
+heat <- do.call(rbind, lapply(seq_along(metrics), function(k) {
+  v <- combo[[names(metrics)[k]]]
+  scaled <- (v - min(v)) / diff(range(v))
+  survival <- k > 3
+  data.frame(row = combo$row, x = metric_x[k], value = v, scaled = scaled,
+             label = sprintf(if (survival) "%.3f" else "%.2f", v),
+             fill = ramp(if (survival) "#2166AC" else "#B2182B")(scaled))
+}))
+uses <- function(o) vapply(strsplit(combo$strategy, " + ", fixed = TRUE),
+                           function(s) any(s %in% o), TRUE)
+side <- rbind(data.frame(row = combo$row, x = 1, on = uses(c("Imol", "Rmol", "Bmol"))),
+              data.frame(row = combo$row, x = 2, on = uses("Rmorph")))
+side <- side[!rep(combo$reference, 2), ]
+
+panel_e <- ggplot() +
+  geom_tile(data = side, aes(x, row, fill = ifelse(on, "#4D4D4D", "#EDEDED")),
+            width = 1, height = 1, colour = "white", linewidth = 0.15) +
+  geom_tile(data = heat, aes(x, row, fill = fill), width = cell_w, height = 1) +
+  geom_text(data = heat, aes(x, row, label = label,
+                             colour = ifelse(scaled > 0.55, "white", "black")), size = pt(6)) +
+  scale_fill_identity() + scale_colour_identity() +
+  scale_x_continuous(breaks = c(1, 2, metric_x), labels = c("Mol", "Morph", metrics),
+                     expand = c(0, 0)) +
+  scale_y_continuous(breaks = combo$row, labels = combo$strategy, expand = c(0, 0)) +
+  coord_fixed() +
+  labs(x = NULL, y = NULL) +
+  theme_paper() +
+  theme(axis.line = element_blank(), axis.ticks = element_blank(),
+        axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
+
+key_bar <- function(col, x0, label, w = 12) {
+  x <- seq(0, 1, length.out = 50)
+  list(annotate("tile", x = x0 + x * w, y = 3, width = w / 49, height = 2, fill = ramp(col)(x)),
+       annotate("rect", xmin = x0, xmax = x0 + w, ymin = 2, ymax = 4, fill = NA,
+                colour = "grey60", linewidth = 0.2),
+       annotate("text", x = x0 + c(0, w), y = 0.9, label = c("0", "1"), size = pt(6)),
+       annotate("text", x = x0 + w / 2, y = 5.2, label = label, size = pt(6)))
+}
+key_e <- ggplot() +
+  annotate("text", x = 0, y = 3, label = "Scaled within column", hjust = 0, size = pt(6)) +
+  key_bar("#B2182B", 25, "Classification") + key_bar("#2166AC", 43, "C-index") +
+  coord_fixed(xlim = c(0, 56), ylim = c(0, 6.5), expand = FALSE, clip = "off") +
+  theme_void()
+panel_e
+key_e
+```

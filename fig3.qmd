@@ -1,0 +1,183 @@
+---
+title: "Fig. 3 | H&E morphology and molecular cell-type composition in Data_ILC"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+library(png)
+cls <- read_data("fig3", "fig3_class_colours.csv")
+cell_colours <- with(cls[cls$modality == "Cell type", ], setNames(colour, class))
+morph_colours <- with(cls[cls$modality == "Morphology", ], setNames(colour, class))
+pairs <- read_data("fig3", "fig3_selected_pairs.csv")
+pair_colours <- c(Morphology = "#2B6F9E", "Cell type" = "#7B3294")
+
+he_raster <- function(img, x, y) {
+  annotation_raster(img, xmin = x[1], xmax = x[2], ymin = -y[1], ymax = -y[2])
+}
+map_theme <- theme_void(base_size = 6, base_family = font) +
+  theme(panel.border = element_rect(colour = "grey60", fill = NA, linewidth = 0.25),
+        legend.position = "bottom", legend.text = element_text(size = 6),
+        legend.key.size = unit(2, "mm"), legend.key.spacing.y = unit(0, "mm"),
+        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
+        plot.tag = element_text(size = 8, face = "bold"))
+```
+
+```{r panel-a, fig.width = 50 / 25.4, fig.height = 50 / 25.4}
+he <- readPNG("data/fig3/fig3a_he.png")
+ext <- read_data("fig3", "fig3a_he_extent.csv")
+grid_lines <- read_data("fig3", "fig3a_grid_outlines.csv")
+centres <- read_data("fig3", "fig3a_region_centres.csv")
+selected <- read_data("fig3", "fig3a_selected_outlines.csv")
+
+panel_a <- ggplot() +
+  he_raster(he, c(ext$min[1], ext$max[1]), c(ext$min[2], ext$max[2])) +
+  geom_path(data = grid_lines, aes(x, -y, group = grid_slot), colour = "white",
+            linewidth = 0.25) +
+  geom_path(data = selected, aes(x, -y, group = grid_id, colour = pair), linewidth = 0.6,
+            key_glyph = "polygon") +
+  geom_text(data = centres, aes(x, -y, label = grid_id), colour = "white",
+            fontface = "bold", size = pt(6)) +
+  scale_colour_manual(values = pair_colours, breaks = names(pair_colours),
+                      labels = paste(names(pair_colours), "matched"), name = NULL,
+                      guide = guide_legend(ncol = 1, override.aes = list(fill = NA, linewidth = 0.5))) +
+  coord_fixed(xlim = c(ext$min[1], ext$max[1]), ylim = -c(ext$max[2], ext$min[2]),
+              expand = FALSE) +
+  map_theme
+panel_a
+```
+
+```{r panel-bc, fig.width = 100 / 25.4, fig.height = 55 / 25.4}
+spots <- read_data("fig3", "fig3bc_spots.csv")
+spot_map <- function(var, colours, ncol) {
+  ggplot(spots, aes(x, -y, colour = .data[[var]])) +
+    geom_point(size = 0.85, stroke = 0) +
+    scale_colour_manual(values = colours, name = NULL,
+                        guide = guide_legend(ncol = ncol, override.aes = list(size = 1.4))) +
+    coord_fixed(xlim = c(ext$min[1], ext$max[1]), ylim = -c(ext$max[2], ext$min[2]),
+                expand = FALSE) +
+    map_theme
+}
+panel_b <- spot_map("cell_type", cell_colours, 2)
+panel_c <- spot_map("morphology", morph_colours, 1)
+panel_b
+panel_c
+```
+
+```{r panel-dg, fig.width = 180 / 25.4, fig.height = 40 / 25.4}
+comp <- read_data("fig3", "fig3eg_region_composition.csv")
+
+region_pair_he <- function(k) {
+  p <- pairs[k, ]
+  ids <- c(p$region_1, p$region_2)
+  col <- pair_colours[[p$matched]]
+  img <- lapply(ids, function(id) readPNG(sprintf("data/fig3/fig3df_region%02d.png", id)))
+  gap <- 0.08
+  frame <- data.frame(xmin = c(0, 1 + gap), xmax = c(1, 2 + gap), ymin = 0, ymax = 1)
+  ggplot() +
+    annotation_raster(img[[1]], 0, 1, 0, 1) +
+    annotation_raster(img[[2]], 1 + gap, 2 + gap, 0, 1) +
+    geom_rect(data = frame, aes(xmin = xmin, xmax = xmax, ymin = ymin, ymax = ymax),
+              fill = NA, colour = col, linewidth = 0.7) +
+    annotate("text", c(0.5, 1.5 + gap), -0.08, label = paste("Region", ids),
+             size = pt(6), vjust = 1) +
+    annotate("text", 1 + gap / 2, 1.08, label = paste(p$matched, "matched"),
+             size = pt(6), vjust = 0) +
+    coord_fixed(xlim = c(0, 2 + gap), ylim = c(-0.2, 1.2), expand = FALSE, clip = "off") +
+    theme_void(base_size = 6, base_family = font) +
+    theme(plot.tag = element_text(size = 8, face = "bold"))
+}
+
+composition_bars <- function(k) {
+  p <- pairs[k, ]
+  ids <- c(p$region_1, p$region_2)
+  d <- comp[comp$region %in% ids, ]
+  d$region <- factor(paste0("R", d$region), paste0("R", ids))
+  d$class <- factor(d$class, c(names(morph_colours), names(cell_colours)))
+  d$modality <- factor(d$modality, c("Morphology", "Cell type"))
+  ggplot(d, aes(region, 100 * proportion, fill = class)) +
+    geom_col(width = 0.5, colour = "white", linewidth = 0.1) +
+    facet_wrap(~modality, nrow = 1) +
+    scale_fill_manual(values = c(morph_colours, cell_colours), guide = "none") +
+    scale_y_continuous(limits = c(0, 100.01), breaks = c(0, 50, 100), expand = c(0, 0)) +
+    labs(x = NULL, y = "Spots (%)") +
+    theme_paper() + theme(strip.text = element_text(face = "plain"),
+                          panel.spacing.x = unit(3, "mm"), aspect.ratio = 1)
+}
+panel_d <- region_pair_he(1)
+panel_e <- composition_bars(1)
+panel_f <- region_pair_he(2)
+panel_g <- composition_bars(2)
+panel_d
+panel_e
+panel_f
+panel_g
+```
+
+```{r panel-h, fig.width = 55 / 25.4, fig.height = 55 / 25.4}
+rp <- read_data("fig3", "fig3h_region_pairs.csv")
+r <- cor(rp$morphology_concordance, rp$cell_type_concordance)
+pairs$label <- sprintf("R%d, R%d", pmin(pairs$region_1, pairs$region_2),
+                       pmax(pairs$region_1, pairs$region_2))
+
+panel_h <- ggplot(rp, aes(morphology_concordance, cell_type_concordance)) +
+  geom_point(size = 0.35, alpha = 0.5, colour = "grey30", stroke = 0) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = "black", fill = "grey70",
+              linewidth = 0.35, alpha = 0.4) +
+  geom_point(data = pairs, aes(colour = matched), size = 1.6) +
+  geom_text(data = pairs, aes(colour = matched, label = label,
+                              hjust = ifelse(morphology_concordance > 0.8, 1.15, -0.15)),
+            size = pt(6)) +
+  annotate("text", 0.2, 1, label = sprintf("r = %.2f", r), hjust = 0, vjust = 1,
+           size = pt(6)) +
+  scale_colour_manual(values = pair_colours, guide = "none") +
+  scale_x_continuous(limits = c(0.2, 1.01), breaks = seq(0.2, 1, 0.2)) +
+  scale_y_continuous(limits = c(0.15, 1.01), breaks = seq(0.2, 1, 0.2)) +
+  labs(x = "Morphology concordance", y = "Cell-type concordance") +
+  theme_paper() + theme(aspect.ratio = 1)
+panel_h
+```
+
+```{r panel-i, fig.width = 55 / 25.4, fig.height = 55 / 25.4}
+roi <- read_data("fig3", "fig3i_roi_concordance.csv")
+strategies <- c("Rmol", "Rmorph", "Rmol + Rmorph", "S2omics", "Random")
+strategy_colours <- c(Rmol = method_colours[["Rmol"]], Rmorph = method_colours[["Rmol"]],
+                      "Rmol + Rmorph" = method_colours[["Rmol"]],
+                      S2omics = method_colours[["S2omics"]], Random = method_colours[["Random"]])
+w <- reshape(roi, idvar = c("section", "method"), timevar = "modality", direction = "wide")
+names(w) <- c("section", "method", "cell", "morph")
+iqr <- function(x) quantile(x, c(0.25, 0.5, 0.75), names = FALSE)
+s <- do.call(rbind, lapply(split(w, w$method), function(z) {
+  cq <- iqr(z$cell); mq <- iqr(z$morph)
+  data.frame(method = z$method[1], cell_lo = cq[1], cell = cq[2], cell_hi = cq[3],
+             morph_lo = mq[1], morph = mq[2], morph_hi = mq[3])
+}))
+s$method <- factor(s$method, strategies)
+s$dx <- c(Rmol = -0.004, Rmorph = 0.004, "Rmol + Rmorph" = -0.006, S2omics = -0.004,
+          Random = 0.003)[as.character(s$method)]
+s$dy <- c(Rmol = 0.006, Rmorph = -0.03, "Rmol + Rmorph" = -0.008, S2omics = -0.007,
+          Random = 0.009)[as.character(s$method)]
+s$hj <- c(Rmol = 1, Rmorph = 1, "Rmol + Rmorph" = 1, S2omics = 1, Random = 0)[as.character(s$method)]
+rm <- s$method == "Rmol"
+s$dx[rm] <- s$morph_lo[rm] - s$morph[rm] - 0.002
+s$dy[rm] <- 0
+
+panel_i <- ggplot(s, aes(morph, cell, colour = method)) +
+  geom_errorbar(aes(ymin = cell_lo, ymax = cell_hi), width = 0, linewidth = 0.4) +
+  geom_errorbarh(aes(xmin = morph_lo, xmax = morph_hi), height = 0, linewidth = 0.4) +
+  geom_point(size = 1.6) +
+  geom_text(aes(morph + dx, cell + dy, label = method, hjust = hj), size = pt(6)) +
+  scale_colour_manual(values = strategy_colours, guide = "none") +
+  scale_x_continuous(breaks = seq(0.85, 1, 0.05)) +
+  scale_y_continuous(breaks = seq(0.85, 1, 0.05)) +
+  coord_cartesian(xlim = c(0.85, 1.005), ylim = c(0.85, 1.005), expand = FALSE) +
+  labs(x = "Morphology concordance\nwith whole section",
+       y = "Cell-type concordance\nwith whole section") +
+  theme_paper() + theme(aspect.ratio = 1)
+panel_i
+```

@@ -1,0 +1,179 @@
+---
+title: "Fig. 2 | Rmol ROIs against the whole section in three datasets"
+format:
+  html:
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+source("common.R")
+datasets <- c("BCxenium", "Data_ILC", "IMPRESS")
+xcol <- read_data("fig2", "fig2_bcxenium_cell_type_colours.csv")
+xcol <- setNames(xcol$colour, xcol$cell_type)
+
+test_unit <- function(dataset, section) {
+  if (dataset == "BCxenium") sub("_.*$", "", section) else section
+}
+```
+
+```{r panel-a, fig.width = 60 / 25.4, fig.height = 45 / 25.4}
+cells <- read_data("fig2", "fig2a_cells.csv.gz")
+boxes <- read_data("fig2", "fig2a_roi_boxes.csv")
+s2 <- read_data("fig2", "fig2a_s2omics_outline.csv")
+lim <- read_data("fig2", "fig2a_limits.csv")
+
+outlines <- rbind(
+  do.call(rbind, lapply(seq_len(nrow(boxes)), function(i) with(boxes[i, ], data.frame(
+    method, x = x + c(-1, 1, 1, -1) * side_um / 2,
+    y = y + c(-1, -1, 1, 1) * side_um / 2)))),
+  s2)
+outlines$method <- factor(outlines$method, methods)
+
+panel_a <- ggplot(cells, aes(x, y)) +
+  scattermore::geom_scattermore(aes(colour = cell_type), pointsize = 1.6,
+                                pixels = c(1400, 1000)) +
+  geom_polygon(data = outlines, aes(group = method, linetype = method),
+               colour = method_colours[as.character(outlines$method)],
+               fill = NA, linewidth = 0.6) +
+  scale_colour_manual(values = xcol, name = NULL) +
+  scale_linetype_manual(values = c(Rmol = 1, S2omics = 1, Random = 1), name = NULL) +
+  guides(linetype = guide_legend(order = 1, nrow = 1,
+                                 override.aes = list(colour = method_colours[methods])),
+         colour = guide_legend(order = 2, nrow = 3, byrow = TRUE,
+                               override.aes = list(size = 1))) +
+  scale_y_reverse() +
+  coord_fixed(xlim = c(lim$min[1], lim$max[1]), ylim = c(lim$max[2], lim$min[2]),
+              expand = FALSE) +
+  theme_void(base_size = 6, base_family = font) +
+  theme(panel.border = element_rect(colour = "grey60", fill = NA, linewidth = 0.25),
+        legend.position = "bottom", legend.box = "vertical",
+        legend.text = element_text(size = 6, margin = margin(l = 0.5, r = 2)),
+        legend.key.size = unit(1.8, "mm"), legend.key.spacing.y = unit(0, "mm"),
+        legend.spacing.y = unit(0.3, "mm"), legend.margin = margin(0, 0, 0, 0),
+        plot.tag = element_text(size = 8, face = "bold"))
+panel_a
+```
+
+```{r panel-b, fig.width = 28 / 25.4, fig.height = 45 / 25.4}
+comp <- read_data("fig2", "fig2b_composition.csv")
+comp$region <- factor(comp$region, c("Whole section", methods))
+comp$cell_type <- factor(comp$cell_type, names(xcol))
+
+panel_b <- ggplot(comp, aes(region, 100 * proportion, fill = cell_type)) +
+  geom_col(width = 0.75, colour = "white", linewidth = 0.1) +
+  scale_fill_manual(values = xcol, guide = "none") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.01))) +
+  labs(x = NULL, y = "Cells (%)") +
+  theme_paper() + angled_x()
+panel_b
+```
+
+```{r panel-c, fig.width = 70 / 25.4, fig.height = 40 / 25.4}
+units <- read_data("fig2", "fig2c_roi_units.csv")
+units$method <- factor(units$method, methods)
+
+c_one <- function(ds, ylab) {
+  d <- units[units$dataset == ds, ]
+  tests <- paired_tests(test_unit(ds, d$section), d$method, d$units)
+  ggplot(d, aes(method, units, colour = method)) +
+    geom_boxplot(width = 0.6, linewidth = 0.25, outlier.size = 0.3, fill = NA) +
+    brackets(tests, max(d$units), diff(range(d$units))) +
+    scale_colour_manual(values = method_colours, guide = "none") +
+    scale_y_continuous(limits = c(0, NA), labels = scales::comma,
+                       expand = expansion(mult = c(0, 0.55))) +
+    labs(x = NULL, y = ylab, title = ds) +
+    theme_paper() + angled_x()
+}
+panel_c <- c_one("BCxenium", "Cells per ROI") + c_one("Data_ILC", "Spots per ROI") +
+  c_one("IMPRESS", "Cells per ROI") + plot_layout(nrow = 1)
+panel_c
+```
+
+```{r agreement-helper}
+agreement_plot <- function(d, ds, ylab, unit = NULL, violin = FALSE) {
+  d$method <- factor(d$method, methods)
+  unit <- if (is.null(unit)) test_unit(ds, d$section) else unit
+  tests <- paired_tests(unit, d$method, d$value)
+  med <- aggregate(value ~ method, d, median)
+  top <- max(d$value); span <- diff(range(d$value))
+  p <- ggplot(d, aes(method, value, colour = method))
+  p <- if (violin) {
+    p + geom_violin(aes(fill = method), alpha = 0.3, linewidth = 0.2, scale = "width") +
+      geom_boxplot(width = 0.15, outlier.shape = NA, fill = "white", colour = "grey20",
+                   linewidth = 0.2)
+  } else {
+    p + geom_boxplot(width = 0.5, outlier.shape = NA, fill = NA, colour = "grey30",
+                     linewidth = 0.2) +
+      geom_point(position = position_jitter(width = 0.1, height = 0, seed = 1),
+                 size = 0.5, alpha = 0.6)
+  }
+  p + geom_text(data = med, aes(method, -Inf, label = sprintf("%.2f", value)),
+                colour = "black", vjust = -0.4, size = pt(6)) +
+    brackets(tests, top, span) +
+    scale_colour_manual(values = method_colours, guide = "none") +
+    scale_fill_manual(values = method_colours, guide = "none") +
+    scale_y_continuous(breaks = function(l) {b <- scales::breaks_pretty(4)(l); b[b <= 1 + 1e-9]},
+                       expand = expansion(mult = c(0.12, 0.08))) +
+    labs(x = NULL, y = ylab) +
+    theme_paper() + angled_x()
+}
+```
+
+```{r panel-d, fig.width = 35 / 25.4, fig.height = 35 / 25.4}
+sim <- read_data("fig2", "fig2d_celltype_similarity.csv")
+panel_d <- lapply(setNames(datasets, datasets), function(ds)
+  agreement_plot(sim[sim$dataset == ds, ], ds, "Cell-type similarity\n(Jensen-Shannon)"))
+for (p in panel_d) print(p)
+```
+
+```{r panel-e, fig.width = 35 / 25.4, fig.height = 35 / 25.4}
+pw <- read_data("fig2", "fig2e_pathway_correlation.csv")
+panel_e <- lapply(setNames(datasets, datasets), function(ds)
+  agreement_plot(pw[pw$dataset == ds, ], ds, "Pathway activity\n(Pearson r)"))
+for (p in panel_e) print(p)
+```
+
+```{r panel-f, fig.width = 35 / 25.4, fig.height = 35 / 25.4}
+genes <- read_data("fig2", "fig2f_gene_correlation.csv.gz")
+names(genes)[names(genes) == "rho"] <- "value"
+panel_f <- lapply(setNames(datasets, datasets), function(ds) {
+  d <- genes[genes$dataset == ds, ]
+  agreement_plot(d, ds, "Gene expression\n(Spearman ρ)", unit = d$gene, violin = TRUE)
+})
+for (p in panel_f) print(p)
+```
+
+```{r panel-g, fig.width = 62 / 25.4, fig.height = 35 / 25.4}
+pred <- read_data("fig2", "fig2g_prediction.csv.gz")
+g_one <- function(ds, ylab) {
+  d <- pred[pred$dataset == ds, ]
+  keep <- tapply(d$test_units, d$cell_type, max) >= 20
+  d <- d[d$cell_type %in% names(keep)[keep], ]
+  per_section <- aggregate(value ~ section + method + cell_type, d, mean)
+  s <- do.call(data.frame, aggregate(value ~ method + cell_type, per_section,
+                                     function(x) c(mean = mean(x), se = sd(x) / sqrt(length(x)))))
+  names(s) <- c("method", "cell_type", "mean", "se")
+  wide <- reshape(s[s$method != "Random", c("method", "cell_type", "mean")],
+                  idvar = "cell_type", timevar = "method", direction = "wide")
+  s$cell_type <- factor(s$cell_type, wide$cell_type[order(-(wide$mean.Rmol - wide$mean.S2omics))])
+  s$method <- factor(s$method, methods)
+  ggplot(s, aes(cell_type, mean, fill = method)) +
+    geom_col(position = position_dodge(0.8), width = 0.75) +
+    geom_errorbar(aes(ymin = pmax(0, mean - 1.96 * se), ymax = pmin(1, mean + 1.96 * se)),
+                  position = position_dodge(0.8), width = 0.25, linewidth = 0.2) +
+    scale_fill_manual(values = method_colours, name = NULL) +
+    scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.5),
+                       expand = expansion(mult = c(0, 0.02))) +
+    labs(x = NULL, y = ylab) +
+    theme_paper() + angled_x(40) + theme(legend.position = "none")
+}
+panel_g <- list(BCxenium = g_one("BCxenium", "Recall") +
+                  theme(legend.position = "top", legend.justification = "right",
+                        legend.box.margin = margin(b = -4)),
+                Data_ILC = g_one("Data_ILC", "Correlation (r)"),
+                IMPRESS = g_one("IMPRESS", "Recall"))
+for (p in panel_g) print(p)
+```
