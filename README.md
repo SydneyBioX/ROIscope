@@ -72,4 +72,4 @@ Methods.
 
 ## Licence
 
-MIT (see `LICENSE`).
+MIT License
