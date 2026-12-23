@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Chance level of the Fig. 5c pipeline (Supplementary Fig. 9d): the same nested leave-one-patient-out LASSO as result5_lasso_models.R, run on shuffled pCR
+# Chance level of the Fig. 5b pipeline (Supplementary Fig. 9c): the same nested leave-one-patient-out LASSO as result5_lasso_models.R, run on shuffled pCR
 # labels. Leave-one-out AUC is biased below 0.5 when features carry no signal, so the null median, not 0.5, is the fair chance line.
 # Features from two strategies (S2omics, metabolism); NPERM permutations each. Writes null_auc_shuffled_labels.csv.
 suppressPackageStartupMessages({library(glmnet); library(pROC)})

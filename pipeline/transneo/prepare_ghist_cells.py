@@ -1,5 +1,4 @@
-# Convert GHIST+ output (results_1_to_5/Eugenie/<donor>_<slide>/cells.npz) into ROIscope inputs for the
-# 78 HER2+ TransNEO slides. Reads the copied folder only; never touches the shared drive.
+# Convert GHIST+ output (<donor>_<slide>/cells.npz) into ROIscope inputs for the 78 HER2+ TransNEO slides.
 # Per slide, writes transneo/ghist/cells/<slide_id>/:
 #   cells.csv.gz  cell_id, x_um, y_um (aligned 0.2125 um/px frame), x_l0, y_l0 (level-0 SVS px), cell_type, ct_conf
 #   expr_p.bin / expr_i.bin / expr_x.bin + genes.txt: the 397 IMPRESS-panel genes x cells as a CSC matrix

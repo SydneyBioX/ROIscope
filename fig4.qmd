@@ -91,15 +91,18 @@ panel_b
 auc <- read_data("fig4", "fig4c_auc_by_repetition.csv")
 auc$strategy <- factor(auc$strategy, order_auc)
 ws_auc <- median(auc$auc[auc$strategy == "Whole section"])
+# one point per repetition; for Random (20 draws x 50 repetitions), one per draw (its median)
+dots <- rbind(auc[is.na(auc$draw), c("strategy", "auc")],
+              aggregate(auc ~ strategy + draw, auc[!is.na(auc$draw), ], median)[c("strategy", "auc")])
 
 panel_c <- ggplot(auc, aes(strategy, auc, colour = strategy)) +
   geom_hline(yintercept = ws_auc, linetype = "dotted", colour = method_colours[["Whole section"]],
              linewidth = 0.35) +
   geom_boxplot(width = 0.55, outlier.shape = NA, fill = NA, colour = "grey30", linewidth = 0.25) +
-  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 27),
+  geom_point(data = dots, position = position_jitter(width = 0.12, height = 0, seed = 27),
              size = 0.4, alpha = 0.6) +
   scale_colour_manual(values = strategy_colours, guide = "none") +
-  scale_y_continuous(breaks = seq(0.4, 1, 0.1)) +
+  scale_y_continuous(breaks = seq(0.3, 1, 0.1)) +
   labs(x = NULL, y = "AUC") +
   theme_paper() + angled_x()
 panel_c
@@ -113,13 +116,13 @@ s$strategy <- factor(s$strategy, order_auc)
 s$endpoint <- factor(s$endpoint, c("OS", "RFI"), c("Overall survival", "Relapse-free interval"))
 
 panel_d <- ggplot(s, aes(strategy, mean)) +
+  geom_rect(aes(xmin = as.numeric(strategy) - 0.33, xmax = as.numeric(strategy) + 0.33,
+                ymin = 0.5, ymax = mean, fill = strategy), colour = NA) +
   geom_hline(data = s[s$strategy == "Whole section", ], aes(yintercept = mean),
              linetype = "dotted", colour = method_colours[["Whole section"]], linewidth = 0.35) +
-  geom_rect(aes(xmin = as.numeric(strategy) - 0.33, xmax = as.numeric(strategy) + 0.33,
-                ymin = 0.5, ymax = mean, colour = strategy), fill = NA, linewidth = 0.4) +
   geom_errorbar(aes(ymin = mean - sd, ymax = mean + sd), width = 0.3, linewidth = 0.25) +
   facet_wrap(~endpoint, ncol = 1, scales = "free_y") +
-  scale_colour_manual(values = strategy_colours, guide = "none") +
+  scale_fill_manual(values = strategy_colours, guide = "none") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
   labs(x = NULL, y = "C-index") +
   theme_paper() + angled_x() +

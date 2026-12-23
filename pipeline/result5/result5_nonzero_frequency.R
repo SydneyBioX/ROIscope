@@ -1,4 +1,4 @@
-# Fig. 5d: how often each feature has a non-zero coefficient in the "All 24: LASSO" model of Fig. 5c.
+# Fig. 5c: how often each feature has a non-zero coefficient in the "All 24: LASSO" model of Fig. 5b.
 # Refits that model with the same functions, seeds and cohort as result5_lasso_models.R
 # (leave-one-patient-out, inner 5-fold penalty tuning, seed = repeat * 10000 + held-out index, 50 repeats)
 # and records the non-zero coefficients of each outer fit. Output: nonzero_frequency.csv.

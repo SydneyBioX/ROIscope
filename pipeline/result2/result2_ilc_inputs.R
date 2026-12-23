@@ -1,14 +1,7 @@
-# Result 2 ILC inputs (panels D-F, ILC row): Visium spots from the 42 ILC sections.
-# ROIs are the ones used in Result 3 (result3/result3_cohort_roi_wsi_correlations/selected_rois.csv):
-#   Rmol = ROIscope Rmol ROI (1-mm box), S2omics = registered S2omics ROI (rotated polygon), Random = eligible-grid draw (as in Fig. 4).
-# Units are spots; each spot's cell type is its dominant deconvolved type (ILC/ilc_data/bc_spots_um.csv).
-# Output (read by result2.R), in result2/: result2_ilc_cache.rds with
-#   comp      sample_id, region (whole_section/Rmol/S2omics/Random), cell_type, prop, n (spots)  -> panels B-like composition, D
-#   pw        sample_id, region, pathway, score (mean spot pathway score)            -> panel E
-#   gene_metrics / gene_profiles in the same format as the BCxenium/IMPRESS gene cache -> panel F
-# Gene set for F: whole-transcriptome Visium, so the comparison uses the 2,000 genes that vary most between
-# patients' whole-section pseudobulks (log2 CPM + 1; genes detected in every section). The set is chosen from the
-# whole sections only, so it is the same for every ROI method.
+# Data_ILC inputs for Fig. 2c-f: Visium spots of the 42 sections, each labelled with its dominant
+# deconvolved cell type. ROIs as in Fig. 3i (Rmol, S2omics as returned, Random from the eligible grid).
+# Genes for Fig. 2f: the 2,000 most variable across whole-section pseudobulks (log2 CPM + 1).
+# Output: result2/result2_ilc_cache.rds (read by result2.R).
 suppressPackageStartupMessages(library(Matrix))
 source("paths.R")
 OUT <- file.path(data_root, "results_1_to_5")

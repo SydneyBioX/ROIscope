@@ -1,0 +1,226 @@
+---
+title: "Getting started with ROIscope"
+output:
+  markdown::html_format:
+    options:
+      toc: true
+vignette: >
+  %\VignetteIndexEntry{Getting started with ROIscope}
+  %\VignetteEngine{knitr::knitr}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 4.2,
+                      dpi = 96)
+```
+
+ROIscope chooses where to profile on a tissue section. It slides a square
+window (1 × 1 mm by default) across the section, scores every position on
+what you ask for, and returns the best one. This vignette shows how to choose
+what to ask for, run ROIscope, check the result and find the region on the
+slide.
+
+## 1. Choose an objective
+
+An objective is what makes a region "best". Start from your question:
+
+| I want a region that… | Use |
+|---|---|
+| looks like the whole section (cell types, pathways, gene expression) | `"Rmol"` |
+| looks like the whole section in both cell types and H&E morphology | `c("Rmol", "Rmorph")` |
+| shows many pathways varying independently, e.g. to tell groups of samples apart | `"Imol"` |
+| is high in one pathway I care about, e.g. proliferation | `"Amol"` with `pathway = "proliferation"` |
+| contains many cell types in even numbers | `"Bmol"` |
+| contains as many cells as possible | `"D"` |
+
+Tips:
+
+* **Not sure?** Use `"Rmol"`. A region that looks like the whole section is
+  the safest choice for most analyses.
+* **Decide before you look at your outcome.** Choose the objective, and the
+  pathway for `"Amol"`, from your question. If you try several and keep the
+  one that best predicts your outcome, the result will look better than it
+  really is.
+* **Comparing objectives on purpose?** Do it inside cross-validation, so the
+  samples you test on are not used to make the choice.
+* **Settings:** the defaults (1-mm window, 100-µm step, at least 30 cells)
+  suit most sections; see section 9 to change them.
+
+## 2. Installation
+
+```{r install, eval = FALSE}
+# install.packages("remotes")
+remotes::install_github("SydneyBioX/ROIscope", subdir = "ROIscope")
+
+# only needed for pathway objectives (Imol, Amol)
+# install.packages("BiocManager"); BiocManager::install("AUCell")
+```
+
+## 3. Input
+
+ROIscope needs one row per cell (or per Visium spot) with its coordinates in
+**micrometres** and a cell type. For Visium, use the dominant cell type of
+each spot, for example from deconvolution.
+
+```{r load}
+library(ROIscope)
+cells <- example_section()   # simulated 4 x 3 mm section with a dense tumour nest
+head(cells)
+table(cells$cell_type)
+```
+
+From your own objects, build the same table. Check that the coordinates are
+in micrometres, and multiply by the microns per pixel if they are in pixels.
+
+```{r convert, eval = FALSE}
+# SpatialExperiment
+xy <- SpatialExperiment::spatialCoords(spe)
+cells <- data.frame(x = xy[, 1], y = xy[, 2], cell_type = spe$cell_type)
+
+# Seurat (e.g. Xenium, where coordinates are already in micrometres)
+xy <- Seurat::GetTissueCoordinates(obj)
+cells <- data.frame(x = xy$x, y = xy$y,
+                    cell_type = obj$cell_type[match(xy$cell, colnames(obj))])
+```
+
+## 4. Select a region
+
+```{r select}
+fit <- roiscope(cells, "Rmol")
+fit$roi
+```
+
+`fit$roi` is the selected window:
+
+* `x`, `y`: centre of the window (µm);
+* `D`: number of cells in it;
+* one column per score (`Rmol`, `Bmol`, ...);
+* `objective` and `distance_to_ideal` (used when objectives are combined).
+
+`fit$windows` holds every candidate window with its scores. Only windows that
+lie fully inside the tissue and contain at least 30 cells are `eligible`.
+
+## 5. Look at the result
+
+Always look at where the region sits before profiling it. The helper below
+draws the cells and the selected 1-mm box.
+
+```{r plot-helper}
+cols <- c(Immune = "#2166AC", Stromal = "#D97924", Tumour = "#B2182B")
+draw_roi <- function(cells, roi, box_um = 1000, ...) {
+  plot(cells$x, cells$y, col = cols[cells$cell_type], pch = 16, cex = 0.15,
+       asp = 1, xlab = "x (µm)", ylab = "y (µm)", ...)
+  rect(roi$x - box_um / 2, roi$y - box_um / 2, roi$x + box_um / 2, roi$y + box_um / 2,
+       lwd = 2.5)
+}
+```
+
+Different objectives pick different regions. On the example section, the
+left side is tumour-rich, the right side is immune-rich, and a dense tumour
+nest sits in the lower left:
+
+```{r compare, fig.height = 6}
+op <- par(mfrow = c(2, 2), mar = c(4, 4, 2, 1))
+for (o in c("Rmol", "Bmol", "D")) draw_roi(cells, roiscope(cells, o)$roi, main = o)
+plot.new(); legend("center", names(cols), col = cols, pch = 16, bty = "n")
+par(op)
+```
+
+`Rmol` sits in the mixed middle, which matches the whole-section composition.
+`Bmol` moves to where the three cell types are most even. `D` goes to the
+dense tumour nest, where cells are most crowded.
+
+## 6. Combine objectives
+
+Several objectives are combined by choosing the window closest to the ideal
+point, where every objective is at its best. Use `weights` to favour one.
+
+```{r combine}
+# a representative region that also has many cells
+roiscope(cells, c("Rmol", "D"))$roi[, c("x", "y", "D", "objective")]
+
+# three times the weight on cell number
+roiscope(cells, c("Rmol", "D"), weights = c(1, 3))$roi[, c("x", "y", "D")]
+```
+
+Together, the two objectives pick the edge of the tumour nest, which has many
+cells but a composition still close to the whole section. With more weight on
+`D`, the selection moves further into the nest, towards the window chosen by
+`D` alone (section 5).
+
+## 7. Pathway objectives
+
+`Imol` and `Amol` need a pathway activity for every cell. With a gene
+expression matrix, score the 16 built-in gene programs with AUCell:
+
+```{r pathways-real, eval = FALSE}
+pw <- pathway_scores(counts)   # genes x cells, columns in the order of `cells`
+names(gene_programs())         # the 16 programs
+roiscope(cells, "Amol", pathway = "metabolism", pathways = pw)$roi
+```
+
+To keep this vignette fast, we use two made-up pathway scores instead:
+"proliferation" is high in tumour cells and "immune" is high in immune cells.
+
+```{r pathways-toy}
+set.seed(1)
+pw <- cbind(proliferation = (cells$cell_type == "Tumour") + rnorm(nrow(cells), 0, 0.5),
+            immune        = (cells$cell_type == "Immune") + rnorm(nrow(cells), 0, 0.5))
+
+roiscope(cells, "Amol", pathway = "proliferation", pathways = pw)$roi[, c("x", "y")]
+roiscope(cells, "Amol", pathway = "immune", pathways = pw)$roi[, c("x", "y")]
+roiscope(cells, "Imol", pathways = pw)$roi[, c("x", "y")]
+```
+
+The proliferation window lands on the tumour-rich left and the immune window
+on the immune-rich right.
+
+## 8. Morphology
+
+If H&E morphology classes are available for each cell or spot (`NA` where
+unannotated), pass them as `morph` to use `Rmorph`:
+
+```{r morph}
+morph <- ifelse(cells$y > 1500, "Dense", "Loose")   # illustration only
+roiscope(cells, c("Rmol", "Rmorph"), morph = morph)$roi[, c("x", "y", "objective")]
+```
+
+## 9. Settings
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `box_um` | 1000 | window side (µm) |
+| `step_um` | 100 | grid spacing between windows (µm) |
+| `min_units` | 30 | minimum cells or spots in a window |
+| `mask` | from the coordinates | tissue mask; see `?tissue_mask` and `?visium_mask` |
+
+Smaller windows or steps give more candidates and take longer. On a Xenium
+section of 278,000 cells, scoring all windows took about 1 s and the pathway
+scores about 28 s on 4 cores.
+
+## 10. Take the region to the microscope
+
+The window is an axis-aligned square. Its corners in µm, and in pixels of an
+image registered to the same coordinates, are:
+
+```{r export}
+roi <- fit$roi
+half <- 1000 / 2
+corners_um <- data.frame(corner = c("bottom-left", "bottom-right", "top-right", "top-left"),
+                         x = roi$x + c(-half, half, half, -half),
+                         y = roi$y + c(-half, -half, half, half))
+corners_um
+
+um_per_px <- 0.2125   # e.g. Xenium morphology image; use your image's value
+transform(corners_um, x = x / um_per_px, y = y / um_per_px)
+```
+
+Save `corners_um` with `write.csv()` to share it with the imaging core or to
+draw the region on the H&E.
+
+## Session information
+
+```{r session}
+sessionInfo()
+```

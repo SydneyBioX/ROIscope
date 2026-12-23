@@ -164,12 +164,8 @@ if (dataset == "impress") {
 }
 
 if (dataset %in% c("transneo", "transneo_scc")) {
-  # transneo_scc: same cells and expression, cell types from scClassify with the GHIST breast
-  # Xenium reference (transneo/ghist/annotate_scclassify.R; 17 IMPRESS-style types).
-  # GHIST+ predictions for the HER2+ TransNEO slides, prepared by
-  # transneo/ghist/prepare_ghist_cells.py (coordinates in um; 397 IMPRESS-panel genes).
-  # Same settings as IMPRESS: unassigned cells dropped, cell-coordinate mask, AUCell
-  # on the 16 gene programs.
+  # transneo_scc: GHIST+ predictions for the HER2+ TransNEO slides (transneo/prepare_ghist_cells.py),
+  # cell types from scClassify (transneo/annotate_scclassify.R); otherwise as IMPRESS.
   base <- file.path(data_root, "transneo", "ghist", "cells")
   ids <- sort(basename(dirname(list.files(base, pattern = "^done$",
     recursive = TRUE, full.names = TRUE))))

@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
 
-# Exploratory Result 3 view: systematic 4 x 5 partition of ST1.
+# Fig. 3a-h: Data_ILC section ST1 divided into a grid of patches (ROISCOPE_GRID_NCOLS x
+# ROISCOPE_GRID_NROWS; 8 x 8 in the paper).
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -43,11 +44,8 @@ spots$grid_row <- as.integer(cut(spots$y_um, y_edges,
   include.lowest = TRUE, labels = FALSE))
 spots$grid_slot <- (spots$grid_row - 1L) * n_cols + spots$grid_col
 
-# The optional background filter is used by the 8 x 8 version.  Estimate the
-# glass/background fraction from a regular lattice of registered H&E pixels.
-# The slide background is slightly pink rather than pure RGB white, hence the
-# configurable 0.82 lower-channel threshold.  Patches with >50% background are
-# excluded from the pairwise analysis and are not assigned a displayed ID.
+# Background filter (8 x 8 grid): glass fraction of each patch from the registered H&E; the slide
+# background is pink, hence the 0.82 threshold. Patches with >50% background are excluded.
 filter_white <- identical(Sys.getenv("ROISCOPE_FILTER_WHITE_PATCHES"), "1")
 if (filter_white) {
   positions <- read.csv(file.path(ilc_dir, "tissue_positions_all",
@@ -95,10 +93,7 @@ if (filter_white) {
   valid_slots <- seq_len(n_regions)
 }
 
-# A direct occupancy filter is preferable when the pale slide background has
-# colour values similar to lightly stained tissue. Counts refer to spots with
-# both cell-type and morphology annotations, which are the observations used
-# in the composition vectors below.
+# Counts are spots with both cell-type and morphology annotations.
 min_patch_spots <- suppressWarnings(as.integer(Sys.getenv(
   "ROISCOPE_MIN_PATCH_SPOTS", "0")))
 if (!is.finite(min_patch_spots) || min_patch_spots < 0L) min_patch_spots <- 0L
@@ -193,8 +188,7 @@ if (save_outputs) write.csv(selected_pairs[, c("selection", "region_1", "region_
     paste0("ST1_", grid_id_label, "_selected_discordant_pairs.csv")),
   row.names = FALSE)
 
-# Register physical coordinates to the Space Ranger H&E image. The filtered
-# version already did this above while estimating patch background.
+# Register physical coordinates to the Space Ranger H&E image.
 if (!filter_white) {
   positions <- read.csv(file.path(ilc_dir, "tissue_positions_all",
     "ST1_tissue_positions.csv"), header = FALSE,
@@ -434,7 +428,7 @@ pair_two_content <- (roi_zoom(selected_pairs$region_1[2], 2, "D") |
 pair_one <- wrap_elements(full = pair_one_content)
 pair_two <- wrap_elements(full = pair_two_content)
 
-# Standalone zoom exports for straightforward placement in Illustrator.
+# Zoom panels saved as separate files.
 zoom_export_theme <- theme(
   axis.title.x = element_text(face = "bold", size = 14,
     margin = margin(t = 4)),

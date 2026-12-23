@@ -16,6 +16,29 @@ and scores each one on objectives you choose:
 Input can be measured spatial expression (Xenium, Visium, ...) or expression
 predicted from H&E.
 
+## Which objective should I use?
+
+Start from your question, and decide before looking at your outcome:
+
+| I want a region that… | Use |
+|---|---|
+| looks like the whole section | `"Rmol"` |
+| looks like the whole section in both cell types and H&E morphology | `c("Rmol", "Rmorph")` |
+| shows many pathways varying independently, e.g. to tell groups apart | `"Imol"` |
+| is high in one pathway I care about | `"Amol"` with that `pathway` |
+| contains many cell types in even numbers | `"Bmol"` |
+| contains as many cells as possible | `"D"` |
+
+Not sure? Use `"Rmol"`. Choose the pathway from your question, not by trying
+several against your outcome. The vignette explains each choice and walks
+through a full example:
+
+```r
+remotes::install_github("SydneyBioX/ROIscope", subdir = "ROIscope",
+                        build_vignettes = TRUE)
+vignette("ROIscope")
+```
+
 ## System requirements
 
 R >= 4.1 on any operating system; no compiler or special hardware. The pathway
@@ -42,7 +65,7 @@ cells <- example_section() # simulated 4 x 3 mm section: x, y (µm), cell_type
 fit <- roiscope(cells, "Rmol")
 fit$roi
 #>          x        y coverage eligible   D         Rmol     Bmol objective
-#> 1 2500.802 600.3193        1     TRUE 441 -0.002616617 1.056396      Rmol
+#> 1 2400.802 1600.319        1     TRUE 415 -0.005311595 1.026029      Rmol
 #>   distance_to_ideal
 #> 1                 0
 

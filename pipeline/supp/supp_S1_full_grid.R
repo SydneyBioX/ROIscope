@@ -1,10 +1,10 @@
-# Data for Supplementary Fig. S1: ROIscope scores of every 1-mm window (100-um step) in BCxenium S2_Top, including
+# Data for Supplementary Fig. 1: ROIscope scores of every 1-mm window (100-um step) in BCxenium S2_Top, including
 # windows that are not fully inside the tissue mask (the selector only uses fully covered ones).
-# Same inputs and core code as github/roi_generation/run_all_objectives.R (cells, cell types, AUCell pathway scores
+# Same inputs and core code as grids/run_all_objectives.R (cells, cell types, AUCell pathway scores
 # recomputed from counts with core/Hs_bp_genesets.rds, coordinate tissue mask); the only change is min_coverage = 0. Run once; writes data/S1_s2top_full_grid.csv.gz.
 # Check: with min_coverage = 1, D, Rmol and Bmol must equal the saved grid (github/local_data/roiscope_grid_runs/xenium/S2_Top).
 # Imol and Amol_* depend on AUCell, which breaks tied ranks at random (the original run set no seed), so they are compared
-# by correlation and by the selected window instead. Result (10 Nov 2026): Imol r = 0.996, selected window 220 um from the
+# by correlation and by the selected window instead. Result: Imol r = 0.996, selected window 220 um from the
 # saved one; Amol_immune r = 0.999, same window. The figure keeps the saved (pipeline) selections.
 source("paths.R")
 ROOT <- data_root; GH <- file.path(ROOT, "github"); SID <- "S2_Top"

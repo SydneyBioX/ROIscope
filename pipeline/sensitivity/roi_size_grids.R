@@ -1,5 +1,5 @@
 # ROI-size sensitivity, step 1: score grids and select ROIs at 0.5, 1, 1.5 and 2 mm.
-# Inputs and rules are those of github/roi_generation/run_all_objectives.R (same cell labels, saved tissue masks,
+# Inputs and rules are those of grids/run_all_objectives.R (same cell labels, saved tissue masks,
 # 100-um step, >= 30 units, window fully inside the mask); pathway scores are the saved per-cell AUCell scores
 # (IMPRESS only, for Amol(metabolism)). Random ROIs are a seeded uniform draw from the eligible windows of each size.
 # The 1-mm run must reproduce the paper's Rmol (all datasets) and Amol(metabolism) (IMPRESS) ROIs.

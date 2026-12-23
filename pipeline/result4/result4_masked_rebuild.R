@@ -1,8 +1,6 @@
 #!/usr/bin/env Rscript
 
-# Rebuild the Result 4 ROI-dependent inputs from the current github/core
-# tissue-mask pipeline. Earlier ROI coordinates and pseudobulk matrices
-# are not reused.
+# Fig. 4 inputs: ROIs and pseudobulk of every strategy, from the tissue-masked grids (core/).
 
 suppressPackageStartupMessages({
   library(rhdf5)
@@ -45,9 +43,7 @@ for (i in seq_along(grid_files)) {
       selection_rule = best$selection_rule,
       grid_file = normalizePath(grid_files[i]), stringsAsFactors = FALSE)
   }
-  # Seeded Random control drawn uniformly from the same eligible candidate
-  # grid as ROIscope. Consequently it has the identical 1-mm geometry,
-  # registered 100% tissue coverage and minimum spatial-unit requirement.
+  # Random: one seeded uniform draw from the same eligible windows as ROIscope.
   eligible <- which(grid$eligible & is.finite(grid$D) &
     grid$tissue_coverage >= 1 - 1e-12)
   if (!length(eligible)) {

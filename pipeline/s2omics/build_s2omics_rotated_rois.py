@@ -45,7 +45,7 @@ def first_roi(path):
     o = SafeUnpickler(open(path, "rb")).load()
     corners = np.array(o[0][-1][0], float)                # 4 x (row, col), blocks
     r, c = np.nonzero(np.asarray(o[2][-1][0], bool))      # blocks inside it
-    one = np.array(o[0][0][0], float)                     # 1-ROI solution (the old registered centres)
+    one = np.array(o[0][0][0], float)                     # 1-ROI solution (registered centres)
     return corners, (r.mean() + 0.5, c.mean() + 0.5), len(o[0][-1]), one
 
 

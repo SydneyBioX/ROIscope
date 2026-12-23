@@ -1,9 +1,10 @@
 # Write the figure-ready data for Fig. 5 (one file per panel), from the saved
 # outputs of the result5 pipeline:
-#   result5_pathway_landscapes.R  smoothed pathway landscapes of section HER2_111
+#   result5_figure_data.R         smoothed pathway landscapes of section HER2_111
 #   result5_lasso_models.R        ROIs per strategy, 24-feature LASSO pCR models
-#   result5_roi_composition.R     cell-type composition of each ROI
 #   result5_nonzero_frequency.R   how often each feature enters the LASSO fits
+#   sensitivity/random_draws_response.R  the same model on 20 random draws
+#   result5_niche_composition.R   cell types of the proliferation ROI, IMPRESS and TransNEO
 
 source("paths.R")
 paper_dir <- file.path(data_root, "results_1_to_5")
@@ -33,34 +34,40 @@ ra <- rois[rois$sid == section & rois$method %in% names(pathways), ]
 save(data.frame(pathway = pathways[ra$method], x_um = ra$X_Coord_um, y_um = ra$Y_Coord_um,
                 size_um = ra$box_um), "fig5a_rois.csv")
 
-# b: mean cell-type composition of each pathway ROI over the 61 patients
-comp <- new_names(read.csv(file.path(r5, "panel_A_options", "roi_celltype_composition_all_strategies.csv"),
-                 check.names = FALSE))
-cell_types <- c("ECM1+ Malignant", "ACTA2+ Myoepi", "Fibroblast", "VWF+ Endothelial",
-                "Macrophage", "IRF7+ DC", "Plasma", "B Cells", "CD4 T", "Unassigned")
-comp <- comp[comp$method %in% c(names(pathways), "whole_section"), ]
-m <- aggregate(comp[cell_types], list(method = comp$method), mean, na.rm = TRUE)
-m[cell_types] <- m[cell_types] / rowSums(m[cell_types])
-save(do.call(rbind, lapply(cell_types, function(t)
-  data.frame(strategy = strategy[m$method], cell_type = t, share = m[[t]]))),
-  "fig5b_roi_composition.csv")
-
-# c: held-out pCR AUC of the 24-feature LASSO model, per repetition
+# b: held-out pCR AUC of the 24-feature LASSO model, per repetition. Random: 20
+# draws x 50 repetitions (1-mm windows, 100-um step, all 61 patients)
 auc <- new_names(read.csv(file.path(r5, "auc_by_repeat.csv")))
-auc <- auc[auc$model == "All 24: LASSO" & auc$method %in% names(strategy), ]
-save(data.frame(strategy = strategy[auc$method], repetition = auc$repeat_id,
-                patients = auc$n, auc = auc$auc), "fig5c_auc_by_repetition.csv")
+auc <- auc[auc$model == "All 24: LASSO" & auc$method %in% setdiff(names(strategy), "Random"), ]
+rd <- read.csv(file.path(paper_dir, "sensitivity", "random_draws", "response_auc_by_repeat.csv"))
+rd <- rd[rd$analysis == "Grid step" & rd$box_um == 1000 & rd$step_um == 100, ]
+stopifnot(all(rd$n == 61), length(unique(rd$draw)) == 20, all(table(rd$draw) == 50))
+save(rbind(data.frame(strategy = strategy[auc$method], draw = NA, repetition = auc$repeat_id,
+                      patients = auc$n, auc = auc$auc),
+           data.frame(strategy = "Random", draw = rd$draw, repetition = rd$repeat_id,
+                      patients = rd$n, auc = rd$auc)), "fig5b_auc_by_repetition.csv")
 
-# d: features of the metabolism-ROI model (non-zero in >= 10% of fits) and the
+# c: features of the metabolism-ROI model (non-zero in >= 10% of fits) and the
 # group with higher values (Wilcoxon, BH-adjusted)
 d <- read.csv(file.path(r5, "panel_D_metabolism_model_features.csv"))
 save(data.frame(feature = d$label, nonzero_fits = d$nonzero_count, fits = d$fits,
                 nonzero_frequency = d$nonzero_frequency, p = d$p, q = d$p_adj,
-                direction = d$dir), "fig5d_metabolism_model_features.csv")
+                direction = d$dir), "fig5c_metabolism_model_features.csv")
 
-# e: stromal CD8+ fraction per patient, whole section and metabolism ROI
+# d: stromal CD8+ fraction per patient, whole section and metabolism ROI
 e <- read.csv(file.path(r5, "panel_F_stromal_cd8_cohort.csv"))
 save(data.frame(patient = e$sid, level = e$level, response = e$response,
-                cd8_stromal_fraction = e$cd8s), "fig5e_stromal_cd8.csv")
+                cd8_stromal_fraction = e$cd8s), "fig5d_stromal_cd8.csv")
+
+# e: share of immune cells (B, plasma, CD4 T, CD8 T, macrophages, dendritic and
+# mast cells) in the whole section and the proliferation ROI, IMPRESS and TransNEO
+ct <- read.csv(file.path(r5, "cv5fold_100", "niche_celltypes.csv"))
+immune <- ct$cell_type %in% c("B Cells", "Plasma", "CD4 T", "CD8 T", "IRF7+ DC", "LAMP3+ DC",
+                              "Mast cells") | grepl("Macrophage", ct$cell_type)
+n <- aggregate(cbind(cells = n, immune = n * immune) ~ cohort + sid + truth + level, ct, sum)
+stopifnot(sum(n$cohort == "TransNEO") == 2 * 72, sum(n$cohort == "IMPRESS") == 2 * 61)
+n <- n[order(n$cohort, n$sid, n$level), ]
+save(data.frame(cohort = n$cohort, patient = n$sid, response = ifelse(n$truth == 1, "pCR", "non-pCR"),
+                level = ifelse(n$level == "Niche", "Proliferation ROI", "Whole section"),
+                cells = n$cells, immune_share = n$immune / n$cells), "fig5e_immune_share.csv")
 
 cat("Fig. 5 data written to", out, "\n")

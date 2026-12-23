@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Cell-type enrichment in P vs NSE inside each ROI and the whole slide (22 classified patients), for Result 4 panel b.
+# Cell-type enrichment in P vs NSE inside each ROI and the whole slide (22 classified patients; Fig. 4b).
 # Cell types: CARD deconvolution classes; LEVEL = "minor" (18 types, default) or "major" (9 types).
 # Share = mean CARD proportion of the spots in the ROI or the whole section; ROIs from masked_result4_rois.csv
 # (S2omics as returned, a rotated square).

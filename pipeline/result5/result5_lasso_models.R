@@ -41,7 +41,7 @@ s2_rois <- data.frame(
 rois_all <- rbind(rois[,names(s2_rois)], s2_rois)
 write.csv(rois_all, file.path(OUT,"current_core_and_s2omics_roi_coordinates.csv"), row.names=FALSE)
 
-# Add S2omics marker features to the current-core feature table.
+# Add S2omics marker features to the feature table.
 current_features <- new_names(read.csv(file.path(FINAL5,"current_core_24_feature_model_input.csv"),check.names=FALSE))
 s2_feature_file <- file.path(OUT,"s2omics_24_feature_model_input.csv")
 thresholds <- readRDS(file.path(ROOT,"results_1_to_5","result5","source_current_core",
@@ -172,8 +172,7 @@ write.csv(auc_data,file.path(OUT,"auc_by_repeat.csv"),row.names=FALSE)
 write.csv(pred_data,file.path(OUT,"oof_predictions.csv"),row.names=FALSE)
 write.csv(selection_frequency,file.path(OUT,"selection_frequency.csv"),row.names=FALSE)
 
-# The ablation, patient-classifiability table and the legacy multi-panel figure below are not used by the
-# current Result 5 figure; run them only when RESULT5_EXTRAS=true.
+# Extra analyses not in the paper (ablation, patient classifiability, draft figure); run with RESULT5_EXTRAS=true.
 if (!identical(tolower(Sys.getenv("RESULT5_EXTRAS")), "true")) {
   message("Saved auc_by_repeat.csv and oof_predictions.csv; skipping extras (set RESULT5_EXTRAS=true to run them)")
   quit(save="no")
@@ -239,7 +238,7 @@ theme_old<-theme_bw(base_size=13)+theme(panel.grid.major=element_line(colour="gr
   panel.grid.minor=element_blank(),axis.text=element_text(colour="black"),plot.tag=element_text(face="bold",size=20),
   plot.margin=margin(8,10,8,10),strip.background=element_blank(),strip.text=element_text(size=13))
 
-# A. Whole-section spatial maps with current pathway ROIs and S2omics.
+# A. Whole-section spatial maps with pathway ROIs and S2omics.
 example_ids<-c("HER2_105","HER2_117")
 rds_all<-list.files(file.path(RAW,"seurat_objects"),"_Seurat[.]rds$",full.names=TRUE)
 sid_all<-sub("^.*(HER2_[0-9]+)_Seurat[.]rds$","\\1",basename(rds_all))
@@ -271,7 +270,7 @@ p_b<-ggplot(zoom_points,aes(x,y))+geom_point(colour="#5A4750",size=.16,alpha=.65
     panel.border=element_rect(colour="grey30",fill=NA,linewidth=.7),panel.spacing=unit(3,"pt"),
     plot.tag=element_text(face="bold",size=20))
 
-# C. Target pathway activity in each current pathway-directed ROI.
+# C. Target pathway activity in each pathway ROI.
 score_rows<-list()
 for(sid in example_ids){md<-readRDS(rds_all[match(sid,sid_all)])@meta.data
   pw<-read.csv(file.path(RAW,"pathway_scores",paste0(sid,".csv")),row.names=1,check.names=FALSE)

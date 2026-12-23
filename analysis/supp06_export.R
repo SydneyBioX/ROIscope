@@ -1,6 +1,6 @@
 # Write the figure-ready data for Supplementary Fig. 6: the patch-pair analysis of
 # Fig. 3h repeated in every Data_ILC section (8 x 8 grid, patches with >= 20 spots).
-# Per-section correlations from supp_S4_complementarity_cohort.R.
+# Per-section correlations from pipeline/supp/supp_S6_patch_pairs.R.
 
 source("paths.R")
 supp <- file.path(data_root, "results_1_to_5/supp_figures/data")

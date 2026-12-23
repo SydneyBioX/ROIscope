@@ -1,16 +1,8 @@
-# Result 2 panel G cache: cohort-wide cell-type classification from a single ROI.
-# R2RF_DATASET=xenium (default; BCxenium, 12 sections), impress (IMPRESS, 61 sections; H&E-predicted expression)
-# or ilc (ILC Visium, 42 sections; units are spots labelled with their dominant deconvolved cell type, features are
-# each section's 2,000 most variable genes, chosen without labels from all spots; ROIs as in result2_ilc_inputs.R).
-# For each section, repeat and method (Rmol, S2omics, Random):
-#   - all cells are split at random into two folds (same split for every method);
-#   - training cells = cells inside the method's 1 mm ROI that fall in the training fold;
-#   - test cells = up to 2,000 cells per broad cell type sampled from the held-out fold of the whole section
-#     (same test cells for every method);
-#   - preprocessing: per-cell log1p(counts / library size x 1e4); gene centring/scaling and a 30-PC PCA fitted on the
-#     training cells only and then applied to the test cells; random forest with 200 trees on the PCs.
-# Per-type recall (correct / total) is saved for every section x repeat x method; result2.R averages it.
-# Output: result2_cohort_rf_2fold50_celltype_accuracy.rds (read by result2.R panel G).
+# Fig. 2g: cell-type classification from a single ROI, in every section.
+# R2RF_DATASET = xenium (default), impress or ilc. For each section, repeat and method (Rmol, S2omics, Random),
+# cells are split into two folds; a random forest (30 PCs, 200 trees) is trained on the ROI's cells in one fold
+# and tested on up to 2,000 cells per type from the other fold of the whole section.
+# Output: result2_cohort_rf_2fold50_celltype_accuracy.rds (read by result2.R).
 suppressPackageStartupMessages({library(SeuratObject);library(Matrix);library(randomForest)})
 source("paths.R")
 DATA <- data_root
@@ -47,7 +39,7 @@ if (DATASET == 'impress') {   # Random = the Fig. 5 random ROI (eligible-grid dr
   f5 <- read.csv(file.path(DATA,'results_1_to_5','result5','current_core_and_s2omics_roi_coordinates.csv')); f5 <- f5[f5$method == 'Random',]
   rois_cmp <- rbind(rois_cmp[rois_cmp$method != 'Random',c('sample_id','method','X_Coord','Y_Coord')],
     data.frame(sample_id=f5$sid,method='Random',X_Coord=f5$X_Coord_um/1.253,Y_Coord=f5$Y_Coord_um/1.253))
-  s2 <- S2_ROTATED[S2_ROTATED$dataset == 'impress',]   # S2omics: high-resolution re-run (s2omics_rotated/); the polygon is used via in_s2_roi
+  s2 <- S2_ROTATED[S2_ROTATED$dataset == 'impress',]   # S2omics ROI as returned (rotated polygon)
   rois_cmp <- rbind(rois_cmp[rois_cmp$method != 'S2omics',],
     data.frame(sample_id=s2$sample_id,method='S2omics',X_Coord=s2$cx_um/1.253,Y_Coord=s2$cy_um/1.253))}
 rois_rmol <- new_names(read.csv(file.path(DATA,'results_1_to_5/result2/result2_core_w_rois.csv'))); rois_rmol <- rois_rmol[rois_rmol$dataset == DATASET,]
@@ -59,8 +51,7 @@ rois <- rbind(rois_rmol[c('sample_id','method','X_Coord','Y_Coord')],
 }
 # Split the Xenium object into per-section normalised matrices (cells x genes) so workers stay small.
 # R2RF_PREP_DIR: reuse per-section matrices prepared by an earlier run (sections already there are not rebuilt).
-# R2RF_ONLY: train only these methods (comma-separated, e.g. Random) into result2_rf_parts_<dataset>_<methods>/; see
-# result2_rf_merge_methods.R to combine them with the saved parts of the other methods.
+# R2RF_ONLY: train only these methods (comma-separated, e.g. Random).
 PREP <- Sys.getenv('R2RF_PREP_DIR'); ONLY <- strsplit(Sys.getenv('R2RF_ONLY'), ',')[[1]]
 tmp <- if (nzchar(PREP)) PREP else file.path(tempdir(),'r2rf');dir.create(tmp,showWarnings=FALSE)
 # Per-section results are saved as they finish, so an interrupted run resumes where it stopped.

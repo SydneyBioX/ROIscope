@@ -1,7 +1,7 @@
 # Write the figure-ready data for Supplementary Fig. 9: response prediction from
 # S2omics ROIs in IMPRESS. Patients with a non-empty S2omics ROI (58 of 61).
-#   a-c  cells and the 24 model features of each ROI (one row per patient and strategy)
-#   d    LASSO AUC with shuffled pCR labels, and the observed median AUCs (Fig. 5c)
+#   a, b  the 24 model features of each ROI (one row per patient and strategy)
+#   c     LASSO AUC with shuffled pCR labels, and the observed median AUCs (Fig. 5b)
 # Inputs: result5/all_method_24_feature_model_input.csv, null_auc_shuffled_labels.csv
 # and auc_by_repeat.csv.
 
@@ -23,13 +23,13 @@ f <- f[f$method %in% names(strategy) & f$sid %in% f$sid[f$method == "S2omics"], 
 stopifnot(length(unique(f$sid)) == 58, length(features) == 24)
 save(data.frame(patient = f$sid, strategy = strategy[f$method],
                 response = ifelse(f$truth == 1, "pCR", "non-pCR"), cells = f$n_cells,
-                f[features], check.names = FALSE), "supp9abc_roi_features.csv")
+                f[features], check.names = FALSE), "supp9ab_roi_features.csv")
 
 shuffled <- new_names(read.csv(file.path(r5, "null_auc_shuffled_labels.csv")), cols = "features")
 save(data.frame(features = ifelse(shuffled$features == "S2omics", "S2omics", "Amol (metabolism)"),
-                run = shuffled$perm, auc = shuffled$auc), "supp9d_shuffled_label_auc.csv")
+                run = shuffled$perm, auc = shuffled$auc), "supp9c_shuffled_label_auc.csv")
 obs <- new_names(read.csv(file.path(r5, "auc_by_repeat.csv")))
 obs <- obs[obs$model == "All 24: LASSO" & obs$method %in% c("whole_section", "Random", "S2omics", "metabolism"), ]
 obs <- aggregate(auc ~ method, obs, median)
-save(data.frame(strategy = strategy[obs$method], median_auc = obs$auc), "supp9d_observed_auc.csv")
+save(data.frame(strategy = strategy[obs$method], median_auc = obs$auc), "supp9c_observed_auc.csv")
 cat("Supplementary Fig. 9 data written to", out, "\n")

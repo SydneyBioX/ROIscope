@@ -5,7 +5,7 @@
 #   a, b  weight on Rmol in Rmol + Rmorph (Data_ILC, 42 sections)
 #   c-e   ROI side length; f-h window step
 #   c, f  cell-type concordance of Rmol and random ROIs with the whole section
-#   d, g  pCR AUC of the Fig. 5c model; e, h  AUC of the stromal CD8+ fraction alone
+#   d, g  pCR AUC of the Fig. 5b model; e, h  AUC of the stromal CD8+ fraction alone
 
 source("paths.R")
 main <- file.path(data_root, "results_1_to_5")

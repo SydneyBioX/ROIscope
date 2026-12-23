@@ -1,16 +1,7 @@
-# 24 marker features per ROI for the HER2+ TransNEO slides, built as for IMPRESS
-# (results_1_to_5/result5/result5_build_inputs.R), from GHIST+-predicted expression.
-# Differences forced by the GHIST+ output (pan-cancer model, coarse cell types, scaled expression):
-#  - expression is GHIST+ scaled expression (already log-scale), not log1p CP10k of counts;
-#  - compartments: Malignant = "Malignant"; Stromal = "Stromal"; Immune = T, B, Macrophage,
-#    "Myeloid (excluding macrophage)", Plasma; Epithelial and Unassigned belong to none (as in IMPRESS,
-#    cells outside the three compartments still count towards the ROI cell total).
-# Thresholds are prespecified without labels, as in IMPRESS: the 75th percentile pooled across immune cells
-# of all slides (CD8A, CD8B, CD163, CD274) and across malignant cells (MKI67). GHIST+ TransNEO expression is sparse
-# (most cells are exactly 0), so several 75th percentiles are 0; a cell is therefore positive when its expression is
-# at or above the threshold AND above 0 (for a zero threshold: any predicted expression, i.e. under 25% of cells).
-# S2omics ROIs (transneo/s2omics/s2omics_transneo_rois.csv, 960 um as returned) are resized to 1 x 1 mm about
-# the same centre and angle, as for IMPRESS.
+# 24 marker features per ROI for the HER2+ TransNEO slides, as for IMPRESS (result5/result5_build_inputs.R),
+# from GHIST+ scaled expression (already log-scale). Thresholds are the label-free 75th percentiles pooled
+# across slides; because most predicted values are 0, a cell is positive only if it is also above 0.
+# S2omics ROIs are resized to 1 x 1 mm about their centre and angle, as for IMPRESS.
 # Output: transneo/ghist/transneo_24_feature_model_input.csv, transneo_marker_thresholds.rds
 suppressPackageStartupMessages(library(Matrix))
 source("paths.R")

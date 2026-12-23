@@ -1,6 +1,6 @@
 # Write the figure-ready data for Supplementary Fig. 11: CD8+ share of stromal
 # cells per IMPRESS patient, in the whole section and the metabolism ROI (the
-# values of Fig. 5e, from result5/panel_F_stromal_cd8_cohort.csv).
+# values of Fig. 5d, from result5/panel_F_stromal_cd8_cohort.csv).
 
 source("paths.R")
 r5 <- file.path(data_root, "results_1_to_5/result5")

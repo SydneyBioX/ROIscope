@@ -4,6 +4,7 @@
 #   result4_noD_analysis.R      cross-validated subtype classifier, SCAN-B transfer
 #   result4_combinations.R      combinations of up to three objectives
 #   result4_celltype_subtype.R  cell-type differences between subtypes
+#   result4_random_draws.R      the Random comparator drawn 20 times
 
 source("paths.R")
 paper_dir <- data_root
@@ -37,22 +38,42 @@ save(data.frame(strategy = label(ce$method), cell_type = ce$cell_type, n = ce$n,
      "fig4b_celltype_differences.csv")
 
 # c: held-out AUC of NSE vs P, per cross-validation repetition; strategies are
-# ordered by the AUC of the patient-level ensemble
+# ordered by the AUC of the patient-level ensemble. Random: 20 draws x 50
+# repetitions; its ensemble AUC is the median over draws, with the 2.5th and
+# 97.5th percentiles over draws in place of a bootstrap interval.
+rd <- file.path(r4, "random_draws")
 cv <- new_names(read.csv(file.path(r4, "matched_nested_internal_cv_metrics.csv")))
-save(data.frame(strategy = label(cv$method), repetition = cv$repeat_id, auc = cv$AUC),
+cv <- cv[cv$method != "Random", ]
+rcv <- read.csv(file.path(rd, "random_cv_auc.csv"))
+save(rbind(data.frame(strategy = label(cv$method), draw = NA, repetition = cv$repeat_id, auc = cv$AUC),
+           data.frame(strategy = "Random", draw = rcv$draw, repetition = rcv$repeat_id, auc = rcv$AUC)),
      "fig4c_auc_by_repetition.csv")
 boot <- new_names(read.csv(file.path(r4, "matched_nested_patient_bootstrap_auc.csv")))
-save(data.frame(strategy = label(boot$method), patients = boot$n, auc = boot$AUC,
-                lower_95 = boot$lower_95, upper_95 = boot$upper_95),
+boot <- boot[boot$method != "Random", ]
+draw_metrics <- read.csv(file.path(rd, "random_draw_metrics.csv"))
+save(rbind(data.frame(strategy = label(boot$method), patients = boot$n, auc = boot$AUC,
+                      lower_95 = boot$lower_95, upper_95 = boot$upper_95),
+           data.frame(strategy = "Random", patients = 22, auc = median(draw_metrics$AUC),
+                      lower_95 = unname(quantile(draw_metrics$AUC, 0.025)), upper_95 = unname(quantile(draw_metrics$AUC, 0.975)))),
      "fig4c_ensemble_auc.csv")
 
-# d: SCAN-B C-index of the predicted subtype, per transfer run
+# d: SCAN-B C-index of the predicted subtype, per transfer run (Random: per draw and run)
 ci <- new_names(read.csv(file.path(r4, "result4_scanb_cindex.csv")))
-save(data.frame(strategy = label(ci$method), run = ci$repeat_id, endpoint = ci$endpoint,
-                cindex = ci$cindex), "fig4d_scanb_cindex.csv")
+ci <- ci[ci$method != "Random", ]
+rci <- read.csv(file.path(rd, "random_scanb_cindex.csv"))
+save(rbind(data.frame(strategy = label(ci$method), draw = NA, run = ci$repeat_id, endpoint = ci$endpoint,
+                      cindex = ci$cindex),
+           data.frame(strategy = "Random", draw = rci$draw, run = rci$repeat_id, endpoint = rci$endpoint,
+                      cindex = rci$cindex)), "fig4d_scanb_cindex.csv")
 
-# e: every combination of up to three objectives
+# e: every combination of up to three objectives; Random is the median over the
+# 20 draws (AUC_lo, AUC_hi: 2.5th and 97.5th percentiles over draws)
 combo <- new_names(read.csv(file.path(r4, "result4_combo_metrics.csv")))
+combo <- combo[combo$method != "Random", ]
+combo <- rbind(combo[, c("method", "AUC", "AUC_lo", "AUC_hi", "P_recall", "NSE_recall", "C_OS", "C_RFI")],
+               data.frame(method = "Random", AUC = median(draw_metrics$AUC), AUC_lo = unname(quantile(draw_metrics$AUC, 0.025)),
+                          AUC_hi = unname(quantile(draw_metrics$AUC, 0.975)), P_recall = median(draw_metrics$P_recall),
+                          NSE_recall = median(draw_metrics$NSE_recall), C_OS = median(draw_metrics$C_OS), C_RFI = median(draw_metrics$C_RFI)))
 combo$strategy <- label(combo$method)
 save(combo[, c("strategy", "AUC", "AUC_lo", "AUC_hi", "P_recall", "NSE_recall",
                "C_OS", "C_RFI")], "fig4e_combinations.csv")

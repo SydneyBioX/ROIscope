@@ -29,8 +29,7 @@ stable_seed <- function(text) {
   as.integer((sum(values * seq_along(values)) + 20261013L) %% .Machine$integer.max)
 }
 
-# Current-core ROI coordinates. Random is sampled once, reproducibly, from the
-# exact same eligible candidate windows; it is not imported from a legacy run.
+# ROI coordinates. Random: one seeded draw from the same eligible windows.
 roi_file <- file.path(OUT, "current_core_roi_coordinates.csv")
 grid_files <- list.files(GRID_ROOT, pattern = "grid_scores[.]csv[.]gz$",
   recursive = TRUE, full.names = TRUE)
@@ -76,8 +75,7 @@ rois <- do.call(rbind, roi_rows)
 rownames(rois) <- NULL
 write.csv(rois, roi_file, row.names = FALSE)
 
-# The 24-feature model input. Marker thresholds are prespecified globally, and
-# all summaries use the current-core windows above.
+# The 24-feature model input. Marker thresholds are fixed across all sections, without pCR labels.
 feature_cache <- file.path(OUT, "current_core_biological_features.rds")
 threshold_file <- file.path(ROOT, "results_1_to_5", "result5", "source_current_core",
   "impress_global_marker_thresholds.rds")
@@ -208,7 +206,7 @@ if (!file.exists(feature_cache)) {
       )
     }
 
-    # The whole section contributes only to the pCR benchmark in Panel D.
+    # The whole section is used only as a comparator.
     all_cells <- rep(TRUE, nrow(metadata))
     features <- marker_features(marker_positive, denominator_positive, compartment, all_cells)
     model_rows[[length(model_rows) + 1L]] <- data.frame(

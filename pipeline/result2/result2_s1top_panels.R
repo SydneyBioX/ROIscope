@@ -1,7 +1,4 @@
-# S1_Top cell map (Fig. 2a) and its top-3 Rmol windows from the core ROIscope pipeline.
-#   - windows: eligible 1-mm windows of the saved S1_Top grid ranked by Rmol; the three highest-ranked non-overlapping windows
-#   - balanced accuracy: random forest as in Fig. 2g (log1p CP10k; scaling and 30-PC PCA fitted on training cells only;
-#     200 trees) trained on a random 80% of the cells in the window and tested outside it (<=2,000 cells per type); 20 repeats
+# BCxenium section S1_Top (Fig. 2a): cell map and its three highest-ranked Rmol windows.
 # Writes xenium_s1top_he_panels_w.rds and xenium_s1top_roi_classifier_acc_w.rds, read by result2.R.
 suppressPackageStartupMessages({library(ggplot2); library(SeuratObject); library(Matrix); library(randomForest)})
 source("paths.R")
@@ -13,7 +10,7 @@ top <- g[0, ]
 for (k in seq_len(nrow(g))) {if (!nrow(top) || all(abs(top$X_Coord - g$X_Coord[k]) >= 2 * HALF | abs(top$Y_Coord - g$Y_Coord[k]) >= 2 * HALF)) top <- rbind(top, g[k, ])
   if (nrow(top) == 3) break}
 top$rank <- 1:3; top$rank_f <- factor(top$rank); top$label_y <- top$Y_Coord - 620
-# H&E raster in um coordinates (taken from the registered S1_Top image used previously)
+# H&E raster in um coordinates (registered S1_Top image)
 old <- readRDS(file.path(ROOT, "results_1_to_5/result2/source/xenium_s1top_he_panels_w_before_core_w.rds"))
 k <- which(vapply(old$insets[[1]]$layers, function(l) inherits(l$geom, "GeomRasterAnn"), logical(1)))
 gp <- old$insets[[1]]$layers[[k]]$geom_params

@@ -26,20 +26,26 @@ roiscope <- function(cells, objectives, pathway = NULL, pathways = NULL,
 #'
 #' A 4 x 3 mm section with three cell types. A tumour-rich region sits on
 #' the left and an immune-rich region on the right; the rest is a mixture
-#' close to the section average.
+#' close to the section average. A dense tumour nest in the lower left holds
+#' a fraction `dense` of the cells.
 #'
 #' @param n Number of cells.
 #' @param seed Random seed.
+#' @param dense Fraction of cells placed in the dense tumour nest.
 #' @return Data frame with `x`, `y` and `cell_type`.
 #' @keywords datasets
 #' @export
-example_section <- function(n = 6000, seed = 1) {
+example_section <- function(n = 6000, seed = 1, dense = 0.1) {
   set.seed(seed)
-  x <- stats::runif(n, 0, 4000)
-  y <- stats::runif(n, 0, 3000)
+  nd <- round(n * dense)
+  x <- c(stats::runif(n - nd, 0, 4000), stats::rnorm(nd, 700, 200))
+  y <- c(stats::runif(n - nd, 0, 3000), stats::rnorm(nd, 800, 200))
+  keep <- x > 0 & x < 4000 & y > 0 & y < 3000
+  x <- x[keep]
+  y <- y[keep]
   p_tumour <- ifelse(x < 1200, 0.85, ifelse(x > 2800, 0.15, 0.5))
   p_immune <- ifelse(x > 2800, 0.7, 0.2)
-  u <- stats::runif(n)
+  u <- stats::runif(length(x))
   type <- ifelse(u < p_tumour, "Tumour",
                  ifelse(u < p_tumour + (1 - p_tumour) * p_immune, "Immune",
                         "Stromal"))

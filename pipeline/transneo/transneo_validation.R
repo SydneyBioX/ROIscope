@@ -1,9 +1,9 @@
 # TransNEO HER2+ validation of Result 5, with the IMPRESS procedures.
 # Part 1 (prespecified, no model): stromal CD8+ fraction by pCR in the metabolism ROI and the whole section
-#   (Wilcoxon rank-sum, Holm over the two tests, as Fig. 5e); AUC of the stromal CD8+ fraction alone per ROI
+#   (Wilcoxon rank-sum, Holm over the two tests, as Fig. 5d); AUC of the stromal CD8+ fraction alone per ROI
 #   method with 95% DeLong CI (as Supplementary Fig. 4e,h).
 # Part 2: 24-feature LASSO, leave-one-patient-out, inner 5-fold lambda tuning, balanced weights, 50 repeats
-#   (functions copied from results_1_to_5/result5/result5_lasso_models.R; "All 24" model only), as Fig. 5c.
+#   (functions copied from result5/result5_lasso_models.R; "All 24" model only), as Fig. 5b.
 # Input: transneo_24_feature_model_input.csv. Output: transneo/ghist/validation/
 suppressPackageStartupMessages({ library(glmnet); library(pROC); library(parallel) })
 source("paths.R")

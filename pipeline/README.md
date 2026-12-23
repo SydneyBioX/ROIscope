@@ -51,9 +51,9 @@ In the order of `run_all.sh`. Times are approximate, for an Apple M4 Pro with 24
 | ROIs | `result2/result2_rmol_rois.R`, `result2/result2_bcxenium_random_rois.R`, `result4/result4_masked_rebuild.R`, `transneo/transneo_roi_coordinates.R` | Rmol and random ROIs; Data_ILC ROIs and pseudobulk; TransNEO ROIs | minutes |
 | Result 5 | `result5/result5_build_inputs.R`, `result5_lasso_models.R`, `result5_nonzero_frequency.R`, `result5_pcr_de.R`, `result5_roi_composition.R`, `result5_null_auc.R`, `result5_tumour_roi.R`, `result5_tumour_lasso.R`, `result5_figure_data.R`; `supp/supp_S7_objective_response_data.R` | IMPRESS ROIs, features and LASSO AUCs | hours |
 | Result 3 | `result3/result3_cohort_roi_whole_section.R`, `result3/result3_weight_sensitivity.R`, `supp/supp_S6_patch_pairs.R` | Data_ILC ROI concordance, weight sensitivity, patch pairs | minutes |
-| Result 2 | `result2/result2_ilc_inputs.R`, `result2_ilc_proportion_regression.R`, `result2_cohort_rf_classification.R` (`R2RF_DATASET=xenium`, `impress`), `result2_s1top_panels.R`, `result2_impress_panels.R`, `result2_top3_rmol_all_sections.R`, `result2.R` | Composition, pathway and gene agreement; cell-type prediction | hours |
-| Result 4 | `result4/result4_noD_analysis.R`, `result4_combinations.R`, `result4_celltype_subtype.R`, `result4_scanb_cindex.R` | Subtype classification, SCAN-B transfer | hours |
-| TransNEO | `transneo/transneo_features.R`, `transneo/transneo_validation.R` (`TRANSNEO_LABELS=scc`); `result5/result5_niche_composition.R` | TransNEO features and AUCs; immune composition | hours |
+| Result 2 | `result2/result2_ilc_inputs.R`, `result2_cohort_rf_classification.R` (`R2RF_DATASET=xenium`, `impress`), `result2_s1top_panels.R`, `result2_impress_panels.R`, `result2_top3_rmol_all_sections.R`, `result2.R` | Composition, pathway and gene agreement; cell-type prediction | hours |
+| Result 4 | `result4/result4_noD_analysis.R`, `result4_combinations.R`, `result4_celltype_subtype.R`, `result4_scanb_cindex.R`, `result4_random_draws.R` | Subtype classification, SCAN-B transfer; the same for 20 random draws | hours |
+| TransNEO | `transneo/transneo_features.R`, `transneo/transneo_validation.R` (`TRANSNEO_LABELS=scc`), `transneo/transneo_random_draws.R`; `result5/result5_niche_composition.R` | TransNEO features and AUCs, also for 20 random draws; immune composition | hours |
 | Sensitivity | `sensitivity/run_roi_size.sh`, `run_grid_step.sh`, `run_random_draws.sh` | ROI size, window step, random draws | hours |
 | Supp. Fig. 1 | `supp/supp_S1_full_grid.R`, `supp/supp_S1_s2top_he.py` | Scores of every window of S2_Top; H&E overview | minutes |
 
@@ -65,7 +65,10 @@ In the order of `run_all.sh`. Times are approximate, for an Apple M4 Pro with 24
 
 - Random ROIs are seeded draws from the saved candidate windows.
   `Rscript check_random_rois.R` draws them again and checks them against the
-  saved ROIs (all 190 reproduce).
+  saved ROIs (all 190 reproduce). The model comparisons of Figs 4 and 5 and
+  Supplementary Figs 8 and 10 use 20 further draws per section
+  (`result4/result4_random_draws.R`, `sensitivity/random_draws_response.R`,
+  `transneo/transneo_random_draws.R`).
 - Models use fixed seeds (cross-validation folds, LASSO repetitions, random
   forests), so reruns give the same values.
 - AUCell breaks tied gene ranks at random. The candidate windows of the paper

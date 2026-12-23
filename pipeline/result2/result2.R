@@ -6,15 +6,13 @@ OUT  <- file.path(data_root, "results_1_to_5")
 FONT <- "Arial"; FONT_SCALE <- 1.6
 for (g in c("text", "label")) ggplot2::update_geom_defaults(g, list(family=FONT))
 source("s2omics/s2omics_rois.R")   # S2omics ROIs as returned (rotated polygons)
-# Rmol ROIs come from the core ROIscope pipeline (result2_rmol_rois.R): the same tissue-masked grids and
-# roiscope_select_from_grid() used in Results 1 and 3-5. Coordinates are in the units used below (IMPRESS: raw / 1.253 um).
+# Rmol ROIs from result2_rmol_rois.R (IMPRESS in raw centroid units, um / 1.253).
 rmol_table <- new_names(read.csv(file.path(DATA, "results_1_to_5/result2/result2_core_w_rois.csv")))
 core_rmol <- function(sample_id) {r <- rmol_table[rmol_table$sample_id == sample_id, ]
   if (nrow(r) != 1) stop("No Rmol ROI for ", sample_id)
   list(best = data.frame(X_Coord = r$X_Coord, Y_Coord = r$Y_Coord))}
-# IMPRESS comparator ROIs: S2omics from s2omics_rotated/ (high-resolution re-run, 4 Dec 2026); Random = the Fig. 5 random ROI (seeded uniform draw from
-# the eligible core grid, result5/result5_build_inputs.R), converted from um to the raw IMPRESS units used here (um / 1.253).
-# BCxenium comparator ROIs: S2omics from the Xenium ROI table; Random = eligible-grid draw (result2/result2_bcxenium_random_rois.R).
+# Comparator ROIs: S2omics as returned (s2omics/s2omics_rois.R); Random, one seeded draw from the eligible
+# grid (IMPRESS: result5/result5_build_inputs.R, converted to um / 1.253; BCxenium: result2_bcxenium_random_rois.R).
 xenium_roi_table <- function() {
   r <- new_names(read.csv(file.path(DATA, "xenium", "xenium_all_rois.csv")))
   r <- r[r$method != "Random", c("sample_id", "method", "X_Coord", "Y_Coord", "box_um")]
@@ -23,7 +21,7 @@ xenium_roi_table <- function() {
 impress_roi_table <- function() {
   r <- new_names(read.csv(file.path(DATA, "impress", "impress_lasso_analysis", "impress_all_rois.csv")))
   r <- r[!r$method %in% c("Random", "S2omics"), c("sample_id", "method", "X_Coord", "Y_Coord", "box_um")]
-  s2 <- S2_ROTATED[S2_ROTATED$dataset == "impress", ]   # S2omics: high-resolution re-run (s2omics_rotated/), raw IMPRESS units
+  s2 <- S2_ROTATED[S2_ROTATED$dataset == "impress", ]   # S2omics ROI as returned, raw IMPRESS units
   r <- rbind(r, data.frame(sample_id = s2$sample_id, method = "S2omics", X_Coord = s2$cx_um / 1.253,
     Y_Coord = s2$cy_um / 1.253, box_um = s2$side_um))
   f5 <- new_names(read.csv(file.path(DATA, "results_1_to_5", "result5", "current_core_and_s2omics_roi_coordinates.csv")))
@@ -285,7 +283,7 @@ comp_i$cell_type[comp_i$cell_type == "Firoblast"] <- "Fibroblast"; comp_i$cell_t
 # ILC (Visium spots, 42 sections): composition, pathway and gene inputs from result2/result2_ilc_inputs.R.
 ilc <- lapply(readRDS(file.path(OUT, "result2", "result2_ilc_cache.rds")), new_names)
 comp_l <- ilc$comp; pw_l <- ilc$pw
-EXAMPLE <- c(x = "S1_Top", i = "HER2_105")   # example sections shown in A and in E-F / H-I
+EXAMPLE <- c(x = "S1_Top", i = "HER2_105")   # BCxenium: Fig. 2a; IMPRESS: not shown in the paper
 
 comparison_regions <- c("Rmol", "S2omics", "Random")
 
@@ -416,7 +414,6 @@ cth  <- theme_classic(base_size=22*FONT_SCALE) + theme(
   strip.text=element_text(face="bold", size=25*FONT_SCALE, margin=margin(6,2,6,2)),
   strip.background=element_blank())
 
-# Method colours: ColorBrewer Dark2 (colour-blind-aware). The ROI outlines on the example map use the same colours.
 region_col <- c(whole_section="#666666", Rmol="#1B9E77", S2omics="#7570B3", Random="#D95F02")
 roi_box_col <- region_col
 region_labels <- c(whole_section="Whole section", Rmol="Rmol",
@@ -451,20 +448,13 @@ CURATED <- c("#6B8ECA", "#D08A3D", "#4C9A8A", "#D3B84B", "#D47FA6",
   "#789A49", "#8A6FA8", "#A94F5C", "#8A7662", "#777777")
 xen_ct_levels <- sort(unique(comp_x$cell_type))
 XCOL <- setNames(CURATED[seq_along(xen_ct_levels)], xen_ct_levels)
-# Match Result 3 where the same cell type appears (cancer epithelium red, PVL taupe, plasmablasts purple); Other in grey.
 XCOL[c("Tumor", "Perivascular", "Plasma", "Other")] <- c("#A94F5C", "#8A7662", "#8A6FA8", "#777777")
 imp_ct_levels <- sort(unique(comp_i$cell_type))
-# IMPRESS has a different cell-type ontology from BCxenium. Use a separate,
-# muted colour-blind-aware qualitative palette suitable for print, so equal
-# colours do not imply cross-platform identity.
 IMPRESS_CURATED <- c("#332288", "#88CCEE", "#44AA99", "#117733",
   "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499", "#667780")
 stopifnot(length(imp_ct_levels) <= length(IMPRESS_CURATED))
 ICOL <- setNames(IMPRESS_CURATED[seq_along(imp_ct_levels)], imp_ct_levels)
 
-# A: whole section vs Rmol ROI for the example sections; the legend below each bar plot is the cell-type key for the
-# whole figure (BCxenium: A, E, F; IMPRESS: A, H, I).
-# Compact key: three columns, small keys and tight spacing.
 bar_legend <- theme(legend.position="bottom", legend.key.size=unit(3.6*FONT_SCALE,"mm"),
   legend.key.spacing.x=unit(3, "pt"), legend.key.spacing.y=unit(0, "pt"),
   legend.text=element_text(size=12.5*FONT_SCALE, family=FONT, margin=margin(l=3, r=12)), legend.margin=margin(0, 6, 0, 0))
@@ -530,7 +520,7 @@ paired_tests <- function(unit, method, value, panel, dataset, unit_type) {
 }
 p_label <- function(p) if (p < 0.001) "adj. p < 0.001" else paste0("adj. p = ", format.pval(p, digits=2))
 test_label <- function(t) vapply(t$adjusted_p, p_label, "")
-star_label <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "ns")))   # bracket labels in B-D
+star_label <- function(p) ifelse(p < 0.001, "***", ifelse(p < 0.01, "**", ifelse(p < 0.05, "*", "ns")))
 # Brackets from Rmol (x = 1) to each comparator, stacked above the data. tests needs y_top and y_span columns.
 test_brackets <- function(tests) {
   tests$x_end <- match(tests$comparator, comparison_regions)
@@ -754,7 +744,7 @@ make_rf_celltype <- function(rf_cache, tag, title, dataset, ylab="Held-out whole
     names(max_test_cells)[max_test_cells >= MIN_TEST_CELLS], ]
   rf_accuracy$method <- factor(rf_accuracy$method,
     levels=c("Rmol", "S2omics", "Random"))
-  # Mean recall across the shown cell types per section (per repeat, then over repeats), tested as in B-C.
+  # Mean recall across the shown cell types per section (per repeat, then over repeats), tested as for Fig. 2d-f.
   section_recall <- aggregate(accuracy ~ sample_id + method,
     aggregate(accuracy ~ sample_id + repeat_id + method, rf_accuracy, mean, na.rm=TRUE), mean)
   tests <- paired_tests(analysis_unit(section_recall$sample_id), section_recall$method,
@@ -835,7 +825,6 @@ rf_balanced_labels$label <- sprintf("%.3f",
 # sections (result2_cohort_rf_classification.R with R2RF_DATASET=impress).
 imp <- readRDS(file.path(DATA, "results_1_to_5/result2/impress_he105_panels_w.rds"))
 imp$pA$layers <- Filter(function(l) !inherits(l$geom, "GeomLabel"), imp$pA$layers)   # boxes only, no rank numbers
-# Larger cell dots than the cached result2_impress_panels.R plots (section map 2.2 -> 4.4 px; window zooms 0.7 -> 1.4)
 for (k in seq_along(imp$pA$layers)) if (!is.null(imp$pA$layers[[k]]$geom_params$pointsize))
   imp$pA$layers[[k]]$geom_params$pointsize <- 2 * imp$pA$layers[[k]]$geom_params$pointsize
 for (i in 1:3) for (k in seq_along(imp$insets[[i]]$layers)) if (inherits(imp$insets[[i]]$layers[[k]]$geom, "GeomPoint"))
@@ -853,21 +842,11 @@ tagged <- function(p, t) wrap_elements(full=p) + labs(tag=t) +
 supp_imp_top <- (wrap_elements(full=(p_bar_i + labs(tag="a")) + plot_layout(widths=unit(4.0, "in"), heights=unit(4.2, "in"))) |
   tagged(pH, "b")) + plot_layout(widths=c(1, 1.6))
 supp_imp_fig <- (wrap_elements(full=supp_imp_top) / tagged(imp_insets, "c")) + plot_layout(heights=c(7.8, 6.6))
-# ILC row of G: Visium spots mix several cells, so each spot's CARD proportion of every cell type is predicted
-# (random-forest regression; result2/result2_ilc_proportion_regression.R) and scored as Pearson r with the CARD
-# proportion on held-out spots. The earlier dominant-label classification is kept in
-# result2_cohort_rf_2fold50_celltype_accuracy_ilc.rds.
-ilc_prop <- new_names(readRDS(file.path(OUT, "result2", "result2_ilc_proportion_regression.rds"))$metrics)
-ilc_prop <- ilc_prop[ilc_prop$test_spots == "all" & is.finite(ilc_prop$r), ]
-ilc_prop <- aggregate(cbind(accuracy = r, total = n_test) ~ sample_id + repeat_id + method + cell_type, ilc_prop, mean)
-p_rf_ilc <- make_rf_celltype(list(accuracy = ilc_prop), "G",
-  "Cohort-wide cell-type proportion prediction (Data_ILC)", "ILC", ylab = "Held-out proportion\ncorrelation (r)") + plot_layout(widths=unit(13.33, "in"), heights=unit(4.09, "in"))
 p_rf_imp <- make_rf_celltype(readRDS(file.path(DATA, "results_1_to_5/result2/result2_cohort_rf_2fold50_celltype_accuracy_impress.rds")), "G",
   "Cohort-wide cell-type classification accuracy (IMPRESS)", "IMPRESS") + plot_layout(widths=unit(13.33, "in"), heights=unit(4.09, "in"))
 
 # cells or spots per ROI (Fig. 2c, Supplementary Fig. 3)
 TOP_M <- c("Rmol", "S2omics", "Random")
-# C: number of cells (BCxenium, IMPRESS) or Visium spots (ILC) inside each method's ROI (box plot across sections).
 sec_frac <- do.call(rbind, Map(function(cmp, ds) {n <- unique(cmp[c("sample_id", "region", "n")])
   whole <- n[n$region == "whole_section", ]; n <- n[n$region %in% TOP_M, ]
   data.frame(n, dataset = ds, pct = 100 * n$n / whole$n[match(n$sample_id, whole$sample_id)])},

@@ -8,7 +8,6 @@ suppressPackageStartupMessages(library(png))
 source("paths.R")
 paper_dir <- file.path(data_root, "results_1_to_5")
 grid_script <- "../pipeline/result3/result3_st1_grid.R"
-# Same settings as the published figure (result3_figure.R).
 Sys.setenv(ROISCOPE_GRID_NCOLS = "8", ROISCOPE_GRID_NROWS = "8",
            ROISCOPE_FILTER_WHITE_PATCHES = "0", ROISCOPE_MIN_PATCH_SPOTS = "20",
            ROISCOPE_SAVE_INTERMEDIATE = "0")

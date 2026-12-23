@@ -1,7 +1,7 @@
 # Grid-step sensitivity, step 2 (IMPRESS): 24 marker features for the Amol(metabolism) and random 1-mm ROIs of each
 # window step (from grid_step_grids.R), then the Fig. 5 model (LASSO, leave-one-patient-out, 50 repeats) using exactly the
 # functions of result5/result5_lasso_models.R. Feature code is that of result5_lasso_models.R / result5_tumour_roi.R.
-# Writes grid_step/response_features.csv and roi_size/response_auc_by_repeat.csv.
+# Writes grid_step/response_features.csv and grid_step/response_auc_by_repeat.csv.
 suppressPackageStartupMessages({library(SeuratObject); library(Matrix); library(glmnet); library(pROC)})
 source("paths.R")
 ROOT <- data_root

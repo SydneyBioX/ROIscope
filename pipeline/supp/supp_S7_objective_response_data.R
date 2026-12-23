@@ -1,5 +1,5 @@
 # pCR prediction from ROIs selected by the non-pathway ROIscope objectives (Rmol, Imol, Bmol and density D),
-# so every objective can be compared with the Amol (pathway) ROIs of Fig. 5c (Supplementary Fig. 7a).
+# so every objective can be compared with the Amol (pathway) ROIs of Fig. 5b (Supplementary Fig. 8).
 # Same pipeline as result5/result5_lasso_models.R ("All 24: LASSO"): the same 24 prespecified marker features
 # with the same global marker thresholds, undefined area ratios scored 0, leave-one-patient-out LASSO with inner
 # five-fold penalty tuning (seed = repeat * 10000 + held-out index), 50 repeats.

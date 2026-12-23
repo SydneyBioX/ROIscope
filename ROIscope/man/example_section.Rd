@@ -4,12 +4,14 @@
 \alias{example_section}
 \title{Simulated section for examples and tests}
 \usage{
-example_section(n = 6000, seed = 1)
+example_section(n = 6000, seed = 1, dense = 0.1)
 }
 \arguments{
 \item{n}{Number of cells.}
 
 \item{seed}{Random seed.}
+
+\item{dense}{Fraction of cells placed in the dense tumour nest.}
 }
 \value{
 Data frame with \code{x}, \code{y} and \code{cell_type}.
@@ -17,6 +19,7 @@ Data frame with \code{x}, \code{y} and \code{cell_type}.
 \description{
 A 4 x 3 mm section with three cell types. A tumour-rich region sits on
 the left and an immune-rich region on the right; the rest is a mixture
-close to the section average.
+close to the section average. A dense tumour nest in the lower left holds
+a fraction \code{dense} of the cells.
 }
 \keyword{datasets}

@@ -3,10 +3,8 @@
 # by default it is the folder that contains submission_package/.
 data_root <- normalizePath(Sys.getenv("ROISCOPE_DATA", "../.."), mustWork = TRUE)
 
-# Outputs saved before the objectives took the names used in the paper (W, Wcell,
-# Wmorph, B, I, F, WSI, S2Omics, wsi_*) are read through new_names(). It renames columns,
-# list and dimension names, and the values of the method, objective and region columns.
-# Outputs written by these scripts already use the new names and pass unchanged.
+# Outputs saved under the objectives' earlier names (W, Wcell, Wmorph, B, I, F, WSI, S2Omics, wsi_*)
+# are read through new_names(), which renames them to the names used in the paper.
 rename_objectives <- function(v) {
   old <- c(W = "Rmol", Wcell = "Rmol", Wmorph = "Rmorph", B = "Bmol", I = "Imol",
            F = "Amol", WSI = "whole_section", S2Omics = "S2omics")

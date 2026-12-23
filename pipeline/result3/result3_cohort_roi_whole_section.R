@@ -528,8 +528,6 @@ information_strip <- ggplot(information_strip_data,
       lineheight = 0.95, margin = margin(b = 3)),
     plot.margin = margin(0, 0, 0, 0))
 
-# One aligned plot for all three agreement outcomes. Faceting keeps method rows
-# perfectly registered and avoids the gaps introduced by separate plot objects.
 agreement_data <- metrics[is.finite(metrics$agreement), , drop = FALSE]
 agreement_data$display_method <- factor(as.character(agreement_data$method),
   levels = rev(method_order))

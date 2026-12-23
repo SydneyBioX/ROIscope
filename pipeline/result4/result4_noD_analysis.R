@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 
-# Result 4 no-D validation.
-# Uses the same settings as the established runs:
+# Fig. 4c,d: ILC subtype classifier (NSE vs P) for each strategy and its transfer to SCAN-B.
+# Settings:
 #   - top 100 genes selected inside each training fold
 #   - random forest, 500 trees
 #   - stratified 3-fold CV repeated with seeds 1:50
@@ -50,9 +50,7 @@ gt <- gt[gt$subtype %in% c("NSE", "P"), ]
 label_map <- setNames(gt$subtype, gt$sample)
 class_levels <- c("NSE", "P")
 
-# Every method is evaluated on the identical patient set and identical folds.
-# The current tissue-covered Random control restores ST50, so this must be all
-# 22 published NSE/P samples.
+# Every method is evaluated on the same 22 patients and the same folds.
 available_by_method <- lapply(method_matrix, function(x)
   intersect(colnames(x)[colSums(x) > 0], names(label_map)))
 common_samples <- sort(Reduce(intersect, available_by_method))
@@ -227,8 +225,8 @@ saveRDS(list(expression = primary_logcpm, subtype = primary_y,
   top_genes = primary_genes),
   file.path(out, "masked_primary_I_heatmap_data.rds"))
 
-# Reuse the established SCAN-B run only for the whole section; every ROI strategy, S2omics
-# included, is retrained here. Strategies already in the cache are not rerun.
+# The whole-section SCAN-B run is read from cache; every ROI strategy is retrained (cached strategies are
+# not rerun).
 base_scanb <- new_names(readRDS(file.path(ilc, "scanb_pprob_reps.rds")))
 masked_scanb_file <- file.path(out,
   "masked_roiscope_scanb_reps_matched_random.rds")

@@ -47,7 +47,6 @@ step s6_patch_pairs Rscript supp/supp_S6_patch_pairs.R
 
 # Result 2 (preservation of the whole section)
 step r2_ilc_inputs Rscript result2/result2_ilc_inputs.R
-step r2_ilc_regression Rscript result2/result2_ilc_proportion_regression.R
 step r2_rf_xenium env R2RF_DATASET=xenium Rscript result2/result2_cohort_rf_classification.R
 step r2_rf_impress env R2RF_DATASET=impress Rscript result2/result2_cohort_rf_classification.R
 step r2_s1top Rscript result2/result2_s1top_panels.R
@@ -60,10 +59,12 @@ step r4_classification Rscript result4/result4_noD_analysis.R
 step r4_combinations Rscript result4/result4_combinations.R
 step r4_celltypes Rscript result4/result4_celltype_subtype.R
 step r4_cindex Rscript result4/result4_scanb_cindex.R
+step r4_random_draws Rscript result4/result4_random_draws.R
 
 # TransNEO validation
 step transneo_features env TRANSNEO_LABELS=scc Rscript transneo/transneo_features.R
 step transneo_validation env TRANSNEO_LABELS=scc Rscript transneo/transneo_validation.R
+step transneo_random_draws Rscript transneo/transneo_random_draws.R
 step r5_niche Rscript result5/result5_niche_composition.R
 
 # Sensitivity analyses (Supplementary Fig. 4)

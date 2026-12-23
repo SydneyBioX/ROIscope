@@ -1,5 +1,5 @@
 # ROIscope ROI coordinates for the HER2+ TransNEO slides (GHIST+ predictions), selected exactly as for
-# IMPRESS in results_1_to_5/result5/result5_build_inputs.R and the Supplementary Fig. 8a objectives:
+# IMPRESS in result5/result5_build_inputs.R and the objectives of Supplementary Fig. 8:
 # six pathway (Amol) ROIs, D+Imol and D+Bmol (ideal-point Euclidean rule), the single objectives D, Rmol,
 # Bmol and Imol, and one Random ROI drawn with the same per-sample seed rule from the eligible windows.
 # Input: github/local_data/roiscope_grid_runs/transneo/<slide>/grid_scores.csv.gz

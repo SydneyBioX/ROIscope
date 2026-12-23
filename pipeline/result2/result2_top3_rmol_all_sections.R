@@ -1,10 +1,7 @@
-# Sensitivity of cell-type classification to the choice of Rmol window, in all 12 BCxenium sections
-# (Supplementary Fig. 5). Extends result2_s1top_panels.R from S1_Top to every section, with the same design:
-#   - windows: eligible 1-mm windows of each saved grid ranked by Rmol; the three highest-ranked non-overlapping windows
-#   - random forest as in Fig. 2g (log1p CP10k; scaling and 30-PC PCA fitted on training cells only; 200 trees),
-#     trained on a random 80% of the cells in the window and tested on cells outside it (<=2,000 per type); 20 repeats
-# Writes top3_rmol_windows_all_sections.csv, top3_rmol_balanced_accuracy_all_sections.csv and
-# top3_rmol_cells_all_sections.rds (cell positions and broad types, for the maps).
+# Supplementary Fig. 5: cell-type classification from the three highest-ranked non-overlapping Rmol windows
+# of each BCxenium section (random forest as in Fig. 2g, trained on 80% of the window's cells and tested
+# outside it; 20 repeats). Writes top3_rmol_windows_all_sections.csv,
+# top3_rmol_balanced_accuracy_all_sections.csv and top3_rmol_cells_all_sections.rds.
 suppressPackageStartupMessages({library(SeuratObject); library(Matrix); library(randomForest)})
 source("paths.R")
 ROOT <- data_root; HALF <- 500; NREP <- 20L

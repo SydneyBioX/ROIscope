@@ -1,11 +1,7 @@
-# scClassify cell-type annotation of the TransNEO GHIST+ predictions, following the GHIST annotation script
-# (pretrained breast Xenium reference, 17 types; file name says "brain" but it is breast cancer):
-#   log1p(CP10k) of the predicted scaled expression (negatives clamped to 0) -> predict with the reference
-#   -> Level 2 and Level 3 self-training on the slide's own confident cells to relabel "unassigned"
-#   -> fine labels + the 9-group collapse.
-# Input genes: the 397 IMPRESS panel genes (transneo/ghist/cells/<slide>/expr_*.bin), as for the IMPRESS model.
-# Local changes that do not change labels: test cells are predicted in chunks of ~2000 on SCC_CORES (default 4) cores (scClassify
-# predicts each cell independently) instead of cvTools 10 folds on 10 cores.
+# scClassify cell types for the TransNEO GHIST+ predictions, following the GHIST annotation script
+# (pretrained breast Xenium reference, 17 types; the reference file is named "brain" but is breast).
+# Cells are predicted in chunks on SCC_CORES cores (default 4); scClassify predicts each cell independently,
+# so chunking does not change the labels.
 # Usage: Rscript annotate_scclassify.R [slide ...]   (default: all slides in cells/)
 # Output: transneo/ghist/scclassify/<slide>.csv.gz with cell_id, ct_fine, ct9
 suppressPackageStartupMessages({ library(Matrix); library(SingleCellExperiment); library(scClassify); library(pbmcapply) })

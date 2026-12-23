@@ -8,9 +8,8 @@ suppressPackageStartupMessages({
   library(patchwork)
 })
 
-# Patient-level pseudobulk differential expression between pCR and non-pCR
-# across the nine current Result 5 strategies, followed by DE-gene UpSet and
-# rank-based Hallmark pathway analysis.
+# Patient-level pseudobulk differential expression between pCR and non-pCR in each Result 5 strategy,
+# with an UpSet summary and rank-based Hallmark pathway analysis.
 
 source("paths.R")
 ROOT <- data_root
@@ -157,7 +156,6 @@ de_summary <- do.call(rbind,lapply(METHODS,function(method) {
 }))
 write.csv(de_summary,file.path(OUT,"pcr_vs_nonpcr_de_summary.csv"),row.names=FALSE)
 
-# Custom UpSet display, avoiding an additional plotting dependency.
 sig_genes <- sort(unique(de_all$gene[de_all$significant]))
 membership <- if(length(sig_genes)) do.call(cbind,lapply(METHOD_ORDER,function(method)
   sig_genes%in%de_list[[method]]$gene[de_list[[method]]$significant])) else

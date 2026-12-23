@@ -62,8 +62,7 @@ g <- g[order(match(g$dataset, unique(g$dataset)), g$gene, match(g$method, row_or
 save(data.frame(dataset = dataset_names[as.character(g$dataset)], gene = g$gene,
                 method = method_name[as.character(g$method)], rho = g$rho), "fig2f_gene_correlation.csv.gz")
 
-# g: held-out accuracy (BCxenium, IMPRESS) or proportion correlation (Data_ILC),
-# per section, repeat, method and cell type
+# g: held-out recall (BCxenium, IMPRESS), per section, repeat, method and cell type
 rf <- function(acc, ds) {
   acc <- acc[acc$cell_type != "Other", ]
   acc$cell_type[acc$cell_type == "Firoblast"] <- "Fibroblast"
@@ -72,9 +71,7 @@ rf <- function(acc, ds) {
              method = method_name[as.character(acc$method)], cell_type = acc$cell_type,
              value = acc$accuracy, test_units = acc$total)
 }
-ilc_prop <- ilc_prop[order(ilc_prop$cell_type, match(ilc_prop$method, row_order),
-                           ilc_prop$repeat_id, ilc_prop$sample_id), ]
-save(rbind(rf(new_names(rf_cache$accuracy), "BCxenium"), rf(ilc_prop, "Data_ILC"),
+save(rbind(rf(new_names(rf_cache$accuracy), "BCxenium"),
            rf(new_names(readRDS(file.path(DATA, "results_1_to_5/result2/result2_cohort_rf_2fold50_celltype_accuracy_impress.rds"))$accuracy), "IMPRESS")),
      "fig2g_prediction.csv.gz")
 cat("Fig. 2 data written to", out, "\n")

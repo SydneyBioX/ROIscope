@@ -1,6 +1,5 @@
-# Rmol ROIs for Result 2 from the core ROIscope pipeline (same grids and selector as Results 1, 3-5):
-# saved tissue-masked grids (1-mm box, 100-um step, >=30 cells, 100% inside the cell-coordinate tissue mask) and
-# roiscope_select_from_grid(grid, "Rmol"). IMPRESS grids are in um; Result 2 uses raw centroid units (um / 1.253).
+# Rmol ROIs for Fig. 2 from the saved tissue-masked grids (roiscope_select_from_grid(grid, "Rmol")).
+# IMPRESS coordinates are converted to raw centroid units (um / 1.253), as used by result2.R.
 source("paths.R")
 ROOT <- data_root
 source("core/roiscope_objectives.R"); source("core/roiscope_grid.R")

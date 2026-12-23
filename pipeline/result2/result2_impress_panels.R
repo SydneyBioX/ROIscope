@@ -1,9 +1,5 @@
-# IMPRESS example, not shown in the paper (counterpart of result2_s1top_panels.R): one IMPRESS section with its top-3 Rmol windows.
-#   - windows: eligible 1-mm windows of the saved HER2_105 grid ranked by Rmol; three highest-ranked non-overlapping
-#   - map: H&E-predicted cell types of every cell (no H&E image of IMPRESS is available locally); zooms show the windows
-#   - balanced accuracy: random forest as in Fig. 2g (log1p CP10k; scaling and 30-PC PCA fitted on training cells;
-#     200 trees) trained on a random 80% of the cells in the window and tested outside it (<=2,000 per type); 20 repeats
-# Writes impress_he105_panels_w.rds, read by result2.R.
+# One IMPRESS section (HER2_105) with its three highest-ranked Rmol windows; read by result2.R, not shown in
+# the paper. Writes impress_he105_panels_w.rds.
 suppressPackageStartupMessages({library(ggplot2); library(patchwork); library(SeuratObject); library(Matrix); library(randomForest)})
 source("paths.R")
 ROOT <- data_root; SID <- "HER2_105"; HALF <- 500; UM <- 1.253

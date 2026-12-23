@@ -1,5 +1,5 @@
 # Grid-step sensitivity, step 1: score grids and select 1-mm ROIs with window steps of 50, 100, 200 and 250 um.
-# Inputs and rules are those of github/roi_generation/run_all_objectives.R (same cell labels, saved tissue masks,
+# Inputs and rules are those of grids/run_all_objectives.R (same cell labels, saved tissue masks,
 # 1-mm window, >= 30 units, window fully inside the mask); pathway scores are the saved per-cell AUCell scores
 # (IMPRESS only, for Amol(metabolism); recomputed with AUCell for every kept cell and cached in grid_step/metab/).
 # Random ROIs are a seeded uniform draw from the eligible windows of each step. The 100-um run must reproduce the paper's Rmol (all datasets) and Amol(metabolism) (IMPRESS) ROIs.

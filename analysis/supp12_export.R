@@ -2,7 +2,7 @@
 # the proliferation ROI in TransNEO and IMPRESS.
 #   a    two TransNEO sections (pCR 636848, non-pCR 633298): cells of the tissue
 #        fragment that holds the proliferation ROI, and the ROI
-#   b-h  cell-type composition of the whole section and the proliferation ROI per
+#   b-e  cell-type composition of the whole section and the proliferation ROI per
 #        patient (result5_niche_composition.R, cv5fold_100/niche_celltypes.csv)
 # Cell types are pooled into the eight groups of the figure.
 
@@ -27,7 +27,7 @@ group_of <- function(ct) {
   g
 }
 
-# b-h: share of each group per patient and level (absent groups count as 0)
+# b-e: share of each group per patient and level (absent groups count as 0)
 ct <- read.csv(file.path(root, "results_1_to_5", "result5", "cv5fold_100", "niche_celltypes.csv"))
 ct$group <- group_of(ct$cell_type)
 g <- aggregate(n ~ cohort + sid + truth + level + group, ct, sum)
@@ -40,7 +40,7 @@ stopifnot(length(unique(g$sid[g$cohort == "TransNEO"])) == 72,
           length(unique(g$sid[g$cohort == "IMPRESS"])) == 61)
 save(data.frame(cohort = g$cohort, patient = g$sid, response = ifelse(g$truth == 1, "pCR", "non-pCR"),
                 level = ifelse(g$level == "Niche", "Proliferation ROI", "Whole section"),
-                group = g$group, cells = g$n, share = g$share), "supp12bh_composition.csv")
+                group = g$group, cells = g$n, share = g$share), "supp12be_composition.csv")
 
 # a: the tissue fragment holding the ROI = 100-um bins connected to the ROI centre
 fragment <- function(x, y, cx, cy, bin = 100) {

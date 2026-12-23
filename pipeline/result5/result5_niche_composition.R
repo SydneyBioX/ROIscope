@@ -1,4 +1,4 @@
-# Niche check (9 Dec 2026): fine cell-type make-up of the proliferation ROI ("niche") vs whole section, by response, both cohorts.
+# Fig. 5e and Supplementary Fig. 12: cell-type composition of the proliferation ROI and the whole section, by response, IMPRESS and TransNEO.
 # Output: cv5fold_100/niche_celltypes.csv (one row per patient x level x cell type: n cells, n MKI67+ cells)
 suppressPackageStartupMessages({ library(Matrix); library(Seurat) })
 source("paths.R")

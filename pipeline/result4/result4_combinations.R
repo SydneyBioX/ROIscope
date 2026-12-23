@@ -1,8 +1,7 @@
 #!/usr/bin/env Rscript
-# Result 4 panel e: objective combinations (plots saved for result4_figure.R).
-# Every combination of up to three of Imol, Rmol, Rmorph and Bmol (cell-type balance); D (spot density)
-# is not used. Same pipeline as result4_masked_rebuild.R + result4_noD_analysis.R:
-#   ROI      github/core roiscope_select_from_grid on the masked grids, euclidean rule
+# Fig. 4e: every combination of up to three of Imol, Rmol, Rmorph and Bmol (D is not used), through the
+# same pipeline as result4_masked_rebuild.R and result4_noD_analysis.R:
+#   ROI      roiscope_select_from_grid (core/) on the masked grids, Euclidean rule
 #   CV       the saved matched folds (matched_nested_cv_fold_assignments.csv), top-100 F genes per training fold, RF 500 trees
 #   ensemble AUC, P recall, NSE recall from the mean held-out probability over the 50 runs (threshold 0.5)
 #   SCAN-B   10 blocks x 50 forests (1,000 trees); binary call at 0.5; Harrell C-index, median over blocks
@@ -121,7 +120,7 @@ cw <- reshape(cidx, idvar = "method", timevar = "endpoint", direction = "wide")
 S <- merge(cls, cw, by = "method"); names(S) <- sub("cindex.", "C_", names(S))
 write.csv(S, file.path(R4, "result4_combo_metrics.csv"), row.names = FALSE)
 
-# 6. figure (draft of Fig. 4e)
+# 6. plots
 OBJ <- c("Imol", "Rmol", "Rmorph", "Bmol")
 lab <- function(m) if (m %in% c("whole_section", "S2omics", "Random")) c(whole_section = "Whole section", S2omics = "S2omics", Random = "Random")[[m]] else
   gsub("+", " + ", m, fixed = TRUE)
@@ -148,11 +147,11 @@ ramp <- function(col) scales::seq_gradient_pal("white", col)
 hm$fill <- ifelse(hm$family == "cls", ramp(HEAT[["cls"]])(hm$scaled), ramp(HEAT[["surv"]])(hm$scaled))
 # box the best value in every column (ties are all boxed)
 best <- do.call(rbind, lapply(split(hm, hm$metric, drop = TRUE), function(z) z[z$value == max(z$value), ]))
-pHm <- ggplot(hm, aes(metric, row)) + geom_tile(aes(fill = fill), colour = "grey80", linewidth = 0.4) +   # grey outline so white (lowest) cells stay visible
-  geom_text(aes(label = ifelse(family == "surv", sprintf("%.3f", value), sprintf("%.2f", value)), colour = ifelse(scaled > 0.55, "white", "black")), size = 4.4) +   # white on dark cells
+pHm <- ggplot(hm, aes(metric, row)) + geom_tile(aes(fill = fill), colour = "grey80", linewidth = 0.4) +
+  geom_text(aes(label = ifelse(family == "surv", sprintf("%.3f", value), sprintf("%.2f", value)), colour = ifelse(scaled > 0.55, "white", "black")), size = 4.4) +
   geom_hline(yintercept = sum(S$ref) + .5, colour = "grey30", linewidth = .6) +
-  scale_fill_identity() + scale_colour_identity() + coord_fixed(ratio = 1 / 1.9) + labs(x = NULL, y = NULL) + th +   # cells 1.9x as wide as tall, room for the values
-  theme(axis.text.y = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))   # row labels shown once, on the side matrix
+  scale_fill_identity() + scale_colour_identity() + coord_fixed(ratio = 1 / 1.9) + labs(x = NULL, y = NULL) + th +
+  theme(axis.text.y = element_blank(), axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 # key, vertical: two white-to-colour bars stacked, each with its label; one min-max (0-1) scale:
 # (value - column min) / (column max - column min)
 vbar <- function(col, y0, label) {y <- seq(0, 1, length.out = 60); h <- .13
@@ -164,7 +163,7 @@ leg <- ggplot() +
   annotate("text", x = .05, y = .78, label = "Min-max scaled (0-1)\nwithin column", hjust = 0, vjust = 0, size = 4.6, fontface = "bold", lineheight = .9, family = FONT) +
   vbar(HEAT[["cls"]], .6, "Classification") + vbar(HEAT[["surv"]], .41, "C-index") +
   theme_void() + coord_cartesian(xlim = c(0, 1.1), ylim = c(0, 1), expand = FALSE, clip = "off")
-# option 2: two sidebar columns instead of four, Mol (any molecular objective: Imol, Rmol, Bmol) and Morph (Rmorph)
+# side matrix: two columns, Mol (Imol, Rmol, Bmol) and Morph (Rmorph)
 side <- do.call(rbind, lapply(seq_len(nrow(S)), function(i) {o <- strsplit(S$method[i], "+", fixed = TRUE)[[1]]
   data.frame(row = S$row[i], obj = factor(c("Mol", "Morph"), levels = c("Mol", "Morph")),
     on = !S$ref[i] & c(any(o %in% c("Imol", "Rmol", "Bmol")), "Rmorph" %in% o), ref = S$ref[i])}))
@@ -172,6 +171,6 @@ pSide <- ggplot(side, aes(obj, row)) + geom_tile(aes(fill = ifelse(ref, "ref", i
   scale_fill_manual(values = c(on = "#4D4D4D", off = "#EDEDED", ref = "white"), guide = "none") +
   coord_fixed() + labs(x = NULL, y = NULL) + th + theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5))
 legSide <- leg
-saveRDS(list(pMem = pMem, pHm = pHm, leg = leg, pSide = pSide, legSide = legSide), file.path(R4, "result4_combo_heatmap_plots.rds"))   # panel e of result4_figure.R
+saveRDS(list(pMem = pMem, pHm = pHm, leg = leg, pSide = pSide, legSide = legSide), file.path(R4, "result4_combo_heatmap_plots.rds"))
 print(S[, c("label", "AUC", "AUC_lo", "AUC_hi", "P_recall", "NSE_recall", "C_OS", "C_RFI")], digits = 3, row.names = FALSE)
 message("Saved result4_combo_metrics.csv and result4_combo_heatmap_plots.rds")

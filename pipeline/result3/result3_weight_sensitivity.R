@@ -4,8 +4,7 @@
 #   d = sqrt(w (1 - Rmol~)^2 + (1 - w) (1 - Rmorph~)^2),
 # with Rmol~ and Rmorph~ min-max scaled over the eligible windows of each section (as select_joint in
 # result3_cohort_roi_whole_section.R; w = 0.5 reproduces the Fig. 3i Rmol + Rmorph ROI, w = 1 is Rmol alone, w = 0 is Rmorph alone).
-# For each weight, concordance with the whole section is computed exactly as in Fig. 3i: Jensen-Shannon similarity
-# (1 - JSD / log 2) for cell-type and morphology composition and Pearson's r for mean pathway activity.
+# Concordance with the whole section is computed as in Fig. 3i.
 # Writes weight_sensitivity/{selected_windows,concordance}.csv.
 suppressPackageStartupMessages({library(dplyr)})
 source("paths.R")
