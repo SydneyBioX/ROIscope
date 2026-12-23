@@ -173,7 +173,6 @@ g_one <- function(ds, ylab) {
 panel_g <- list(BCxenium = g_one("BCxenium", "Recall") +
                   theme(legend.position = "top", legend.justification = "right",
                         legend.box.margin = margin(b = -4)),
-                Data_ILC = g_one("Data_ILC", "Correlation (r)"),
                 IMPRESS = g_one("IMPRESS", "Recall"))
 for (p in panel_g) print(p)
 ```

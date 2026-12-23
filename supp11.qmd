@@ -18,15 +18,10 @@ d$level <- factor(d$level, names(level_colours))
 
 ```{r figure, fig.width = 180 / 25.4, fig.height = 68 / 25.4}
 roi <- d[d$level == "Metabolism ROI", ]
-roi$whole <- d$cd8_stromal_fraction[d$level == "Whole section"][match(roi$patient,
-                                     d$patient[d$level == "Whole section"])]
-above <- tapply(roi$cd8_stromal_fraction > roi$whole, roi$response, sum)
 n <- table(roi$response)
-above
 d$patient <- factor(d$patient, roi$patient[order(roi$response, -roi$cd8_stromal_fraction)])
 groups <- c("non-pCR", "pCR")
-group_label <- setNames(sprintf("%s (n = %d; ROI above whole section in %d)", groups, n[groups],
-                                above[groups]), groups)
+group_label <- setNames(sprintf("%s (n = %d)", groups, n[groups]), groups)
 d$group <- factor(group_label[d$response], group_label)
 med <- aggregate(cd8_stromal_fraction ~ group + level, d, median)
 

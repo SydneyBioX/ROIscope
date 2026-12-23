@@ -20,19 +20,22 @@ group_colours <- c(ROIscope = method_colours[["Rmol"]], S2omics = method_colours
 auc <- read_data("supp10", "supp10a_auc_by_repetition.csv")
 auc$strategy <- factor(auc$strategy, names(sort(tapply(auc$auc, auc$strategy, median))))
 auc$group <- factor(auc$group, names(group_colours))
+# one point per repetition; for Random (20 draws x 50 repetitions), one per draw (its median)
+dots <- rbind(auc[is.na(auc$draw), c("strategy", "auc")],
+              aggregate(auc ~ strategy + draw, auc[!is.na(auc$draw), ], median)[c("strategy", "auc")])
 
 panel_a <- ggplot(auc, aes(auc, strategy)) +
   geom_vline(xintercept = 0.5, linetype = "dotted", colour = "grey45", linewidth = 0.3) +
   geom_boxplot(aes(fill = group), width = 0.65, outlier.shape = NA, linewidth = 0.25) +
-  geom_point(position = position_jitter(width = 0, height = 0.12, seed = 5),
+  geom_point(data = dots, position = position_jitter(width = 0, height = 0.12, seed = 5),
              size = 0.25, alpha = 0.3, colour = "grey20") +
   scale_fill_manual(values = group_colours, name = NULL) +
   scale_x_continuous(breaks = seq(0.3, 0.8, 0.1)) +
-  coord_cartesian(xlim = c(0.3, 0.82)) +
+  coord_cartesian(xlim = c(0.23, 0.85)) +
   labs(x = "Held-out AUC", y = NULL) +
   theme_paper() +
   theme(aspect.ratio = 1.1, legend.position = "inside",
-        legend.position.inside = c(0.99, 0.01), legend.justification = c(1, 0),
+        legend.position.inside = c(0.01, 0.99), legend.justification = c(0, 1),
         legend.key.size = unit(2.2, "mm"), legend.background = element_blank())
 panel_a
 ```

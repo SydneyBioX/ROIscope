@@ -17,9 +17,8 @@ group_colours <- c(Malignant = "#B2443A", "CD4 T" = "#01665E", "CD8 T" = "#35978
 immune <- c("CD4 T", "CD8 T", "Macrophage", "B / plasma", "Other immune")
 roi_colour <- method_colours[["Rmol"]]
 levels_ <- c("Whole section", "Proliferation ROI")
-p_label <- function(p) ifelse(p < 0.001, "P < 0.001", sprintf("P = %.2g", p))
 
-comp <- read_data("supp12", "supp12bh_composition.csv")
+comp <- read_data("supp12", "supp12be_composition.csv")
 comp$level <- factor(comp$level, levels_)
 comp$response <- factor(comp$response, names(response_colours))
 comp$group <- factor(comp$group, names(group_colours))
@@ -27,7 +26,6 @@ imm <- aggregate(share ~ cohort + patient + response + level, comp[comp$group %i
 wide <- reshape(imm, idvar = c("cohort", "patient", "response"), timevar = "level",
                 direction = "wide")
 names(wide) <- sub("share.Whole section", "whole", sub("share.Proliferation ROI", "roi", names(wide)))
-wide$truth <- as.integer(wide$response == "pCR")
 ```
 
 ```{r panel-a, fig.width = 86 / 25.4, fig.height = 36 / 25.4}
@@ -63,16 +61,25 @@ for (r in panel_a) {
 }
 ```
 
-```{r panels-b-e, fig.width = 52 / 25.4, fig.height = 44 / 25.4}
+```{r panels-b-d, fig.width = 52 / 25.4, fig.height = 44 / 25.4}
 composition_plot <- function(co) {
   m <- aggregate(share ~ level + response + group, comp[comp$cohort == co, ], mean)
-  ggplot(m, aes(response, share, fill = group)) +
+  levels(m$level) <- c("Whole\nsection", "ROI")
+  m <- m[order(m$response, m$level, m$group), ]
+  m$top <- ave(m$share, m$response, m$level, FUN = cumsum)
+  lab <- m[m$group %in% c("Malignant", "Macrophage"), ]
+  lab$y <- lab$top - lab$share / 2
+  ggplot(m, aes(level, share, fill = group)) +
     geom_col(width = 0.72, colour = "white", linewidth = 0.15, position = position_stack(reverse = TRUE)) +
-    facet_grid(~level, switch = "x") +
+    geom_text(data = lab, aes(level, y, label = sprintf("%.0f%%", 100 * share),
+                              colour = group == "Malignant"), inherit.aes = FALSE,
+              size = pt(6), family = font, show.legend = FALSE) +
+    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "black"), guide = "none") +
+    facet_grid(~response, switch = "x") +
     scale_fill_manual(values = group_colours, name = NULL) +
     scale_y_continuous(labels = scales::percent, expand = expansion(mult = c(0, 0.02))) +
     labs(x = NULL, y = "Share of cells",
-         title = sprintf("%s (n = %d)", co, length(unique(comp$patient[comp$cohort == co])))) +
+         title = co) +
     theme_paper() +
     theme(strip.placement = "outside", strip.text = element_text(face = "plain"),
           panel.spacing.x = unit(1.5, "mm"), aspect.ratio = 1.4,
@@ -80,91 +87,33 @@ composition_plot <- function(co) {
           legend.key.size = unit(2.4, "mm"))
 }
 panel_b <- composition_plot("TransNEO")
-group_key <- cowplot::get_plot_component(panel_b, "guide-box-right")
+group_key <- cowplot::get_plot_component(
+  panel_b + guides(fill = guide_legend(nrow = 1)) + theme(legend.position = "bottom"), "guide-box-bottom")
 panel_b <- panel_b + theme(legend.position = "none")
-panel_e <- composition_plot("IMPRESS") + theme(legend.position = "none")
+panel_d <- composition_plot("IMPRESS") + theme(legend.position = "none")
 panel_b
-panel_e
+panel_d
 cowplot::ggdraw(group_key)
 ```
 
-```{r panels-c-f, fig.width = 44 / 25.4, fig.height = 44 / 25.4}
+```{r panels-c-e, fig.width = 44 / 25.4, fig.height = 44 / 25.4}
 immune_scatter <- function(co) {
   ggplot(wide[wide$cohort == co, ], aes(whole, roi, colour = response)) +
+    geom_abline(slope = 1, intercept = 0, linetype = "dotted", colour = "grey50", linewidth = 0.25) +
+    geom_hline(yintercept = 0.5, linetype = "dashed", colour = "grey60", linewidth = 0.25) +
     geom_point(size = 0.7, alpha = 0.85) +
-    scale_colour_manual(values = response_colours, guide = "none") +
+    scale_colour_manual(values = response_colours, breaks = c("pCR", "non-pCR"), name = NULL) +
     scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
     scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
     coord_equal() +
     labs(x = "Immune cells, whole section", y = "Immune cells, proliferation ROI") +
-    theme_paper()
-}
-panel_c <- immune_scatter("TransNEO")
-panel_f <- immune_scatter("IMPRESS")
-panel_c
-panel_f
-```
-
-```{r panels-d-g, fig.width = 50 / 25.4, fig.height = 44 / 25.4}
-dominated_plot <- function(co) {
-  w <- wide[wide$cohort == co, ]
-  s <- expand.grid(response = names(response_colours), column = c("whole", "roi"),
-                   stringsAsFactors = FALSE)
-  s$k <- mapply(function(r, v) sum(w[[v]][w$response == r] > 0.5), s$response, s$column)
-  s$n <- mapply(function(r, v) sum(w$response == r), s$response, s$column)
-  s$level <- factor(ifelse(s$column == "whole", levels_[1], levels_[2]), levels_)
-  s$response <- factor(s$response, names(response_colours))
-  p <- sapply(c("whole", "roi"), function(v) fisher.test(table(w[[v]] > 0.5, w$truth))$p.value)
-  p_lab <- data.frame(level = factor(levels_, levels_), label = p_label(p))
-  dodge <- position_dodge(0.75)
-  ggplot(s, aes(level, k / n, fill = response)) +
-    geom_col(position = dodge, width = 0.7) +
-    geom_text(aes(label = sprintf("%d/%d", k, n)), position = dodge, vjust = -0.4, size = pt(6)) +
-    geom_text(data = p_lab, aes(level, 0.8, label = label), inherit.aes = FALSE, size = pt(6)) +
-    scale_fill_manual(values = response_colours, name = NULL) +
-    scale_y_continuous(labels = scales::percent, limits = c(0, 1),
-                       expand = expansion(mult = c(0, 0.02))) +
-    labs(x = NULL, y = "Patients with an\nimmune-dominated region") +
     theme_paper() +
-    theme(aspect.ratio = 1, legend.position = "inside", legend.position.inside = c(0.02, 1),
-          legend.justification = c(0, 1), legend.key.size = unit(2, "mm"),
+    theme(legend.position = "inside", legend.position.inside = c(0.02, 0.99),
+          legend.justification = c(0, 1), legend.key.size = unit(2.4, "mm"),
           legend.background = element_blank())
 }
-panel_d <- dominated_plot("TransNEO")
-panel_g <- dominated_plot("IMPRESS") + theme(legend.position = "none")
-panel_d
-panel_g
-```
-
-```{r panel-h, fig.width = 100 / 25.4, fig.height = 36 / 25.4}
-cutoffs <- seq(0.30, 0.70, 0.05)
-odds <- do.call(rbind, lapply(c("TransNEO", "IMPRESS"), function(co) {
-  do.call(rbind, lapply(cutoffs, function(cut) {
-    w <- wide[wide$cohort == co, ]
-    w$dominated <- as.integer(w$roi > cut)
-    base <- glm(truth ~ I(10 * whole), binomial, w)
-    fit <- glm(truth ~ I(10 * whole) + dominated, binomial, w)
-    ci <- exp(confint.default(fit)["dominated", ])
-    data.frame(cohort = co, cutoff = cut, or = exp(coef(fit)[["dominated"]]), lo = ci[1], hi = ci[2],
-               p = anova(base, fit, test = "LRT")[2, "Pr(>Chi)"])
-  }))
-}))
-odds$cohort <- factor(odds$cohort, c("TransNEO", "IMPRESS"))
-odds$significant <- ifelse(odds$p < 0.05, "P < 0.05", "P ≥ 0.05")
-dodge <- position_dodge(0.022)
-
-panel_h <- ggplot(odds, aes(cutoff, or, colour = cohort, shape = significant)) +
-  annotate("rect", xmin = 0.49, xmax = 0.51, ymin = 0, ymax = Inf, fill = "grey90") +
-  geom_hline(yintercept = 1, linetype = "dashed", colour = "grey55", linewidth = 0.3) +
-  geom_errorbar(aes(ymin = lo, ymax = hi), width = 0, linewidth = 0.3, position = dodge) +
-  geom_point(size = 1.1, fill = "white", stroke = 0.4, position = dodge) +
-  scale_shape_manual(values = c("P < 0.05" = 16, "P ≥ 0.05" = 21), name = NULL) +
-  scale_colour_manual(values = c(TransNEO = "grey10", IMPRESS = "grey60"), name = NULL) +
-  scale_x_continuous(labels = scales::percent, breaks = cutoffs) +
-  scale_y_log10(breaks = c(0.3, 1, 3, 10, 30)) +
-  labs(x = "Cut-off for an immune-dominated ROI (immune cells)",
-       y = "Adjusted odds ratio\nfor pCR (95% CI)") +
-  theme_paper() +
-  theme(legend.key.size = unit(2.4, "mm"), legend.spacing.y = unit(1, "mm"))
-panel_h
+panel_c <- immune_scatter("TransNEO")
+panel_e <- immune_scatter("IMPRESS")
+panel_c
+panel_e
 ```
